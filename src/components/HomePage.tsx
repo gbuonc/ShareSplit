@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useParticipant } from '@/contexts/ParticipantContext'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { InstallButton, IOSInstallInstructions } from '@/components/ui/install-button'
 
 export default function HomePage() {
   const navigate = useNavigate()
@@ -24,7 +25,15 @@ export default function HomePage() {
         <p className="text-xl text-muted-foreground mb-8">
           The easiest way to track shared expenses with friends, family, and groups.
         </p>
+        
+        {/* PWA Install Button */}
+        <div className="flex justify-center mb-6">
+          <InstallButton variant="default" size="lg" />
+        </div>
       </div>
+
+      {/* iOS Install Instructions */}
+      <IOSInstallInstructions />
 
       <div className="grid md:grid-cols-2 gap-8 mb-12">
         <Card>
@@ -67,6 +76,9 @@ export default function HomePage() {
         <p>
           SplitEx makes expense sharing simple. Participants join with just a link,
           no apps to download or accounts to create.
+        </p>
+        <p className="mt-2">
+          ✨ <strong>Tip:</strong> Install this web app on your phone for the best experience!
         </p>
       </div>
     </div>

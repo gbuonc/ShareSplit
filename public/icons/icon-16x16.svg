@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+    <defs>
+      <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+        <stop offset="100%" style="stop-color:#1d4ed8;stop-opacity:1" />
+      </linearGradient>
+    </defs>
+    <rect width="16" height="16" rx="3.2" fill="url(#grad)"/>
+    <g transform="translate(3.2, 3.2)">
+      <circle cx="2.4" cy="2.4" r="1.28" fill="white" opacity="0.9"/>
+      <rect x="0.8" y="4.8" width="8" height="0.64" rx="0.32" fill="white" opacity="0.8"/>
+      <rect x="0.8" y="6.4" width="6.4" height="0.64" rx="0.32" fill="white" opacity="0.6"/>
+      <rect x="0.8" y="8" width="4.8" height="0.64" rx="0.32" fill="white" opacity="0.4"/>
+      <text x="4.8" y="2.88" font-family="Arial, sans-serif" font-size="1.28" font-weight="bold" fill="white">SplitEx</text>
+    </g>
+  </svg>

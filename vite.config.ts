@@ -10,4 +10,10 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  // Ensure PWA files are properly served
+  server: {
+    headers: {
+      'Service-Worker-Allowed': '/'
+    }
+  }
 })
