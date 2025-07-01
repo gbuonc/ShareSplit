@@ -126,6 +126,23 @@ export default function AdminDashboard() {
     setDeleteDialogOpen(true)
   }
 
+  // Debug: Clear SW and caches
+  const clearSWAndCaches = async () => {
+    if ('serviceWorker' in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      for (const reg of regs) {
+        await reg.unregister();
+      }
+    }
+    if ('caches' in window) {
+      const cacheNames = await caches.keys();
+      for (const name of cacheNames) {
+        await caches.delete(name);
+      }
+    }
+    window.location.reload();
+  };
+
   if (loading) {
     return (
       <div className="text-center py-8">
@@ -137,6 +154,15 @@ export default function AdminDashboard() {
 
   return (
     <div className="space-y-6">
+      {/* Debug button: only show in development */}
+      {import.meta.env.MODE === 'development' && (
+        <button
+          onClick={clearSWAndCaches}
+          style={{ position: 'fixed', bottom: 16, right: 16, zIndex: 1000, background: '#fff', border: '1px solid #ccc', borderRadius: 6, padding: '8px 12px', fontSize: 12, boxShadow: '0 2px 8px rgba(0,0,0,0.08)' }}
+        >
+          🧹 Clear PWA Cache
+        </button>
+      )}
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
