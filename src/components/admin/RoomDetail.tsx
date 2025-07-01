@@ -494,8 +494,14 @@ export default function RoomDetail() {
             {/* Ungrouped participants */}
             {ungroupedParticipants.length > 0 && (
               <Card className="mb-2">
-                <CardHeader className="pb-2">
+                <CardHeader className="pb-2 flex flex-row items-center justify-between">
                   <CardTitle className="text-base font-semibold">No Group</CardTitle>
+                  <button
+                    className="text-xs text-primary underline hover:text-primary/80 px-2 py-1"
+                    onClick={() => setEditingGroupId(editingGroupId === -1 ? null : -1)}
+                  >
+                    {editingGroupId === -1 ? 'Done' : 'Edit'}
+                  </button>
                 </CardHeader>
                 <CardContent className="py-2">
                   <div className="flex flex-col divide-y divide-muted">
@@ -510,6 +516,7 @@ export default function RoomDetail() {
                             </div>
                           </div>
                           <div className="flex items-center gap-2 ml-4">
+                            {/* icons except remove */}
                             {participant.token_used ? (
                               <Tooltip label="New Link">
                                 <Button
@@ -546,45 +553,48 @@ export default function RoomDetail() {
                                 </Tooltip>
                               </>
                             )}
-                            <Tooltip label="Remove">
-                              <Dialog open={confirmRemoveId === participant.id} onOpenChange={open => setConfirmRemoveId(open ? participant.id : null)}>
-                                <DialogTrigger asChild>
-                                  <Button
-                                    variant="outline"
-                                    size="icon"
-                                    onClick={() => setConfirmRemoveId(participant.id)}
-                                    disabled={removingId === participant.id}
-                                    className="hover:bg-red-50"
-                                  >
-                                    <Trash2 className="size-4 text-red-600" />
-                                    <span className="sr-only">Remove</span>
-                                  </Button>
-                                </DialogTrigger>
-                                <DialogContent>
-                                  <DialogHeader>
-                                    <DialogTitle>Remove Participant</DialogTitle>
-                                    <DialogDescription>
-                                      Are you sure you want to remove <span className="font-semibold">{participant.name}</span>? This cannot be undone.
-                                    </DialogDescription>
-                                  </DialogHeader>
-                                  <div className="flex justify-end gap-2 mt-4">
-                                    <Button variant="outline" onClick={() => setConfirmRemoveId(null)}>
-                                      Cancel
-                                    </Button>
+                            {/* Remove button only in edit mode */}
+                            {editingGroupId === -1 && (
+                              <Tooltip label="Remove">
+                                <Dialog open={confirmRemoveId === participant.id} onOpenChange={open => setConfirmRemoveId(open ? participant.id : null)}>
+                                  <DialogTrigger asChild>
                                     <Button
-                                      variant="destructive"
-                                      onClick={() => {
-                                        setConfirmRemoveId(null);
-                                        removeParticipant(participant.id);
-                                      }}
+                                      variant="outline"
+                                      size="icon"
+                                      onClick={() => setConfirmRemoveId(participant.id)}
                                       disabled={removingId === participant.id}
+                                      className="hover:bg-red-50"
                                     >
-                                      Remove
+                                      <Trash2 className="size-4 text-red-600" />
+                                      <span className="sr-only">Remove</span>
                                     </Button>
-                                  </div>
-                                </DialogContent>
-                              </Dialog>
-                            </Tooltip>
+                                  </DialogTrigger>
+                                  <DialogContent>
+                                    <DialogHeader>
+                                      <DialogTitle>Remove Participant</DialogTitle>
+                                      <DialogDescription>
+                                        Are you sure you want to remove <span className="font-semibold">{participant.name}</span>? This cannot be undone.
+                                      </DialogDescription>
+                                    </DialogHeader>
+                                    <div className="flex justify-end gap-2 mt-4">
+                                      <Button variant="outline" onClick={() => setConfirmRemoveId(null)}>
+                                        Cancel
+                                      </Button>
+                                      <Button
+                                        variant="destructive"
+                                        onClick={() => {
+                                          setConfirmRemoveId(null);
+                                          removeParticipant(participant.id);
+                                        }}
+                                        disabled={removingId === participant.id}
+                                      >
+                                        Remove
+                                      </Button>
+                                    </div>
+                                  </DialogContent>
+                                </Dialog>
+                              </Tooltip>
+                            )}
                           </div>
                         </div>
                       </div>

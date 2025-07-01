@@ -128,8 +128,25 @@ export default function ParticipantRoom() {
 
   if (!room || !groupBalanceData) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen flex flex-col items-center justify-center gap-4">
         <p className="text-muted-foreground">Room not found</p>
+        <button
+          className="px-4 py-2 rounded bg-destructive text-white hover:bg-destructive/80 transition"
+          onClick={async () => {
+            // Clear localStorage and sessionStorage
+            localStorage.clear();
+            sessionStorage.clear();
+            // Clear all caches
+            if ('caches' in window) {
+              const cacheNames = await caches.keys();
+              await Promise.all(cacheNames.map(name => caches.delete(name)));
+            }
+            // Redirect to homepage
+            window.location.href = '/';
+          }}
+        >
+          Reset App & Go Home
+        </button>
       </div>
     )
   }
