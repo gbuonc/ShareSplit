@@ -238,7 +238,7 @@ export default function AdminDashboard() {
             <Card 
               key={room.id}
               className="cursor-pointer hover:shadow-md transition-shadow relative group"
-              onClick={() => navigate(`/admin/rooms/${room.id}`)}
+                              onClick={() => navigate(`/admin/room/${room.id}`)}
             >
               <CardHeader>
                 <div className="flex items-start justify-between">
