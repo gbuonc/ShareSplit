@@ -53,12 +53,44 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// Helper function to check if request can be cached
+function canCacheRequest(request) {
+  const url = new URL(request.url);
+  
+  // Only cache http/https requests
+  if (!url.protocol.startsWith('http')) {
+    return false;
+  }
+  
+  // Skip chrome extension requests
+  if (url.protocol === 'chrome-extension:') {
+    return false;
+  }
+  
+  // Skip other browser extension schemes
+  if (url.protocol === 'moz-extension:' || url.protocol === 'safari-extension:') {
+    return false;
+  }
+  
+  // Skip data URLs
+  if (url.protocol === 'data:') {
+    return false;
+  }
+  
+  return true;
+}
+
 // Fetch event - serve cached content when offline
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   
   // Skip non-GET requests
   if (request.method !== 'GET') {
+    return;
+  }
+  
+  // Skip requests that can't be cached
+  if (!canCacheRequest(request)) {
     return;
   }
 
@@ -87,7 +119,9 @@ self.addEventListener('fetch', (event) => {
           if (response.status === 200) {
             caches.open(DYNAMIC_CACHE_NAME)
               .then((cache) => {
-                cache.put(request, responseClone);
+                cache.put(request, responseClone).catch((error) => {
+                  console.log('Service Worker: Failed to cache API response:', error);
+                });
               });
           }
           
@@ -117,7 +151,9 @@ self.addEventListener('fetch', (event) => {
             if (response.status === 200) {
               caches.open(DYNAMIC_CACHE_NAME)
                 .then((cache) => {
-                  cache.put(request, responseClone);
+                  cache.put(request, responseClone).catch((error) => {
+                    console.log('Service Worker: Failed to cache static asset:', error);
+                  });
                 });
             }
             
