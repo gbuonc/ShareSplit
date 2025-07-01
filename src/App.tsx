@@ -9,6 +9,8 @@ import AdminDashboard from '@/components/admin/AdminDashboard'
 import AdminLogin from '@/components/admin/AdminLogin'
 import RoomDetail from '@/components/admin/RoomDetail'
 import AdminLayout from '@/components/admin/AdminLayout'
+import { useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -18,6 +20,34 @@ const queryClient = new QueryClient({
     },
   },
 })
+
+function ResetApp() {
+  const navigate = useNavigate();
+  useEffect(() => {
+    // Clear localStorage and sessionStorage
+    localStorage.clear();
+    sessionStorage.clear();
+    // Clear all caches
+    if ('caches' in window) {
+      caches.keys().then(names => Promise.all(names.map(name => caches.delete(name))));
+    }
+    // Unregister all service workers
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then(regs => {
+        regs.forEach(reg => reg.unregister());
+      });
+    }
+    // Redirect to homepage after a short delay
+    setTimeout(() => navigate('/', { replace: true }), 500);
+  }, [navigate]);
+  return (
+    <div className="min-h-screen flex items-center justify-center">
+      <div className="text-center space-y-4">
+        <div className="text-lg">Resetting app data...</div>
+      </div>
+    </div>
+  );
+}
 
 function App() {
   return (
@@ -34,6 +64,7 @@ function App() {
                 <Route index element={<AdminDashboard />} />
                 <Route path="room/:roomId" element={<RoomDetail />} />
               </Route>
+              <Route path="/reset" element={<ResetApp />} />
             </Routes>
           </BrowserRouter>
         </AuthProvider>
