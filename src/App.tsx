@@ -9,7 +9,6 @@ import AdminDashboard from '@/components/admin/AdminDashboard'
 import AdminLogin from '@/components/admin/AdminLogin'
 import RoomDetail from '@/components/admin/RoomDetail'
 import AdminLayout from '@/components/admin/AdminLayout'
-import { PWASessionBridge } from '@/components/ui/pwa-session-bridge'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -26,7 +25,6 @@ function App() {
       <ParticipantProvider>
         <AuthProvider>
           <BrowserRouter>
-            <PWASessionBridge />
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/access/:token" element={<ParticipantAccess />} />

@@ -10,7 +10,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { InstallDrawer } from '@/components/ui/install-drawer'
 import { Plus, DollarSign, Users, Receipt, ArrowLeft } from 'lucide-react'
-import { TransferToPWAButton } from '@/components/ui/pwa-session-bridge'
 
 export default function ParticipantRoom() {
   const { participantId, roomId, participantName, accessToken, clearParticipant } = useParticipant()
@@ -28,14 +27,6 @@ export default function ParticipantRoom() {
   const [newExpenseDescription, setNewExpenseDescription] = useState('')
   const [newExpenseAmount, setNewExpenseAmount] = useState('')
   const [dialogOpen, setDialogOpen] = useState(false)
-  const [isStandalone, setIsStandalone] = useState(false)
-
-  // Check if we're in PWA mode
-  useEffect(() => {
-    const standalone = window.matchMedia('(display-mode: standalone)').matches
-    const isInWebAppiOS = 'standalone' in window.navigator && (window.navigator as { standalone?: boolean }).standalone === true
-    setIsStandalone(standalone || isInWebAppiOS)
-  }, [])
 
   // Redirect if not authenticated
   useEffect(() => {
@@ -110,8 +101,6 @@ export default function ParticipantRoom() {
 
   const myEntityBalance = calculateMyEntityBalance()
 
-
-
   const handleLeaveRoom = () => {
     clearParticipant()
     navigate('/')
@@ -160,9 +149,6 @@ export default function ParticipantRoom() {
               )}
             </div>
             <div className="flex items-center gap-2">
-              {!isStandalone && accessToken && (
-                <TransferToPWAButton accessToken={accessToken} />
-              )}
               <Button variant="outline" size="sm" onClick={handleLeaveRoom}>
                 <ArrowLeft className="mr-1 h-4 w-4" />
                 Leave Room

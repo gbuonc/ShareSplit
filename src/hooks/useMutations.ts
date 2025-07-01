@@ -200,4 +200,40 @@ export function useEnableTokenReuse() {
       queryClient.invalidateQueries({ queryKey: ['room', variables.roomId.toString()] })
     },
   })
+}
+
+export function useDeleteParticipant() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ participantId, roomId }: { participantId: number, roomId: string }) => {
+      const { error } = await supabase
+        .from('participants')
+        .delete()
+        .eq('id', participantId)
+      if (error) throw error
+      return { roomId };
+    },
+    onSuccess: (_, variables) => {
+      // Invalidate room data to refetch participants
+      queryClient.invalidateQueries({ queryKey: ['room', variables.roomId] });
+    },
+  });
+}
+
+export function useDeleteGroup() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ groupId, roomId }: { groupId: number, roomId: string }) => {
+      const { error } = await supabase
+        .from('groups')
+        .delete()
+        .eq('id', groupId)
+      if (error) throw error
+      return { roomId };
+    },
+    onSuccess: (_, variables) => {
+      // Invalidate room data to refetch groups and participants
+      queryClient.invalidateQueries({ queryKey: ['room', variables.roomId] });
+    },
+  });
 } 

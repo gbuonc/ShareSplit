@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useParticipant } from '@/contexts/ParticipantContext'
 import { Button } from '@/components/ui/button'
@@ -8,6 +8,8 @@ import { InstallButton, IOSInstallInstructions } from '@/components/ui/install-b
 export default function HomePage() {
   const navigate = useNavigate()
   const { participantId, roomId } = useParticipant()
+  const [code, setCode] = useState('')
+  const [codeError, setCodeError] = useState('')
 
   useEffect(() => {
     // If user already has a participant session, redirect to room
@@ -16,8 +18,41 @@ export default function HomePage() {
     }
   }, [participantId, roomId, navigate])
 
+  const handleJoinRoom = (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!code.trim()) {
+      setCodeError('Please enter your access code.')
+      return
+    }
+    // Optionally: add more validation for code format here
+    setCodeError('')
+    navigate(`/access/${code.trim()}`)
+  }
+
   return (
     <div className="container mx-auto px-4 py-16 max-w-4xl">
+      {/* Join Room by Code Section */}
+      <div className="mb-10 max-w-md mx-auto bg-white rounded-lg shadow p-6 border border-muted">
+        <h2 className="text-2xl font-bold mb-2 text-center">Join a Room</h2>
+        <p className="text-muted-foreground mb-4 text-center">Enter the code provided by your group admin to join your expense room.</p>
+        <form onSubmit={handleJoinRoom} className="flex flex-col gap-3">
+          <input
+            type="text"
+            value={code}
+            onChange={e => setCode(e.target.value)}
+            placeholder="Enter access code"
+            className="border rounded px-3 py-2 text-lg focus:outline-none focus:ring focus:border-primary"
+            autoFocus
+          />
+          {codeError && <div className="text-destructive text-sm">{codeError}</div>}
+          <button
+            type="submit"
+            className="bg-primary text-white rounded px-4 py-2 font-semibold hover:bg-primary/90 transition"
+          >
+            Join Room
+          </button>
+        </form>
+      </div>
       <div className="text-center mb-12">
         <h1 className="text-4xl font-bold tracking-tight text-foreground mb-4">
           Welcome to SplitEx
