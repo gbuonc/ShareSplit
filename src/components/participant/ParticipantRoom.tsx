@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
+import { InstallDrawer } from '@/components/ui/install-drawer'
 import { Plus, DollarSign, Users, Receipt } from 'lucide-react'
 
 export default function ParticipantRoom() {
@@ -343,6 +344,8 @@ export default function ParticipantRoom() {
           </CardContent>
         </Card>
       </main>
+
+      <InstallDrawer />
     </div>
   )
 } 

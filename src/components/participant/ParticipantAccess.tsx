@@ -1,93 +1,58 @@
 import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { useParticipant } from '@/contexts/ParticipantContext'
-import { supabase } from '@/lib/supabase'
+import { useValidateToken } from '@/hooks/useParticipantData'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import ParticipantWelcome from './ParticipantWelcome'
 
 export default function ParticipantAccess() {
   const { token } = useParams<{ token: string }>()
   const navigate = useNavigate()
-  const { setParticipant } = useParticipant()
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
+  const [showWelcome, setShowWelcome] = useState(false)
+
+  const { 
+    data: tokenData, 
+    isLoading, 
+    error: queryError 
+  } = useValidateToken(token)
 
   useEffect(() => {
-    if (token) {
-      validateToken()
-    } else {
-      setError('Invalid access link')
-      setLoading(false)
+    if (!token) {
+      return
     }
-  }, [token])
 
-  const validateToken = async () => {
-    if (!token) return
-
-    try {
-      // First check if token exists and hasn't been used
-      const { data: participant, error: fetchError } = await supabase
-        .from('participants')
-        .select('id, name, room_id, token_used')
-        .eq('access_token', token)
-        .single()
-
-      if (fetchError) {
-        setError('Invalid or expired access link')
-        setLoading(false)
+    if (tokenData) {
+      if (tokenData.token_used) {
+        // Token already used, don't show welcome
         return
+      } else {
+        // Valid token, show welcome page
+        setShowWelcome(true)
       }
-
-      if (participant.token_used) {
-        setError('This access link has already been used')
-        setLoading(false)
-        return
-      }
-
-      // Mark token as used
-      const { error: updateError } = await supabase
-        .from('participants')
-        .update({ token_used: true })
-        .eq('access_token', token)
-
-      if (updateError) {
-        setError('Failed to activate access link')
-        setLoading(false)
-        return
-      }
-
-      // Set participant session
-      setParticipant(participant.id, participant.room_id, participant.name, token)
-
-      // Redirect to room
-      navigate('/room')
-
-    } catch (error) {
-      console.error('Error validating token:', error)
-      setError('An unexpected error occurred')
-      setLoading(false)
     }
-  }
+  }, [token, tokenData])
 
-  if (loading) {
+  // Loading state
+  if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background px-4">
         <Card className="w-full max-w-md">
           <CardContent className="pt-6 text-center">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
-            <p className="text-muted-foreground">Activating your access...</p>
+            <p className="text-muted-foreground">Validating your access...</p>
           </CardContent>
         </Card>
       </div>
     )
   }
 
-  if (error) {
+  // Error states
+  if (!token) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background px-4">
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
-            <CardTitle className="text-destructive">Access Error</CardTitle>
-            <CardDescription>{error}</CardDescription>
+            <CardTitle className="text-destructive">Invalid Link</CardTitle>
+            <CardDescription>This access link is not valid</CardDescription>
           </CardHeader>
           <CardContent className="text-center">
             <p className="text-sm text-muted-foreground mb-4">
@@ -102,6 +67,70 @@ export default function ParticipantAccess() {
           </CardContent>
         </Card>
       </div>
+    )
+  }
+
+  if (queryError) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background px-4">
+        <Card className="w-full max-w-md">
+          <CardHeader className="text-center">
+            <CardTitle className="text-destructive">Access Error</CardTitle>
+            <CardDescription>
+              {queryError.message || 'Failed to validate access link'}
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="text-center">
+            <p className="text-sm text-muted-foreground mb-4">
+              Please contact the person who shared this link for assistance.
+            </p>
+            <button 
+              onClick={() => navigate('/')}
+              className="text-primary hover:underline"
+            >
+              Return to Home
+            </button>
+          </CardContent>
+        </Card>
+      </div>
+    )
+  }
+
+  if (tokenData?.token_used) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-background px-4">
+        <Card className="w-full max-w-md">
+          <CardHeader className="text-center">
+            <CardTitle className="text-destructive">Link Already Used</CardTitle>
+            <CardDescription>This access link has already been used</CardDescription>
+          </CardHeader>
+          <CardContent className="text-center">
+            <p className="text-sm text-muted-foreground mb-4">
+              Access links can only be used once for security. Please contact the person who shared this link for a new one.
+            </p>
+            <button 
+              onClick={() => navigate('/')}
+              className="text-primary hover:underline"
+            >
+              Return to Home
+            </button>
+          </CardContent>
+        </Card>
+      </div>
+    )
+  }
+
+  // Show welcome page if token is valid and not used
+  if (showWelcome && tokenData && !tokenData.token_used) {
+    return (
+      <ParticipantWelcome
+        participantId={tokenData.participant_id}
+        participantName={tokenData.participant_name}
+        roomId={tokenData.room_id}
+        roomName={tokenData.room_name}
+        groupName={tokenData.group_name}
+        token={token}
+      />
     )
   }
 

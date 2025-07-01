@@ -9,6 +9,24 @@
   "orientation": "portrait-primary",
   "scope": "/",
   "categories": ["finance", "productivity", "utilities"],
+  "shortcuts": [
+    {
+      "name": "Join Room",
+      "short_name": "Join",
+      "description": "Join an expense sharing room",
+      "url": "/access",
+      "icons": [
+        {
+          "src": "/icons/icon-96x96.svg",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ],
+  "capture_links": "existing-client-navigate",
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
   "screenshots": [
     {
       "src": "/screenshots/desktop.png",

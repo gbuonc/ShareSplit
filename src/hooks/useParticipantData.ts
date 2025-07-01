@@ -35,6 +35,72 @@ interface EntityExpense {
   member_names: string[]
 }
 
+interface TokenValidationData {
+  participant_id: number
+  participant_name: string
+  room_id: number
+  room_name: string
+  group_name: string | null
+  token_used: boolean
+}
+
+export function useValidateToken(token: string | undefined) {
+  return useQuery({
+    queryKey: ['validate-token', token],
+    queryFn: async (): Promise<TokenValidationData> => {
+      if (!token) {
+        throw new Error('Token is required')
+      }
+
+      const { data, error } = await supabase.rpc('validate_participant_token', {
+        token_input: token
+      })
+
+      if (error) throw error
+      if (!data || data.length === 0) {
+        throw new Error('Invalid or expired access link')
+      }
+
+      const participantData = data[0]
+
+      // Get additional participant info
+      const { data: participantDetails, error: participantError } = await supabase
+        .from('participants')
+        .select('id, name, room_id, token_used, group_id')
+        .eq('access_token', token)
+        .single()
+
+      if (participantError) throw participantError
+
+      // Get group name if participant is in a group
+      let groupName = null
+      if (participantDetails.group_id) {
+        const { data: groupData, error: groupError } = await supabase
+          .from('groups')
+          .select('name')
+          .eq('id', participantDetails.group_id)
+          .single()
+        
+        if (!groupError && groupData) {
+          groupName = groupData.name
+        }
+      }
+
+      return {
+        participant_id: participantDetails.id,
+        participant_name: participantDetails.name,
+        room_id: participantDetails.room_id,
+        room_name: participantData.room_name,
+        group_name: groupName,
+        token_used: participantDetails.token_used
+      }
+    },
+    enabled: !!token,
+    staleTime: 0, // Don't cache this since token status can change
+    retry: false
+  })
+}
+
 export function useParticipantRoom(roomId: number | undefined) {
   return useQuery({
     queryKey: ['participant-room', roomId],
