@@ -34,7 +34,7 @@ function App() {
               <Route path="/admin/login" element={<AdminLogin />} />
               <Route path="/admin" element={<AdminLayout />}>
                 <Route index element={<AdminDashboard />} />
-                <Route path="room/:id" element={<RoomDetail />} />
+                <Route path="room/:roomId" element={<RoomDetail />} />
               </Route>
             </Routes>
           </BrowserRouter>

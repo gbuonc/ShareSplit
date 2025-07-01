@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useState, useCallback } from 'react'
 import type { ReactNode } from 'react'
 
 interface ParticipantContextType {
@@ -45,7 +45,7 @@ export function ParticipantProvider({ children }: ParticipantProviderProps) {
     }
   }, [])
 
-  const setParticipant = (id: number, roomId: number, name: string, token: string) => {
+  const setParticipant = useCallback((id: number, roomId: number, name: string, token: string) => {
     setParticipantId(id)
     setRoomId(roomId)
     setParticipantName(name)
@@ -56,9 +56,9 @@ export function ParticipantProvider({ children }: ParticipantProviderProps) {
     localStorage.setItem('splitex_room_id', roomId.toString())
     localStorage.setItem('splitex_participant_name', name)
     localStorage.setItem('splitex_access_token', token)
-  }
+  }, [])
 
-  const clearParticipant = () => {
+  const clearParticipant = useCallback(() => {
     setParticipantId(null)
     setRoomId(null)
     setParticipantName(null)
@@ -69,7 +69,7 @@ export function ParticipantProvider({ children }: ParticipantProviderProps) {
     localStorage.removeItem('splitex_room_id')
     localStorage.removeItem('splitex_participant_name')
     localStorage.removeItem('splitex_access_token')
-  }
+  }, [])
 
   const value = {
     participantId,

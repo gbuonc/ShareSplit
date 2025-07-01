@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useAuth } from '@/contexts/AuthContext'
 import { useRoomData } from '@/hooks/useRoomData'
@@ -44,7 +44,15 @@ export default function RoomDetail() {
   const [selectedParticipant, setSelectedParticipant] = useState<Participant | null>(null)
   const [copiedToken, setCopiedToken] = useState<string | null>(null)
 
-  // Handle loading and error states
+  // Debug logging
+  console.log('[RoomDetail] roomId:', roomId, 'data:', data, 'error:', error, 'isLoading:', isLoading)
+
+  useEffect(() => {
+    if (!isLoading && (error || !data)) {
+      navigate('/admin');
+    }
+  }, [isLoading, error, data, navigate]);
+
   if (isLoading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
@@ -54,8 +62,7 @@ export default function RoomDetail() {
   }
 
   if (error || !data) {
-    navigate('/admin')
-    return null
+    return null;
   }
 
   const { room, groups, participants, expenses } = data
