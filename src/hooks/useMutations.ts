@@ -29,6 +29,11 @@ interface RegenerateTokenData {
   roomId: number
 }
 
+interface EnableTokenReuseData {
+  participantId: number
+  roomId: number
+}
+
 export function useAddExpense() {
   const queryClient = useQueryClient()
 
@@ -167,6 +172,31 @@ export function useRegenerateToken() {
     },
     onSuccess: (_, variables) => {
       // Invalidate room data to refetch participant with new token
+      queryClient.invalidateQueries({ queryKey: ['room', variables.roomId.toString()] })
+    },
+  })
+}
+
+export function useEnableTokenReuse() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: async (data: EnableTokenReuseData) => {
+      // Reset token_used to false to allow reuse (for PWA scenarios)
+      const { error } = await supabase
+        .from('participants')
+        .update({ 
+          token_used: false,
+          // Also update a timestamp to track when reuse was enabled
+          updated_at: new Date().toISOString()
+        })
+        .eq('id', data.participantId)
+        .eq('room_id', data.roomId)
+
+      if (error) throw error
+    },
+    onSuccess: (_, variables) => {
+      // Invalidate room data to refetch participant with updated token status
       queryClient.invalidateQueries({ queryKey: ['room', variables.roomId.toString()] })
     },
   })

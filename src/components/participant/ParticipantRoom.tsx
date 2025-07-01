@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useParticipant } from '@/contexts/ParticipantContext'
 import { useParticipantRoom, useParticipantExpenses, useGroupBalanceData, useEntityExpenses } from '@/hooks/useParticipantData'
@@ -9,7 +9,8 @@ import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { InstallDrawer } from '@/components/ui/install-drawer'
-import { Plus, DollarSign, Users, Receipt } from 'lucide-react'
+import { Plus, DollarSign, Users, Receipt, ArrowLeft } from 'lucide-react'
+import { TransferToPWAButton } from '@/components/ui/pwa-session-bridge'
 
 export default function ParticipantRoom() {
   const { participantId, roomId, participantName, accessToken, clearParticipant } = useParticipant()
@@ -20,18 +21,28 @@ export default function ParticipantRoom() {
   const { data: expenses = [], isLoading: expensesLoading } = useParticipantExpenses(roomId || undefined)
   const { data: groupBalanceData, isLoading: balanceLoading } = useGroupBalanceData(accessToken || undefined)
   const { data: entityExpenses = [], isLoading: entityLoading } = useEntityExpenses(accessToken || undefined)
+
   const addExpenseMutation = useAddExpense()
   
   // Local state for forms
   const [newExpenseDescription, setNewExpenseDescription] = useState('')
   const [newExpenseAmount, setNewExpenseAmount] = useState('')
   const [dialogOpen, setDialogOpen] = useState(false)
+  const [isStandalone, setIsStandalone] = useState(false)
+
+  // Check if we're in PWA mode
+  useEffect(() => {
+    const standalone = window.matchMedia('(display-mode: standalone)').matches
+    const isInWebAppiOS = 'standalone' in window.navigator && (window.navigator as { standalone?: boolean }).standalone === true
+    setIsStandalone(standalone || isInWebAppiOS)
+  }, [])
 
   // Redirect if not authenticated
-  if (!participantId || !roomId || !accessToken) {
-    navigate('/')
-    return null
-  }
+  useEffect(() => {
+    if (!participantId || !roomId || !accessToken) {
+      navigate('/')
+    }
+  }, [participantId, roomId, accessToken, navigate])
 
   const isLoading = roomLoading || expensesLoading || balanceLoading || entityLoading
 
@@ -99,6 +110,22 @@ export default function ParticipantRoom() {
 
   const myEntityBalance = calculateMyEntityBalance()
 
+
+
+  const handleLeaveRoom = () => {
+    clearParticipant()
+    navigate('/')
+  }
+
+  const formatCurrency = (amount: number) => {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+    }).format(amount)
+  }
+
+  const totalRoomExpenses = expenses?.reduce((sum, expense) => sum + expense.amount, 0) || 0
+
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -121,22 +148,27 @@ export default function ParticipantRoom() {
   return (
     <div className="min-h-screen bg-background">
       <header className="border-b">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <div>
-            <h1 className="text-xl font-bold">{room.name}</h1>
-            <p className="text-sm text-muted-foreground">Welcome, {participantName}</p>
-            {groupBalanceData.group_name && (
-              <p className="text-xs text-muted-foreground">
-                Member of: {groupBalanceData.group_name}
-              </p>
-            )}
+        <div className="container mx-auto px-4 py-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-xl font-bold">{room.name}</h1>
+              <p className="text-sm text-muted-foreground">Welcome, {participantName}</p>
+              {groupBalanceData.group_name && (
+                <p className="text-xs text-muted-foreground">
+                  Member of: {groupBalanceData.group_name}
+                </p>
+              )}
+            </div>
+            <div className="flex items-center gap-2">
+              {!isStandalone && accessToken && (
+                <TransferToPWAButton accessToken={accessToken} />
+              )}
+              <Button variant="outline" size="sm" onClick={handleLeaveRoom}>
+                <ArrowLeft className="mr-1 h-4 w-4" />
+                Leave Room
+              </Button>
+            </div>
           </div>
-          <Button variant="outline" size="sm" onClick={() => {
-            clearParticipant()
-            navigate('/')
-          }}>
-            Leave Room
-          </Button>
         </div>
       </header>
 
@@ -149,7 +181,7 @@ export default function ParticipantRoom() {
               <DollarSign className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">${groupBalanceData.total_room_expenses.toFixed(2)}</div>
+              <div className="text-2xl font-bold">{formatCurrency(totalRoomExpenses)}</div>
               <p className="text-xs text-muted-foreground mt-1">
                 Split among {groupBalanceData.total_entities} {groupBalanceData.total_entities === 1 ? 'entity' : 'entities'}
               </p>
@@ -164,7 +196,7 @@ export default function ParticipantRoom() {
               <Receipt className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">${myEntityBalance.totalSpent.toFixed(2)}</div>
+              <div className="text-2xl font-bold">{formatCurrency(myEntityBalance.totalSpent)}</div>
               {myEntityBalance.entityType === 'group' && myEntityBalance.memberNames.length > 1 && (
                 <p className="text-xs text-muted-foreground mt-1">
                   {myEntityBalance.memberNames.join(', ')}
@@ -182,10 +214,10 @@ export default function ParticipantRoom() {
             </CardHeader>
             <CardContent>
               <div className={`text-2xl font-bold ${myEntityBalance.balance >= 0 ? 'text-green-600' : 'text-red-600'}`}>
-                {myEntityBalance.balance >= 0 ? '+' : ''}${myEntityBalance.balance.toFixed(2)}
+                {myEntityBalance.balance >= 0 ? '+' : ''}{formatCurrency(myEntityBalance.balance)}
               </div>
               <p className="text-xs text-muted-foreground mt-1">
-                Fair share: ${myEntityBalance.fairShare.toFixed(2)}
+                Fair share: {formatCurrency(myEntityBalance.fairShare)}
               </p>
               <p className="text-xs text-muted-foreground">
                 {myEntityBalance.balance >= 0 ? 
@@ -224,8 +256,8 @@ export default function ParticipantRoom() {
                         </span>
                       </div>
                       <p className="text-sm text-muted-foreground">
-                        Spent: ${entity.total_spent.toFixed(2)} • 
-                        Fair share: ${groupBalanceData.fair_share_per_entity.toFixed(2)}
+                        Spent: {formatCurrency(entity.total_spent)} • 
+                        Fair share: {formatCurrency(groupBalanceData.fair_share_per_entity)}
                       </p>
                       {entity.entity_type === 'group' && entity.member_names.length > 1 && (
                         <p className="text-xs text-muted-foreground">
@@ -235,7 +267,7 @@ export default function ParticipantRoom() {
                     </div>
                     <div className={`text-right ${balance >= 0 ? 'text-green-600' : 'text-red-600'}`}>
                       <div className="font-semibold">
-                        {balance >= 0 ? '+' : ''}${balance.toFixed(2)}
+                        {balance >= 0 ? '+' : ''}{formatCurrency(balance)}
                       </div>
                       <div className="text-xs">
                         {balance >= 0 ? 'owed' : 'owes'}
@@ -264,10 +296,10 @@ export default function ParticipantRoom() {
                   Add an expense that you paid for{myEntityBalance.entityType === 'group' ? ' your group' : ' yourself'}.
                 </DialogDescription>
               </DialogHeader>
-              <form onSubmit={(e) => {
-                e.preventDefault()
-                addExpense()
-              }} className="space-y-4">
+                             <form onSubmit={(e) => {
+                 e.preventDefault()
+                 addExpense()
+               }} className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="description">Description</Label>
                   <Input
@@ -299,9 +331,9 @@ export default function ParticipantRoom() {
                   >
                     Cancel
                   </Button>
-                                     <Button type="submit" disabled={addExpenseMutation.isPending}>
-                     {addExpenseMutation.isPending ? 'Adding...' : 'Add Expense'}
-                   </Button>
+                  <Button type="submit" disabled={addExpenseMutation.isPending}>
+                    {addExpenseMutation.isPending ? 'Adding...' : 'Add Expense'}
+                  </Button>
                 </div>
               </form>
             </DialogContent>
@@ -336,7 +368,7 @@ export default function ParticipantRoom() {
                     </p>
                   </div>
                   <div className="text-lg font-semibold">
-                    ${expense.amount.toFixed(2)}
+                    {formatCurrency(expense.amount)}
                   </div>
                 </div>
               ))
