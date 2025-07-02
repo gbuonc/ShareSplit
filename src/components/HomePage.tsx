@@ -31,6 +31,20 @@ export default function HomePage() {
 
   return (
     <div className="container mx-auto px-4 py-16 max-w-4xl">
+      
+      <div className="text-center mb-12">
+        <h1 className="text-4xl font-bold tracking-tight text-foreground mb-4">
+          Welcome to SplitEx
+        </h1>
+        <p className="text-xl text-muted-foreground mb-8">
+          The easiest way to track shared expenses with friends, family, and groups.
+        </p>
+        
+        {/* PWA Install Button */}
+        <div className="flex justify-center mb-6">
+          <InstallButton variant="default" size="lg" />
+        </div>
+      </div>
       {/* Join Room by Code Section */}
       <div className="mb-10 max-w-md mx-auto bg-white rounded-lg shadow p-6 border border-muted">
         <h2 className="text-2xl font-bold mb-2 text-center">Join a Room</h2>
@@ -52,19 +66,6 @@ export default function HomePage() {
             Join Room
           </button>
         </form>
-      </div>
-      <div className="text-center mb-12">
-        <h1 className="text-4xl font-bold tracking-tight text-foreground mb-4">
-          Welcome to SplitEx
-        </h1>
-        <p className="text-xl text-muted-foreground mb-8">
-          The easiest way to track shared expenses with friends, family, and groups.
-        </p>
-        
-        {/* PWA Install Button */}
-        <div className="flex justify-center mb-6">
-          <InstallButton variant="default" size="lg" />
-        </div>
       </div>
 
       {/* iOS Install Instructions */}
