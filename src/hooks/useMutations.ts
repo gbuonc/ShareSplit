@@ -6,6 +6,7 @@ interface AddExpenseData {
   amount: number
   roomId: number
   participantId: number
+  splitType: string
 }
 
 interface CreateParticipantData {
@@ -34,6 +35,19 @@ interface EnableTokenReuseData {
   roomId: number
 }
 
+interface UpdateExpenseData {
+  id: number
+  description: string
+  amount: number
+  splitType: string
+  participantId: number
+}
+
+interface DeleteExpenseData {
+  id: number
+  participantId: number
+}
+
 export function useAddExpense() {
   const queryClient = useQueryClient()
 
@@ -46,7 +60,8 @@ export function useAddExpense() {
             description: data.description.trim(),
             amount: data.amount,
             room_id: data.roomId,
-            paid_by_participant_id: data.participantId
+            paid_by_participant_id: data.participantId,
+            split_type: data.splitType
           }
         ])
 
@@ -58,6 +73,7 @@ export function useAddExpense() {
       queryClient.invalidateQueries({ queryKey: ['participant-expenses', variables.roomId] })
       queryClient.invalidateQueries({ queryKey: ['group-balance'] })
       queryClient.invalidateQueries({ queryKey: ['entity-expenses'] })
+      queryClient.invalidateQueries({ queryKey: ['entity-expenses-split-types'] })
     },
   })
 }
@@ -236,4 +252,82 @@ export function useDeleteGroup() {
       queryClient.invalidateQueries({ queryKey: ['room', variables.roomId] });
     },
   });
+}
+
+export function useUpdateExpense() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: async (data: UpdateExpenseData) => {
+      // First verify the participant owns this expense
+      const { data: expenseData, error: checkError } = await supabase
+        .from('expenses')
+        .select('paid_by_participant_id, room_id')
+        .eq('id', data.id)
+        .single()
+
+      if (checkError) throw checkError
+      if (expenseData.paid_by_participant_id !== data.participantId) {
+        throw new Error('You can only edit your own expenses')
+      }
+
+      const { error } = await supabase
+        .from('expenses')
+        .update({
+          description: data.description.trim(),
+          amount: data.amount,
+          split_type: data.splitType
+        })
+        .eq('id', data.id)
+        .eq('paid_by_participant_id', data.participantId)
+
+      if (error) throw error
+      return { roomId: expenseData.room_id }
+    },
+    onSuccess: (data) => {
+      // Invalidate relevant queries
+      queryClient.invalidateQueries({ queryKey: ['room', data.roomId.toString()] })
+      queryClient.invalidateQueries({ queryKey: ['participant-expenses', data.roomId] })
+      queryClient.invalidateQueries({ queryKey: ['group-balance'] })
+      queryClient.invalidateQueries({ queryKey: ['entity-expenses'] })
+      queryClient.invalidateQueries({ queryKey: ['entity-expenses-split-types'] })
+    },
+  })
+}
+
+export function useDeleteExpense() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: async (data: DeleteExpenseData) => {
+      // First verify the participant owns this expense
+      const { data: expenseData, error: checkError } = await supabase
+        .from('expenses')
+        .select('paid_by_participant_id, room_id')
+        .eq('id', data.id)
+        .single()
+
+      if (checkError) throw checkError
+      if (expenseData.paid_by_participant_id !== data.participantId) {
+        throw new Error('You can only delete your own expenses')
+      }
+
+      const { error } = await supabase
+        .from('expenses')
+        .delete()
+        .eq('id', data.id)
+        .eq('paid_by_participant_id', data.participantId)
+
+      if (error) throw error
+      return { roomId: expenseData.room_id }
+    },
+    onSuccess: (data) => {
+      // Invalidate relevant queries
+      queryClient.invalidateQueries({ queryKey: ['room', data.roomId.toString()] })
+      queryClient.invalidateQueries({ queryKey: ['participant-expenses', data.roomId] })
+      queryClient.invalidateQueries({ queryKey: ['group-balance'] })
+      queryClient.invalidateQueries({ queryKey: ['entity-expenses'] })
+      queryClient.invalidateQueries({ queryKey: ['entity-expenses-split-types'] })
+    },
+  })
 } 

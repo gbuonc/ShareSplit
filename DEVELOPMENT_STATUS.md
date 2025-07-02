@@ -186,4 +186,35 @@ The current implementation satisfies the core MVP requirements:
 - ✅ Mobile-first design
 - ✅ Secure access control
 
-**Ready for initial user testing and feedback collection!** 
+**Ready for initial user testing and feedback collection!**
+
+## Recent Updates
+
+### Fair Share Calculation Fix (Latest)
+
+**Issue**: Fair share calculations were incorrect when mixing split types within the same room.
+
+**Example Problem**: 
+- Group A (4 people) pays €90 with "per person" split
+- Group B (5 people) pays €0  
+- Expected: Group A should owe €40, Group B should owe €50
+- Actual: Group A showed €85 fair share, Group B showed €95 fair share
+
+**Root Cause**: The system was incorrectly adding fair shares from BOTH split methods (by_groups + by_participants) regardless of the actual split type of each expense.
+
+**Solution**:
+1. **Updated database function** `get_group_balance_data_with_token()` to separately calculate:
+   - `expenses_by_groups`: Total expenses split by groups
+   - `expenses_by_participants`: Total expenses split by participants  
+   - `fair_share_by_groups`: Fair share of group-split expenses
+   - `fair_share_by_participants`: Fair share per person of participant-split expenses
+
+2. **Updated TypeScript interfaces** to reflect the new structure
+3. **Fixed frontend calculation** to use the correct fields
+
+**Current Logic**:
+- For expenses split "by groups": Cost ÷ number of entities
+- For expenses split "by participants": Cost ÷ total participants × entity member count
+- Total fair share = fair_share_by_groups + (fair_share_by_participants × member_count)
+
+This ensures each expense is calculated with its designated split method only. 

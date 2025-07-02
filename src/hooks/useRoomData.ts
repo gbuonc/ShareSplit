@@ -30,6 +30,7 @@ interface Expense {
   amount: number
   created_at: string
   paid_by_participant_id: number
+  split_type?: string
   participants: { name: string }
 }
 

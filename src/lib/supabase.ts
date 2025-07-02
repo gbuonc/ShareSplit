@@ -103,6 +103,7 @@ export type Database = {
           amount: number
           room_id: number | null
           paid_by_participant_id: number | null
+          split_type: string | null
         }
         Insert: {
           id?: number
@@ -111,6 +112,7 @@ export type Database = {
           amount: number
           room_id?: number | null
           paid_by_participant_id?: number | null
+          split_type?: string | null
         }
         Update: {
           id?: number
@@ -119,6 +121,7 @@ export type Database = {
           amount?: number
           room_id?: number | null
           paid_by_participant_id?: number | null
+          split_type?: string | null
         }
       }
     }

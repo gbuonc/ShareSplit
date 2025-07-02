@@ -12,19 +12,24 @@ interface Expense {
   amount: number
   created_at: string
   paid_by_participant_id: number
+  split_type?: string
   participants: { name: string }
 }
 
-interface GroupBalanceData {
+export interface GroupBalanceData {
   room_id: number
   room_name: string
   participant_id: number
   participant_name: string
   participant_group_id: number | null
   group_name: string | null
-  total_room_expenses: number
+  total_expenses: number
   total_entities: number
-  fair_share_per_entity: number
+  total_participants: number
+  expenses_by_groups: number
+  expenses_by_participants: number
+  fair_share_by_groups: number
+  fair_share_by_participants: number
 }
 
 interface EntityExpense {
@@ -33,6 +38,18 @@ interface EntityExpense {
   entity_type: 'group' | 'individual'
   total_spent: number
   member_names: string[]
+}
+
+export interface EntityExpenseWithSplitTypes {
+  entity_id: string
+  entity_name: string
+  entity_type: 'group' | 'individual'
+  spent_by_groups: number
+  spent_by_participants: number
+  total_spent_by_groups: number
+  total_spent_by_participants: number
+  member_names: string[]
+  member_count: number
 }
 
 interface TokenValidationData {
@@ -187,5 +204,41 @@ export function useEntityExpenses(accessToken: string | undefined) {
     },
     enabled: !!accessToken,
     staleTime: 1000 * 30, // 30 seconds
+  })
+}
+
+export function useEntityExpensesWithSplitTypes(accessToken: string | undefined) {
+  return useQuery({
+    queryKey: ['entityExpensesWithSplitTypes', accessToken],
+    queryFn: async () => {
+      if (!accessToken) throw new Error('No access token')
+
+      const { data, error } = await supabase.rpc('get_entity_expenses_with_split_types', {
+        token_input: accessToken,
+      })
+
+      if (error) throw error
+
+      return data?.map((item: {
+        entity_id: string;
+        entity_name: string;
+        entity_type: 'group' | 'individual';
+        spent_by_groups: number;
+        spent_by_participants: number;
+        member_names: string[];
+        member_count: number;
+      }) => ({
+        entity_id: item.entity_id,
+        entity_name: item.entity_name,
+        entity_type: item.entity_type,
+        spent_by_groups: item.spent_by_groups || 0,
+        spent_by_participants: item.spent_by_participants || 0,
+        total_spent_by_groups: item.spent_by_groups || 0,
+        total_spent_by_participants: item.spent_by_participants || 0,
+        member_names: item.member_names || [],
+        member_count: item.member_count || 0,
+      })) as EntityExpenseWithSplitTypes[] || []
+    },
+    enabled: !!accessToken,
   })
 } 

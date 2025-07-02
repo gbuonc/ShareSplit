@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Plus, Copy, Link as LinkIcon, Users, DollarSign, Check, Trash2, RotateCcw } from 'lucide-react'
+import { Plus, Copy, Link as LinkIcon, Users, DollarSign, Check, Trash2, RotateCcw, ArrowLeft } from 'lucide-react'
 import * as TooltipPrimitive from '@radix-ui/react-tooltip'
 
 function Tooltip({ label, children }: { label: string, children: React.ReactNode }) {
@@ -183,8 +183,18 @@ export default function RoomDetail() {
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">{room.name}</h1>
-          <p className="text-muted-foreground">
+          <div className="flex items-center gap-3 mb-2">
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => navigate('/admin')}
+              className="h-8 w-8 p-0"
+            >
+              <ArrowLeft className="h-4 w-4" />
+            </Button>
+            <h1 className="text-3xl font-bold tracking-tight">{room.name}</h1>
+          </div>
+          <p className="text-muted-foreground ml-11">
             Created {new Date(room.created_at).toLocaleDateString()}
           </p>
         </div>
@@ -288,44 +298,29 @@ export default function RoomDetail() {
         </div>
       </div>
 
-      {/* Summary cards */}
-      <div className="grid gap-4 md:grid-cols-4">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Groups</CardTitle>
+      {/* Compact Summary Row */}
+      <div className="flex w-full items-stretch justify-between bg-white rounded-lg border divide-x divide-muted mb-6">
+        <div className="flex-1 flex flex-col items-center justify-center px-2 py-3">
+          <div className="flex items-center gap-2 mb-1">
             <Users className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{groupCount}</div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Participants</CardTitle>
+            <span className="text-xs font-medium">Groups</span>
+          </div>
+          <div className="text-lg font-bold">{groupCount}</div>
+        </div>
+        <div className="flex-1 flex flex-col items-center justify-center px-2 py-3">
+          <div className="flex items-center gap-2 mb-1">
             <Users className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{participants.length}</div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Expenses</CardTitle>
+            <span className="text-xs font-medium">Participants</span>
+          </div>
+          <div className="text-lg font-bold">{participants.length}</div>
+        </div>
+        <div className="flex-1 flex flex-col items-center justify-center px-2 py-3">
+          <div className="flex items-center gap-2 mb-1">
             <DollarSign className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">${totalExpenses.toFixed(2)}</div>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Expenses Count</CardTitle>
-            <DollarSign className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{expenses.length}</div>
-          </CardContent>
-        </Card>
+            <span className="text-xs font-medium">Total Expenses</span>
+          </div>
+          <div className="text-lg font-bold">${totalExpenses.toFixed(2)}</div>
+        </div>
       </div>
 
       {/* Main two-column layout */}
@@ -608,7 +603,7 @@ export default function RoomDetail() {
 
         {/* Right: Expenses */}
         <div>
-          <h2 className="text-xl font-semibold mb-4">Expenses</h2>
+          <h2 className="text-xl font-semibold mb-4">Expenses <span className="text-muted-foreground text-base font-normal">({expenses.length})</span></h2>
           {expenses.length === 0 ? (
             <div className="py-8 text-center text-muted-foreground">No expenses yet</div>
           ) : (
@@ -616,7 +611,12 @@ export default function RoomDetail() {
               {expenses.map((expense, idx) => (
                 <div key={expense.id} className={"flex items-center justify-between px-4 py-4 " + (idx === 0 ? '' : '')}>
                   <div>
-                    <h3 className="font-semibold">{expense.description}</h3>
+                    <div className="flex items-center gap-2 mb-1">
+                      <h3 className="font-semibold">{expense.description}</h3>
+                      <span className="text-xs px-2 py-1 rounded-full bg-secondary text-secondary-foreground">
+                        {expense.split_type === 'by_participants' ? 'Per Person' : 'Per Group'}
+                      </span>
+                    </div>
                     <p className="text-sm text-muted-foreground">
                       Paid by {expense.participants?.name} • {new Date(expense.created_at).toLocaleDateString()}
                     </p>
