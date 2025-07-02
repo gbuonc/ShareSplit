@@ -73,7 +73,7 @@ export function useAddExpense() {
       queryClient.invalidateQueries({ queryKey: ['participant-expenses', variables.roomId] })
       queryClient.invalidateQueries({ queryKey: ['group-balance'] })
       queryClient.invalidateQueries({ queryKey: ['entity-expenses'] })
-      queryClient.invalidateQueries({ queryKey: ['entity-expenses-split-types'] })
+      queryClient.invalidateQueries({ queryKey: ['entityExpensesWithSplitTypes'] })
     },
   })
 }
@@ -290,7 +290,7 @@ export function useUpdateExpense() {
       queryClient.invalidateQueries({ queryKey: ['participant-expenses', data.roomId] })
       queryClient.invalidateQueries({ queryKey: ['group-balance'] })
       queryClient.invalidateQueries({ queryKey: ['entity-expenses'] })
-      queryClient.invalidateQueries({ queryKey: ['entity-expenses-split-types'] })
+      queryClient.invalidateQueries({ queryKey: ['entityExpensesWithSplitTypes'] })
     },
   })
 }
@@ -327,7 +327,7 @@ export function useDeleteExpense() {
       queryClient.invalidateQueries({ queryKey: ['participant-expenses', data.roomId] })
       queryClient.invalidateQueries({ queryKey: ['group-balance'] })
       queryClient.invalidateQueries({ queryKey: ['entity-expenses'] })
-      queryClient.invalidateQueries({ queryKey: ['entity-expenses-split-types'] })
+      queryClient.invalidateQueries({ queryKey: ['entityExpensesWithSplitTypes'] })
     },
   })
 } 

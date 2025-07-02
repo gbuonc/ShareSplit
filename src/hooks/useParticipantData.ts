@@ -223,18 +223,18 @@ export function useEntityExpensesWithSplitTypes(accessToken: string | undefined)
         entity_id: string;
         entity_name: string;
         entity_type: 'group' | 'individual';
-        spent_by_groups: number;
-        spent_by_participants: number;
+        total_spent_by_groups: number;
+        total_spent_by_participants: number;
         member_names: string[];
         member_count: number;
       }) => ({
         entity_id: item.entity_id,
         entity_name: item.entity_name,
         entity_type: item.entity_type,
-        spent_by_groups: item.spent_by_groups || 0,
-        spent_by_participants: item.spent_by_participants || 0,
-        total_spent_by_groups: item.spent_by_groups || 0,
-        total_spent_by_participants: item.spent_by_participants || 0,
+        spent_by_groups: item.total_spent_by_groups || 0,
+        spent_by_participants: item.total_spent_by_participants || 0,
+        total_spent_by_groups: item.total_spent_by_groups || 0,
+        total_spent_by_participants: item.total_spent_by_participants || 0,
         member_names: item.member_names || [],
         member_count: item.member_count || 0,
       })) as EntityExpenseWithSplitTypes[] || []

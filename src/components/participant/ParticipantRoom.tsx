@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
-import { Plus, DollarSign, Users, Receipt, ArrowLeft, Edit2 } from 'lucide-react'
+import { Plus, Coins, Users, Receipt, ArrowLeft, Edit2 } from 'lucide-react'
 import { Switch } from '@/components/ui/switch'
 
 export default function ParticipantRoom() {
@@ -149,10 +149,10 @@ export default function ParticipantRoom() {
       }
     }
 
-    const fairShareByGroups = groupBalanceData.fair_share_by_groups
-    const fairShareByParticipants = groupBalanceData.fair_share_by_participants * myEntity.member_count
+    const fairShareByGroups = Number(groupBalanceData.fair_share_by_groups) || 0
+    const fairShareByParticipants = (Number(groupBalanceData.fair_share_by_participants) || 0) * myEntity.member_count
     const totalFairShare = fairShareByGroups + fairShareByParticipants
-    const totalSpent = myEntity.total_spent_by_groups + myEntity.total_spent_by_participants
+    const totalSpent = (Number(myEntity.total_spent_by_groups) || 0) + (Number(myEntity.total_spent_by_participants) || 0)
     const balance = totalSpent - totalFairShare
 
     return {
@@ -169,7 +169,7 @@ export default function ParticipantRoom() {
   const totalRoomExpenses = expenses.reduce((sum, expense) => sum + expense.amount, 0)
 
   const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount)
+    return amount.toFixed(2)
   }
 
   if (isLoading) {
@@ -221,7 +221,7 @@ export default function ParticipantRoom() {
         <div className="flex w-full items-stretch justify-between bg-white rounded-lg border divide-x divide-muted mb-6">
           <div className="flex-1 flex flex-col items-center justify-center px-2 py-3">
             <div className="flex items-center gap-2 mb-1">
-              <DollarSign className="h-4 w-4 text-muted-foreground" />
+              <Coins className="h-4 w-4 text-muted-foreground" />
               <span className="text-xs font-medium">Total Room Expenses</span>
             </div>
             <div className="text-lg font-bold">{formatCurrency(totalRoomExpenses)}</div>
@@ -267,10 +267,10 @@ export default function ParticipantRoom() {
             </CardHeader>
             <CardContent className="space-y-3">
               {entityExpenses.map((entity) => {
-                const fairShareByGroups = groupBalanceData.fair_share_by_groups
-                const fairShareByParticipants = groupBalanceData.fair_share_by_participants * entity.member_count
+                const fairShareByGroups = Number(groupBalanceData.fair_share_by_groups) || 0
+                const fairShareByParticipants = (Number(groupBalanceData.fair_share_by_participants) || 0) * entity.member_count
                 const totalFairShare = fairShareByGroups + fairShareByParticipants
-                const totalSpent = entity.total_spent_by_groups + entity.total_spent_by_participants
+                const totalSpent = (Number(entity.total_spent_by_groups) || 0) + (Number(entity.total_spent_by_participants) || 0)
                 const balance = totalSpent - totalFairShare
                 
                 return (
@@ -344,7 +344,7 @@ export default function ParticipantRoom() {
                     />
                   </div>
                   <div>
-                    <Label htmlFor="amount">Amount ($)</Label>
+                    <Label htmlFor="amount">Amount</Label>
                     <Input
                       id="amount"
                       type="number"
@@ -447,7 +447,7 @@ export default function ParticipantRoom() {
                 />
               </div>
               <div>
-                <Label htmlFor="edit-amount">Amount ($)</Label>
+                <Label htmlFor="edit-amount">Amount</Label>
                 <Input
                   id="edit-amount"
                   type="number"

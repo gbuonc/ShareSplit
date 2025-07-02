@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Plus, Copy, Link as LinkIcon, Users, DollarSign, Check, Trash2, RotateCcw, ArrowLeft } from 'lucide-react'
+import { Plus, Copy, Link as LinkIcon, Users, Coins, Check, Trash2, RotateCcw, ArrowLeft } from 'lucide-react'
 import * as TooltipPrimitive from '@radix-ui/react-tooltip'
 
 function Tooltip({ label, children }: { label: string, children: React.ReactNode }) {
@@ -316,7 +316,7 @@ export default function RoomDetail() {
         </div>
         <div className="flex-1 flex flex-col items-center justify-center px-2 py-3">
           <div className="flex items-center gap-2 mb-1">
-            <DollarSign className="h-4 w-4 text-muted-foreground" />
+                            <Coins className="h-4 w-4 text-muted-foreground" />
             <span className="text-xs font-medium">Total Expenses</span>
           </div>
           <div className="text-lg font-bold">${totalExpenses.toFixed(2)}</div>
@@ -622,7 +622,7 @@ export default function RoomDetail() {
                     </p>
                   </div>
                   <div className="text-lg font-semibold">
-                    ${expense.amount.toFixed(2)}
+                    {expense.amount.toFixed(2)}
                   </div>
                 </div>
               ))}

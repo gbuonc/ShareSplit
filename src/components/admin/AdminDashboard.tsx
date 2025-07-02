@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
-import { Plus, Users, DollarSign, Trash2 } from 'lucide-react'
+import { Plus, Users, Coins, Trash2 } from 'lucide-react'
 
 interface Room {
   id: number
@@ -267,8 +267,8 @@ export default function AdminDashboard() {
                     <span>{room.participant_count} {room.participant_count === 1 ? 'participant' : 'participants'}</span>
                   </div>
                   <div className="flex items-center">
-                    <DollarSign className="mr-1 h-4 w-4 text-muted-foreground" />
-                    <span>${room.total_expenses.toFixed(2)}</span>
+                    <Coins className="mr-1 h-4 w-4 text-muted-foreground" />
+                    <span>{room.total_expenses.toFixed(2)}</span>
                   </div>
                 </div>
               </CardContent>

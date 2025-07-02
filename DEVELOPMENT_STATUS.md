@@ -195,10 +195,10 @@ The current implementation satisfies the core MVP requirements:
 **Issue**: Fair share calculations were incorrect when mixing split types within the same room.
 
 **Example Problem**: 
-- Group A (4 people) pays €90 with "per person" split
-- Group B (5 people) pays €0  
-- Expected: Group A should owe €40, Group B should owe €50
-- Actual: Group A showed €85 fair share, Group B showed €95 fair share
+- Group A (4 people) pays 90.00 with "per person" split
+- Group B (5 people) pays 0.00  
+- Expected: Group A should owe 40.00, Group B should owe 50.00
+- Actual: Group A showed 85.00 fair share, Group B showed 95.00 fair share
 
 **Root Cause**: The system was incorrectly adding fair shares from BOTH split methods (by_groups + by_participants) regardless of the actual split type of each expense.
 
