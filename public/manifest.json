@@ -2,7 +2,7 @@
   "name": "LinkEase - Effortless Shared Expenses",
   "short_name": "LinkEase",
   "description": "Effortless shared expenses for groups and friends",
-  "theme_color": "#6366f1",
+  "theme_color": "#c3e647",
   "background_color": "#ffffff",
   "display": "standalone",
   "orientation": "portrait",
@@ -13,21 +13,6 @@
     "client_mode": "navigate-existing"
   },
   "categories": ["finance", "productivity", "utilities"],
-  "shortcuts": [
-    {
-      "name": "Join Room",
-      "short_name": "Join",
-      "description": "Join a room with an access link",
-      "url": "/",
-      "icons": [
-        {
-          "src": "/icons/icon-96x96.svg",
-          "sizes": "96x96",
-          "type": "image/svg+xml"
-        }
-      ]
-    }
-  ],
   "share_target": {
     "action": "/",
     "method": "GET",
