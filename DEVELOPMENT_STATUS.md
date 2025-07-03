@@ -1,4 +1,4 @@
-# SplitEx Development Status
+# LinkEase Development Status
 
 ## ✅ Phase 1: Backend and Admin Foundation - COMPLETED
 

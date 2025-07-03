@@ -88,7 +88,7 @@ export function InstallDrawer({ delay = 3000, showOncePerSession = true }: Insta
         <SheetHeader className="text-center">
           <SheetTitle className="flex items-center justify-center gap-2">
             <Smartphone className="h-5 w-5 text-primary" />
-            Install SplitEx
+                              Install LinkEase
           </SheetTitle>
           <SheetDescription>
             Install the app for a better experience with offline access and quick launch from your home screen.

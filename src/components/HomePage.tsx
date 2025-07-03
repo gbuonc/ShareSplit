@@ -34,7 +34,7 @@ export default function HomePage() {
       
       <div className="text-center mb-12">
         <h1 className="text-4xl font-bold tracking-tight text-foreground mb-4">
-          Welcome to SplitEx
+                        Welcome to LinkEase
         </h1>
         <p className="text-xl text-muted-foreground mb-8">
           The easiest way to track shared expenses with friends, family, and groups.
@@ -110,7 +110,7 @@ export default function HomePage() {
 
       <div className="text-center text-sm text-muted-foreground">
         <p>
-          SplitEx makes expense sharing simple. Participants join with just a link,
+                      LinkEase makes expense sharing effortless. Participants join with just a link,
           no apps to download or accounts to create.
         </p>
         <p className="mt-2">

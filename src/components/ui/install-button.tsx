@@ -93,7 +93,7 @@ export function IOSInstallInstructions() {
         <Smartphone className="h-5 w-5 text-blue-600 mt-0.5" />
         <div className="flex-1">
           <h3 className="text-sm font-medium text-blue-900">
-            Install SplitEx on your iPhone
+                                Install LinkEase on your iPhone
           </h3>
           <div className="mt-2 text-sm text-blue-700">
             <ol className="list-decimal list-inside space-y-1">

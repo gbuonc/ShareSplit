@@ -1,6 +1,6 @@
-# SplitEx - Expense Sharing App
+# LinkEase - Effortless Shared Expenses
 
-A frictionless, mobile-first web application that allows groups of people to track shared expenses and balances without requiring user accounts for participants. Built with React Query for optimal state management and real-time updates.
+An effortless, mobile-first web application that makes shared expenses simple for groups and friends. No accounts needed - participants join with just a link. Built with React Query for optimal state management and real-time updates.
 
 ## 🌟 Features
 
@@ -55,8 +55,8 @@ A frictionless, mobile-first web application that allows groups of people to tra
 ### 1. Clone the Repository
 
 \`\`\`bash
-git clone <repository-url>
-cd splitEx
+git clone https://github.com/gbuonc/linkease.git
+cd linkease
 \`\`\`
 
 ### 2. Install Dependencies
@@ -443,6 +443,6 @@ If you encounter any issues or have questions:
 
 ---
 
-**SplitEx** - Making group expense sharing simple, fair, and frictionless! 🎉
+**LinkEase** - Making group expense sharing simple, fair, and effortless! 🎉
 
-*Built with React Query for optimal performance and user experience.*
+*Built with React Query for optimal performance and effortless user experience.*

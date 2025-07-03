@@ -1,7 +1,7 @@
 {
-  "name": "SplitEx - Expense Splitter",
-  "short_name": "SplitEx",
-  "description": "Split expenses easily with friends and family",
+  "name": "LinkEase - Effortless Shared Expenses",
+  "short_name": "LinkEase",
+  "description": "Effortless shared expenses for groups and friends",
   "theme_color": "#6366f1",
   "background_color": "#ffffff",
   "display": "standalone",
@@ -38,7 +38,7 @@
   "file_handlers": [],
   "protocol_handlers": [
     {
-      "protocol": "web+splitex",
+      "protocol": "web+linkease",
       "url": "/access/%s"
     }
   ],

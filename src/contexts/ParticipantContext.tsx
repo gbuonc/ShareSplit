@@ -32,10 +32,10 @@ export function ParticipantProvider({ children }: ParticipantProviderProps) {
 
   useEffect(() => {
     // Load participant data from localStorage on mount
-    const storedParticipantId = localStorage.getItem('splitex_participant_id')
-    const storedRoomId = localStorage.getItem('splitex_room_id')
-    const storedParticipantName = localStorage.getItem('splitex_participant_name')
-    const storedAccessToken = localStorage.getItem('splitex_access_token')
+    const storedParticipantId = localStorage.getItem('linkease_participant_id')
+    const storedRoomId = localStorage.getItem('linkease_room_id')
+    const storedParticipantName = localStorage.getItem('linkease_participant_name')
+    const storedAccessToken = localStorage.getItem('linkease_access_token')
 
     if (storedParticipantId && storedRoomId && storedParticipantName && storedAccessToken) {
       setParticipantId(parseInt(storedParticipantId))
@@ -52,10 +52,10 @@ export function ParticipantProvider({ children }: ParticipantProviderProps) {
     setAccessToken(token)
 
     // Persist to localStorage
-    localStorage.setItem('splitex_participant_id', id.toString())
-    localStorage.setItem('splitex_room_id', roomId.toString())
-    localStorage.setItem('splitex_participant_name', name)
-    localStorage.setItem('splitex_access_token', token)
+            localStorage.setItem('linkease_participant_id', id.toString())
+        localStorage.setItem('linkease_room_id', roomId.toString())
+        localStorage.setItem('linkease_participant_name', name)
+        localStorage.setItem('linkease_access_token', token)
   }, [])
 
   const clearParticipant = useCallback(() => {
@@ -65,10 +65,10 @@ export function ParticipantProvider({ children }: ParticipantProviderProps) {
     setAccessToken(null)
 
     // Clear from localStorage
-    localStorage.removeItem('splitex_participant_id')
-    localStorage.removeItem('splitex_room_id')
-    localStorage.removeItem('splitex_participant_name')
-    localStorage.removeItem('splitex_access_token')
+          localStorage.removeItem('linkease_participant_id')
+      localStorage.removeItem('linkease_room_id')
+      localStorage.removeItem('linkease_participant_name')
+      localStorage.removeItem('linkease_access_token')
   }, [])
 
   const value = {

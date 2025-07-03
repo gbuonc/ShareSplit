@@ -49,7 +49,7 @@ The original PWA implementation had several critical user experience issues:
   },
   "protocol_handlers": [
     {
-      "protocol": "web+splitex",
+      "protocol": "web+linkease",
       "url": "/access/%s"
     }
   ]
@@ -118,7 +118,7 @@ The original PWA implementation had several critical user experience issues:
 const transferData = await createSessionTransfer(accessToken)
 
 // 2. Store in localStorage with expiration
-localStorage.setItem(`splitex_transfer_${token}`, JSON.stringify(data))
+      localStorage.setItem(`linkease_transfer_${token}`, JSON.stringify(data))
 
 // 3. Open transfer URL in PWA
 window.open(`${origin}/?transfer=${token}`)
@@ -171,7 +171,7 @@ if (isStandalone && !participantId) {
 2. **Push Notifications**: Alert users of new expenses
 3. **Native Sharing**: Better integration with OS share APIs
 4. **Biometric Auth**: Optional fingerprint/face unlock
-5. **Deep Linking**: Custom URL schemes (splitex://room/123)
+5. **Deep Linking**: Custom URL schemes (linkease://room/123)
 
 ### Known Limitations
 1. iOS Safari has limited PWA support

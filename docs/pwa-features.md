@@ -1,7 +1,7 @@
 # PWA Installation Features
 
 ## Overview
-SplitEx now includes comprehensive Progressive Web App (PWA) installation features to provide users with a native app-like experience.
+LinkEase now includes comprehensive Progressive Web App (PWA) installation features to provide users with a native app-like experience.
 
 ## Participant Access Flow
 

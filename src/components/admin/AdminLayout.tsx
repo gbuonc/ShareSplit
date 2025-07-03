@@ -38,7 +38,7 @@ export default function AdminLayout() {
       <header className="border-b">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center space-x-4">
-            <h1 className="text-xl font-bold">SplitEx Admin</h1>
+            <h1 className="text-xl font-bold">LinkEase Admin</h1>
             <nav className="hidden md:flex space-x-4">
               <Button 
                 variant="ghost" 
