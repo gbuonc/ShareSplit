@@ -9,7 +9,7 @@ import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Plus, Coins, Users, Receipt, ArrowLeft, Edit2 } from 'lucide-react'
-import { Switch } from '@/components/ui/switch'
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 
 export default function ParticipantRoom() {
   // Get participant context
@@ -216,7 +216,7 @@ export default function ParticipantRoom() {
         </div>
       </header>
 
-      <main className="container mx-auto px-4 py-6 space-y-6">
+      <main className="container mx-auto px-4 py-6 pb-24 space-y-6">
         {/* Compact Summary Row */}
         <div className="flex w-full items-stretch justify-between bg-white rounded-lg border divide-x divide-muted mb-6">
           <div className="flex-1 flex flex-col items-center justify-center px-2 py-3">
@@ -315,74 +315,6 @@ export default function ParticipantRoom() {
           </Card>
         )}
 
-        {/* Add Expense */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Add New Expense</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-              <DialogTrigger asChild>
-                <Button>
-                  <Plus className="mr-2 h-4 w-4" />
-                  Add Expense
-                </Button>
-              </DialogTrigger>
-              <DialogContent>
-                <DialogHeader>
-                  <DialogTitle>Add New Expense</DialogTitle>
-                  <DialogDescription>Enter the details of your expense.</DialogDescription>
-                </DialogHeader>
-                <div className="space-y-4">
-                  <div>
-                    <Label htmlFor="description">Description</Label>
-                    <Input
-                      id="description"
-                      value={newDescription}
-                      onChange={(e) => setNewDescription(e.target.value)}
-                      placeholder="Enter expense description"
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="amount">Amount</Label>
-                    <Input
-                      id="amount"
-                      type="number"
-                      step="0.01"
-                      value={newAmount}
-                      onChange={(e) => setNewAmount(e.target.value)}
-                      placeholder="0.00"
-                    />
-                  </div>
-                  <div>
-                    <Label>Split Method</Label>
-                    <div className="flex items-center space-x-3 mt-2">
-                      <span className={newSplitType === 'by_groups' ? 'font-bold' : 'text-muted-foreground'}>
-                        Per Group
-                      </span>
-                      <Switch
-                        checked={newSplitType === 'by_participants'}
-                        onCheckedChange={(checked) => setNewSplitType(checked ? 'by_participants' : 'by_groups')}
-                      />
-                      <span className={newSplitType === 'by_participants' ? 'font-bold' : 'text-muted-foreground'}>
-                        Per Person
-                      </span>
-                    </div>
-                  </div>
-                  <div className="flex justify-end space-x-2">
-                    <Button variant="outline" onClick={() => setDialogOpen(false)}>
-                      Cancel
-                    </Button>
-                    <Button onClick={addExpense} disabled={addMutation.isPending}>
-                      {addMutation.isPending ? 'Adding...' : 'Add Expense'}
-                    </Button>
-                  </div>
-                </div>
-              </DialogContent>
-            </Dialog>
-          </CardContent>
-        </Card>
-
         {/* Expenses List */}
         <Card>
           <CardHeader>
@@ -459,18 +391,19 @@ export default function ParticipantRoom() {
               </div>
               <div>
                 <Label>Split Method</Label>
-                <div className="flex items-center space-x-3 mt-2">
-                  <span className={editSplitType === 'by_groups' ? 'font-bold' : 'text-muted-foreground'}>
+                <ToggleGroup
+                  type="single"
+                  value={editSplitType}
+                  onValueChange={(value) => value && setEditSplitType(value as 'by_groups' | 'by_participants')}
+                  className="mt-2 grid w-full grid-cols-2"
+                >
+                  <ToggleGroupItem value="by_groups" aria-label="Per Group">
                     Per Group
-                  </span>
-                  <Switch
-                    checked={editSplitType === 'by_participants'}
-                    onCheckedChange={(checked) => setEditSplitType(checked ? 'by_participants' : 'by_groups')}
-                  />
-                  <span className={editSplitType === 'by_participants' ? 'font-bold' : 'text-muted-foreground'}>
+                  </ToggleGroupItem>
+                  <ToggleGroupItem value="by_participants" aria-label="Per Person">
                     Per Person
-                  </span>
-                </div>
+                  </ToggleGroupItem>
+                </ToggleGroup>
               </div>
               <div className="flex justify-between">
                 <Button
@@ -497,6 +430,72 @@ export default function ParticipantRoom() {
           </DialogContent>
         </Dialog>
       </main>
+
+      {/* Fixed Footer with Add Expense Button */}
+      <div className="fixed bottom-0 left-0 right-0 bg-white border-t shadow-lg p-4">
+        <div className="container mx-auto max-w-md">
+          <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+            <DialogTrigger asChild>
+              <Button size="lg" className="w-full">
+                <Plus className="mr-2 h-5 w-5" />
+                Add Expense
+              </Button>
+            </DialogTrigger>
+            <DialogContent>
+              <DialogHeader>
+                <DialogTitle>Add New Expense</DialogTitle>
+                <DialogDescription>Enter the details of your expense.</DialogDescription>
+              </DialogHeader>
+              <div className="space-y-4">
+                <div>
+                  <Label htmlFor="description">Description</Label>
+                  <Input
+                    id="description"
+                    value={newDescription}
+                    onChange={(e) => setNewDescription(e.target.value)}
+                    placeholder="Enter expense description"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="amount">Amount</Label>
+                  <Input
+                    id="amount"
+                    type="number"
+                    step="0.01"
+                    value={newAmount}
+                    onChange={(e) => setNewAmount(e.target.value)}
+                    placeholder="0.00"
+                  />
+                </div>
+                <div>
+                  <Label>Split Method</Label>
+                  <ToggleGroup
+                    type="single"
+                    value={newSplitType}
+                    onValueChange={(value) => value && setNewSplitType(value as 'by_groups' | 'by_participants')}
+                    className="mt-2 grid w-full grid-cols-2"
+                  >
+                    <ToggleGroupItem value="by_groups" aria-label="Per Group">
+                      Per Group
+                    </ToggleGroupItem>
+                    <ToggleGroupItem value="by_participants" aria-label="Per Person">
+                      Per Person
+                    </ToggleGroupItem>
+                  </ToggleGroup>
+                </div>
+                <div className="flex justify-end space-x-2">
+                  <Button variant="outline" onClick={() => setDialogOpen(false)}>
+                    Cancel
+                  </Button>
+                  <Button onClick={addExpense} disabled={addMutation.isPending}>
+                    {addMutation.isPending ? 'Adding...' : 'Add Expense'}
+                  </Button>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
+        </div>
+      </div>
     </div>
   )
 } 
