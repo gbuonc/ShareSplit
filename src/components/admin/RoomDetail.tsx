@@ -331,7 +331,7 @@ export default function RoomDetail() {
             <h2 className="text-xl font-semibold">Groups & Participants</h2>
           </div>
 
-          {participants.length === 0 ? (
+          {participants.length === 0 && groupedParticipants.length === 0 ? (
             <div className="py-8 text-center text-muted-foreground">No participants yet</div>
           ) : (
             <>
