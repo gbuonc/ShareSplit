@@ -8,7 +8,8 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
-import { Plus, Coins, Users, Receipt, ArrowLeft, Edit2 } from 'lucide-react'
+import { Header } from '@/components/ui/header'
+import { Plus, Coins, Users, Receipt, Edit2 } from 'lucide-react'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 
 export default function ParticipantRoom() {
@@ -204,25 +205,21 @@ export default function ParticipantRoom() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="border-b">
+      <Header showParticipantInfo={true} />
+      
+      {/* Room Info Section */}
+      <div className="border-b bg-muted/30">
         <div className="container mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-xl font-bold">{room.name}</h1>
-              <p className="text-sm text-muted-foreground">Welcome, {participantName}</p>
-              {groupBalanceData.group_name && (
-                <p className="text-xs text-muted-foreground">
-                  Member of: {groupBalanceData.group_name}
-                </p>
-              )}
-            </div>
-            <Button variant="outline" size="sm" onClick={() => { clearParticipant(); navigate('/rooms') }}>
-              <ArrowLeft className="mr-1 h-4 w-4" />
-              Leave Room
-            </Button>
+          <div className="text-center space-y-1">
+            <h1 className="text-2xl font-bold">{room.name}</h1>
+            {groupBalanceData.group_name && (
+              <p className="text-sm text-muted-foreground">
+                Member of: {groupBalanceData.group_name}
+              </p>
+            )}
           </div>
         </div>
-      </header>
+      </div>
 
       <main className="container mx-auto px-4 py-6 pb-24 space-y-6">
         {/* Compact Summary Row */}

@@ -41,6 +41,14 @@ export interface RoomData {
   expenses: Expense[]
 }
 
+interface AdminRoom {
+  id: number
+  name: string
+  created_at: string
+  participant_count: number
+  total_expenses: number
+}
+
 export function useRoomData(roomId: string | undefined, userId: string | undefined) {
   return useQuery({
     queryKey: ['room', roomId],
@@ -101,5 +109,40 @@ export function useRoomData(roomId: string | undefined, userId: string | undefin
     },
     enabled: !!roomId && !!userId,
     staleTime: 1000 * 60, // 1 minute
+  })
+}
+
+export function useAdminRooms(userId: string | undefined) {
+  return useQuery({
+    queryKey: ['admin-rooms', userId],
+    queryFn: async (): Promise<AdminRoom[]> => {
+      if (!userId) {
+        throw new Error('User ID is required')
+      }
+
+      const { data, error } = await supabase
+        .from('rooms')
+        .select(`
+          id,
+          name,
+          created_at,
+          participants(id),
+          expenses(amount)
+        `)
+        .eq('admin_id', userId)
+        .order('created_at', { ascending: false })
+
+      if (error) throw error
+
+      const roomsWithStats = data?.map(room => ({
+        ...room,
+        participant_count: room.participants?.length || 0,
+        total_expenses: room.expenses?.reduce((sum: number, exp: { amount: number }) => sum + (exp.amount || 0), 0) || 0
+      })) || []
+
+      return roomsWithStats
+    },
+    enabled: !!userId,
+    staleTime: 1000 * 30, // 30 seconds
   })
 } 

@@ -148,6 +148,24 @@ export function useAssignParticipantToGroup() {
   })
 }
 
+export function useCreateRoom() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: async (data: { name: string, admin_id: string }) => {
+      const { error } = await supabase
+        .from('rooms')
+        .insert([data])
+
+      if (error) throw error
+    },
+    onSuccess: () => {
+      // Invalidate admin dashboard queries to refetch the room list
+      queryClient.invalidateQueries({ queryKey: ['admin-rooms'] })
+    },
+  })
+}
+
 export function useDeleteRoom() {
   const queryClient = useQueryClient()
 

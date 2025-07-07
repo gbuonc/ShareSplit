@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@/contexts/AuthContext'
-import { supabase } from '@/lib/supabase'
+import { useAdminRooms } from '@/hooks/useRoomData'
+import { useCreateRoom, useDeleteRoom } from '@/hooks/useMutations'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -18,100 +19,47 @@ interface Room {
 }
 
 export default function AdminDashboard() {
-  const [rooms, setRooms] = useState<Room[]>([])
-  const [loading, setLoading] = useState(true)
+  // React Query hooks
+  const { user } = useAuth()
+  const { data: rooms = [], isLoading: loading, error } = useAdminRooms(user?.id)
+  const createRoomMutation = useCreateRoom()
+  const deleteRoomMutation = useDeleteRoom()
+  
+  // Local state for forms and dialogs
   const [newRoomName, setNewRoomName] = useState('')
-  const [createLoading, setCreateLoading] = useState(false)
   const [dialogOpen, setDialogOpen] = useState(false)
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
   const [roomToDelete, setRoomToDelete] = useState<Room | null>(null)
-  const [deleteLoading, setDeleteLoading] = useState(false)
   
-  const { user } = useAuth()
   const navigate = useNavigate()
-
-  useEffect(() => {
-    fetchRooms()
-  }, [])
-
-  const fetchRooms = async () => {
-    if (!user) return
-
-    try {
-      const { data, error } = await supabase
-        .from('rooms')
-        .select(`
-          id,
-          name,
-          created_at,
-          participants(id),
-          expenses(amount)
-        `)
-        .eq('admin_id', user.id)
-        .order('created_at', { ascending: false })
-
-      if (error) throw error
-
-      const roomsWithStats = data?.map(room => ({
-        ...room,
-        participant_count: room.participants?.length || 0,
-        total_expenses: room.expenses?.reduce((sum: number, exp: { amount: number }) => sum + (exp.amount || 0), 0) || 0
-      })) || []
-
-      setRooms(roomsWithStats)
-    } catch (error) {
-      console.error('Error fetching rooms:', error)
-    } finally {
-      setLoading(false)
-    }
-  }
 
   const createRoom = async () => {
     if (!user || !newRoomName.trim()) return
 
-    setCreateLoading(true)
     try {
-      const { error } = await supabase
-        .from('rooms')
-        .insert([
-          {
-            name: newRoomName.trim(),
-            admin_id: user.id
-          }
-        ])
-
-      if (error) throw error
+      await createRoomMutation.mutateAsync({
+        name: newRoomName.trim(),
+        admin_id: user.id
+      })
 
       setNewRoomName('')
       setDialogOpen(false)
-      fetchRooms() // Refresh the list
+      // No need to manually refresh - React Query will handle it via cache invalidation
     } catch (error) {
       console.error('Error creating room:', error)
-    } finally {
-      setCreateLoading(false)
     }
   }
 
   const deleteRoom = async () => {
     if (!roomToDelete) return
 
-    setDeleteLoading(true)
     try {
-      const { error } = await supabase
-        .from('rooms')
-        .delete()
-        .eq('id', roomToDelete.id)
-        .eq('admin_id', user?.id) // Extra security check
-
-      if (error) throw error
-
+      await deleteRoomMutation.mutateAsync(roomToDelete.id)
       setDeleteDialogOpen(false)
       setRoomToDelete(null)
-      fetchRooms() // Refresh the list
+      // No need to manually refresh - React Query will handle it via cache invalidation
     } catch (error) {
       console.error('Error deleting room:', error)
-    } finally {
-      setDeleteLoading(false)
     }
   }
 
@@ -126,13 +74,19 @@ export default function AdminDashboard() {
     setDeleteDialogOpen(true)
   }
 
-
-
   if (loading) {
     return (
       <div className="text-center py-8">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
         <p className="text-muted-foreground">Loading rooms...</p>
+      </div>
+    )
+  }
+
+  if (error) {
+    return (
+      <div className="text-center py-8">
+        <p className="text-destructive">Error loading rooms. Please try again.</p>
       </div>
     )
   }
@@ -180,8 +134,8 @@ export default function AdminDashboard() {
                 >
                   Cancel
                 </Button>
-                <Button type="submit" disabled={createLoading}>
-                  {createLoading ? 'Creating...' : 'Create Room'}
+                <Button type="submit" disabled={createRoomMutation.isPending}>
+                  {createRoomMutation.isPending ? 'Creating...' : 'Create Room'}
                 </Button>
               </div>
             </form>
@@ -212,9 +166,9 @@ export default function AdminDashboard() {
             <Button 
               variant="destructive" 
               onClick={deleteRoom}
-              disabled={deleteLoading}
+              disabled={deleteRoomMutation.isPending}
             >
-              {deleteLoading ? 'Deleting...' : 'Delete Room'}
+              {deleteRoomMutation.isPending ? 'Deleting...' : 'Delete Room'}
             </Button>
           </div>
         </DialogContent>

@@ -331,274 +331,280 @@ export default function RoomDetail() {
             <h2 className="text-xl font-semibold">Groups & Participants</h2>
           </div>
 
-          {/* Grouped participants */}
-          <div className="space-y-6">
-            {groupedParticipants.map(({ group, participants }) => (
-              <Card key={group.id} className="mb-2">
-                <CardHeader className="pb-2 flex flex-row items-center justify-between">
-                  <CardTitle className="text-base font-semibold">{group.name}</CardTitle>
-                  <button
-                    className="text-xs text-primary underline hover:text-primary/80 px-2 py-1"
-                    onClick={() => setEditingGroupId(editingGroupId === group.id ? null : group.id)}
-                  >
-                    {editingGroupId === group.id ? 'Done' : 'Edit'}
-                  </button>
-                </CardHeader>
-                <CardContent className="py-2">
-                  {participants.length === 0 ? (
-                    <p className="text-sm text-muted-foreground mb-2">No members yet</p>
-                  ) : (
-                    <div className="flex flex-col divide-y divide-muted">
-                      {participants.map((participant) => (
-                        <div key={participant.id} className="flex items-center justify-between py-2">
-                          <div className="flex items-center w-full">
-                            <div className="flex-1 min-w-0">
-                              <span className="font-medium truncate leading-tight block">{participant.name}</span>
-                              <div className="flex items-center gap-2 mt-0.5">
-                                <span className="font-mono text-xs bg-muted px-2 py-0.5 rounded">{participant.access_token}</span>
-                                <span className={`text-xs font-semibold ${participant.token_used ? 'text-red-600' : 'text-green-600'}`}>{participant.token_used ? 'Used' : 'Available'}</span>
-                              </div>
-                            </div>
-                            <div className="flex items-center gap-2 ml-4">
-                              {participant.token_used ? (
-                                <Tooltip label="New Link">
-                                  <Button
-                                    variant="outline"
-                                    size="icon"
-                                    onClick={() => regenerateToken(participant.id)}
-                                    disabled={regenerateTokenMutation.isPending}
-                                  >
-                                    <RotateCcw className="size-4" />
-                                    <span className="sr-only">New Link</span>
-                                  </Button>
-                                </Tooltip>
-                              ) : (
-                                <>
-                                  <Tooltip label="Copy Link">
-                                    <Button
-                                      variant="outline"
-                                      size="icon"
-                                      onClick={() => copyAccessLink(participant.access_token)}
-                                    >
-                                      <LinkIcon className="size-4" />
-                                      <span className="sr-only">Copy Link</span>
-                                    </Button>
-                                  </Tooltip>
-                                  <Tooltip label="Copy Code">
-                                    <Button
-                                      variant="outline"
-                                      size="icon"
-                                      onClick={() => copyToken(participant.access_token)}
-                                    >
-                                      {copiedToken === 'token-' + participant.access_token ? <Check className="size-4" /> : <Copy className="size-4" />}
-                                      <span className="sr-only">Copy Code</span>
-                                    </Button>
-                                  </Tooltip>
-                                </>
-                              )}
-                              {editingGroupId === group.id && (
-                                <Tooltip label="Remove">
-                                  <Dialog open={confirmRemoveId === participant.id} onOpenChange={open => setConfirmRemoveId(open ? participant.id : null)}>
-                                    <DialogTrigger asChild>
+          {participants.length === 0 ? (
+            <div className="py-8 text-center text-muted-foreground">No participants yet</div>
+          ) : (
+            <>
+              {/* Grouped participants */}
+              <div className="space-y-6">
+                {groupedParticipants.map(({ group, participants }) => (
+                  <Card key={group.id} className="mb-2">
+                    <CardHeader className="pb-2 flex flex-row items-center justify-between">
+                      <CardTitle className="text-base font-semibold">{group.name}</CardTitle>
+                      <button
+                        className="text-xs text-primary underline hover:text-primary/80 px-2 py-1"
+                        onClick={() => setEditingGroupId(editingGroupId === group.id ? null : group.id)}
+                      >
+                        {editingGroupId === group.id ? 'Done' : 'Edit'}
+                      </button>
+                    </CardHeader>
+                    <CardContent className="py-2">
+                      {participants.length === 0 ? (
+                        <p className="text-sm text-muted-foreground mb-2">No members yet</p>
+                      ) : (
+                        <div className="flex flex-col divide-y divide-muted">
+                          {participants.map((participant) => (
+                            <div key={participant.id} className="flex items-center justify-between py-2">
+                              <div className="flex items-center w-full">
+                                <div className="flex-1 min-w-0">
+                                  <span className="font-medium truncate leading-tight block">{participant.name}</span>
+                                  <div className="flex items-center gap-2 mt-0.5">
+                                    <span className="font-mono text-xs bg-muted px-2 py-0.5 rounded">{participant.access_token}</span>
+                                    <span className={`text-xs font-semibold ${participant.token_used ? 'text-red-600' : 'text-green-600'}`}>{participant.token_used ? 'Used' : 'Available'}</span>
+                                  </div>
+                                </div>
+                                <div className="flex items-center gap-2 ml-4">
+                                  {participant.token_used ? (
+                                    <Tooltip label="New Link">
                                       <Button
                                         variant="outline"
                                         size="icon"
-                                        onClick={() => setConfirmRemoveId(participant.id)}
-                                        disabled={removingId === participant.id}
-                                        className="hover:bg-red-50"
+                                        onClick={() => regenerateToken(participant.id)}
+                                        disabled={regenerateTokenMutation.isPending}
                                       >
-                                        <Trash2 className="size-4 text-red-600" />
-                                        <span className="sr-only">Remove</span>
+                                        <RotateCcw className="size-4" />
+                                        <span className="sr-only">New Link</span>
                                       </Button>
-                                    </DialogTrigger>
-                                    <DialogContent>
-                                      <DialogHeader>
-                                        <DialogTitle>Remove Participant</DialogTitle>
-                                        <DialogDescription>
-                                          Are you sure you want to remove <span className="font-semibold">{participant.name}</span>? This cannot be undone.
-                                        </DialogDescription>
-                                      </DialogHeader>
-                                      <div className="flex justify-end gap-2 mt-4">
-                                        <Button variant="outline" onClick={() => setConfirmRemoveId(null)}>
-                                          Cancel
-                                        </Button>
+                                    </Tooltip>
+                                  ) : (
+                                    <>
+                                      <Tooltip label="Copy Link">
                                         <Button
-                                          variant="destructive"
-                                          onClick={() => {
-                                            setConfirmRemoveId(null);
-                                            removeParticipant(participant.id);
-                                          }}
-                                          disabled={removingId === participant.id}
+                                          variant="outline"
+                                          size="icon"
+                                          onClick={() => copyAccessLink(participant.access_token)}
                                         >
-                                          Remove
+                                          <LinkIcon className="size-4" />
+                                          <span className="sr-only">Copy Link</span>
                                         </Button>
-                                      </div>
-                                    </DialogContent>
-                                  </Dialog>
-                                </Tooltip>
-                              )}
+                                      </Tooltip>
+                                      <Tooltip label="Copy Code">
+                                        <Button
+                                          variant="outline"
+                                          size="icon"
+                                          onClick={() => copyToken(participant.access_token)}
+                                        >
+                                          {copiedToken === 'token-' + participant.access_token ? <Check className="size-4" /> : <Copy className="size-4" />}
+                                          <span className="sr-only">Copy Code</span>
+                                        </Button>
+                                      </Tooltip>
+                                    </>
+                                  )}
+                                  {editingGroupId === group.id && (
+                                    <Tooltip label="Remove">
+                                      <Dialog open={confirmRemoveId === participant.id} onOpenChange={open => setConfirmRemoveId(open ? participant.id : null)}>
+                                        <DialogTrigger asChild>
+                                          <Button
+                                            variant="outline"
+                                            size="icon"
+                                            onClick={() => setConfirmRemoveId(participant.id)}
+                                            disabled={removingId === participant.id}
+                                            className="hover:bg-red-50"
+                                          >
+                                            <Trash2 className="size-4 text-red-600" />
+                                            <span className="sr-only">Remove</span>
+                                          </Button>
+                                        </DialogTrigger>
+                                        <DialogContent>
+                                          <DialogHeader>
+                                            <DialogTitle>Remove Participant</DialogTitle>
+                                            <DialogDescription>
+                                              Are you sure you want to remove <span className="font-semibold">{participant.name}</span>? This cannot be undone.
+                                            </DialogDescription>
+                                          </DialogHeader>
+                                          <div className="flex justify-end gap-2 mt-4">
+                                            <Button variant="outline" onClick={() => setConfirmRemoveId(null)}>
+                                              Cancel
+                                            </Button>
+                                            <Button
+                                              variant="destructive"
+                                              onClick={() => {
+                                                setConfirmRemoveId(null);
+                                                removeParticipant(participant.id);
+                                              }}
+                                              disabled={removingId === participant.id}
+                                            >
+                                              Remove
+                                            </Button>
+                                          </div>
+                                        </DialogContent>
+                                      </Dialog>
+                                    </Tooltip>
+                                  )}
+                                </div>
+                              </div>
                             </div>
-                          </div>
+                          ))}
                         </div>
-                      ))}
-                    </div>
-                  )}
-                  {editingGroupId === group.id && (
-                    <div className="flex justify-end mt-4">
-                      <Dialog open={confirmRemoveGroupId === group.id} onOpenChange={open => setConfirmRemoveGroupId(open ? group.id : null)}>
-                        <DialogTrigger asChild>
-                          <Button
-                            variant="destructive"
-                            size="sm"
-                            onClick={() => setConfirmRemoveGroupId(group.id)}
-                            disabled={deleteGroupMutation.isPending}
-                          >
-                            Remove Group
-                          </Button>
-                        </DialogTrigger>
-                        <DialogContent>
-                          <DialogHeader>
-                            <DialogTitle>Remove Group</DialogTitle>
-                            <DialogDescription>
-                              Are you sure you want to remove the group <span className="font-semibold">{group.name}</span>? This will remove all participants from this group, but not delete them.
-                            </DialogDescription>
-                          </DialogHeader>
-                          <div className="flex justify-end gap-2 mt-4">
-                            <Button variant="outline" onClick={() => setConfirmRemoveGroupId(null)}>
-                              Cancel
-                            </Button>
-                            <Button
-                              variant="destructive"
-                              onClick={() => {
-                                setConfirmRemoveGroupId(null);
-                                deleteGroupMutation.mutate({ groupId: group.id, roomId: room.id.toString() });
-                              }}
-                              disabled={deleteGroupMutation.isPending}
-                            >
-                              Remove Group
-                            </Button>
-                          </div>
-                        </DialogContent>
-                      </Dialog>
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
-            ))}
-
-            {/* Ungrouped participants */}
-            {ungroupedParticipants.length > 0 && (
-              <Card className="mb-2">
-                <CardHeader className="pb-2 flex flex-row items-center justify-between">
-                  <CardTitle className="text-base font-semibold">No Group</CardTitle>
-                  <button
-                    className="text-xs text-primary underline hover:text-primary/80 px-2 py-1"
-                    onClick={() => setEditingGroupId(editingGroupId === -1 ? null : -1)}
-                  >
-                    {editingGroupId === -1 ? 'Done' : 'Edit'}
-                  </button>
-                </CardHeader>
-                <CardContent className="py-2">
-                  <div className="flex flex-col divide-y divide-muted">
-                    {ungroupedParticipants.map((participant) => (
-                      <div key={participant.id} className="flex items-center justify-between py-2">
-                        <div className="flex items-center w-full">
-                          <div className="flex-1 min-w-0">
-                            <span className="font-medium truncate leading-tight block">{participant.name}</span>
-                            <div className="flex items-center gap-2 mt-0.5">
-                              <span className="font-mono text-xs bg-muted px-2 py-0.5 rounded">{participant.access_token}</span>
-                              <span className={`text-xs font-semibold ${participant.token_used ? 'text-red-600' : 'text-green-600'}`}>{participant.token_used ? 'Used' : 'Available'}</span>
-                            </div>
-                          </div>
-                          <div className="flex items-center gap-2 ml-4">
-                            {/* icons except remove */}
-                            {participant.token_used ? (
-                              <Tooltip label="New Link">
-                                <Button
-                                  variant="outline"
-                                  size="icon"
-                                  onClick={() => regenerateToken(participant.id)}
-                                  disabled={regenerateTokenMutation.isPending}
-                                >
-                                  <RotateCcw className="size-4" />
-                                  <span className="sr-only">New Link</span>
+                      )}
+                      {editingGroupId === group.id && (
+                        <div className="flex justify-end mt-4">
+                          <Dialog open={confirmRemoveGroupId === group.id} onOpenChange={open => setConfirmRemoveGroupId(open ? group.id : null)}>
+                            <DialogTrigger asChild>
+                              <Button
+                                variant="destructive"
+                                size="sm"
+                                onClick={() => setConfirmRemoveGroupId(group.id)}
+                                disabled={deleteGroupMutation.isPending}
+                              >
+                                Remove Group
+                              </Button>
+                            </DialogTrigger>
+                            <DialogContent>
+                              <DialogHeader>
+                                <DialogTitle>Remove Group</DialogTitle>
+                                <DialogDescription>
+                                  Are you sure you want to remove the group <span className="font-semibold">{group.name}</span>? This will remove all participants from this group, but not delete them.
+                                </DialogDescription>
+                              </DialogHeader>
+                              <div className="flex justify-end gap-2 mt-4">
+                                <Button variant="outline" onClick={() => setConfirmRemoveGroupId(null)}>
+                                  Cancel
                                 </Button>
-                              </Tooltip>
-                            ) : (
-                              <>
-                                <Tooltip label="Copy Link">
-                                  <Button
-                                    variant="outline"
-                                    size="icon"
-                                    onClick={() => copyAccessLink(participant.access_token)}
-                                  >
-                                    <LinkIcon className="size-4" />
-                                    <span className="sr-only">Copy Link</span>
-                                  </Button>
-                                </Tooltip>
-                                <Tooltip label="Copy Code">
-                                  <Button
-                                    variant="outline"
-                                    size="icon"
-                                    onClick={() => copyToken(participant.access_token)}
-                                  >
-                                    {copiedToken === 'token-' + participant.access_token ? <Check className="size-4" /> : <Copy className="size-4" />}
-                                    <span className="sr-only">Copy Code</span>
-                                  </Button>
-                                </Tooltip>
-                              </>
-                            )}
-                            {/* Remove button only in edit mode */}
-                            {editingGroupId === -1 && (
-                              <Tooltip label="Remove">
-                                <Dialog open={confirmRemoveId === participant.id} onOpenChange={open => setConfirmRemoveId(open ? participant.id : null)}>
-                                  <DialogTrigger asChild>
+                                <Button
+                                  variant="destructive"
+                                  onClick={() => {
+                                    setConfirmRemoveGroupId(null);
+                                    deleteGroupMutation.mutate({ groupId: group.id, roomId: room.id.toString() });
+                                  }}
+                                  disabled={deleteGroupMutation.isPending}
+                                >
+                                  Remove Group
+                                </Button>
+                              </div>
+                            </DialogContent>
+                          </Dialog>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
+                ))}
+
+                {/* Ungrouped participants */}
+                {ungroupedParticipants.length > 0 && (
+                  <Card className="mb-2">
+                    <CardHeader className="pb-2 flex flex-row items-center justify-between">
+                      <CardTitle className="text-base font-semibold">No Group</CardTitle>
+                      <button
+                        className="text-xs text-primary underline hover:text-primary/80 px-2 py-1"
+                        onClick={() => setEditingGroupId(editingGroupId === -1 ? null : -1)}
+                      >
+                        {editingGroupId === -1 ? 'Done' : 'Edit'}
+                      </button>
+                    </CardHeader>
+                    <CardContent className="py-2">
+                      <div className="flex flex-col divide-y divide-muted">
+                        {ungroupedParticipants.map((participant) => (
+                          <div key={participant.id} className="flex items-center justify-between py-2">
+                            <div className="flex items-center w-full">
+                              <div className="flex-1 min-w-0">
+                                <span className="font-medium truncate leading-tight block">{participant.name}</span>
+                                <div className="flex items-center gap-2 mt-0.5">
+                                  <span className="font-mono text-xs bg-muted px-2 py-0.5 rounded">{participant.access_token}</span>
+                                  <span className={`text-xs font-semibold ${participant.token_used ? 'text-red-600' : 'text-green-600'}`}>{participant.token_used ? 'Used' : 'Available'}</span>
+                                </div>
+                              </div>
+                              <div className="flex items-center gap-2 ml-4">
+                                {/* icons except remove */}
+                                {participant.token_used ? (
+                                  <Tooltip label="New Link">
                                     <Button
                                       variant="outline"
                                       size="icon"
-                                      onClick={() => setConfirmRemoveId(participant.id)}
-                                      disabled={removingId === participant.id}
-                                      className="hover:bg-red-50"
+                                      onClick={() => regenerateToken(participant.id)}
+                                      disabled={regenerateTokenMutation.isPending}
                                     >
-                                      <Trash2 className="size-4 text-red-600" />
-                                      <span className="sr-only">Remove</span>
+                                      <RotateCcw className="size-4" />
+                                      <span className="sr-only">New Link</span>
                                     </Button>
-                                  </DialogTrigger>
-                                  <DialogContent>
-                                    <DialogHeader>
-                                      <DialogTitle>Remove Participant</DialogTitle>
-                                      <DialogDescription>
-                                        Are you sure you want to remove <span className="font-semibold">{participant.name}</span>? This cannot be undone.
-                                      </DialogDescription>
-                                    </DialogHeader>
-                                    <div className="flex justify-end gap-2 mt-4">
-                                      <Button variant="outline" onClick={() => setConfirmRemoveId(null)}>
-                                        Cancel
-                                      </Button>
+                                  </Tooltip>
+                                ) : (
+                                  <>
+                                    <Tooltip label="Copy Link">
                                       <Button
-                                        variant="destructive"
-                                        onClick={() => {
-                                          setConfirmRemoveId(null);
-                                          removeParticipant(participant.id);
-                                        }}
-                                        disabled={removingId === participant.id}
+                                        variant="outline"
+                                        size="icon"
+                                        onClick={() => copyAccessLink(participant.access_token)}
                                       >
-                                        Remove
+                                        <LinkIcon className="size-4" />
+                                        <span className="sr-only">Copy Link</span>
                                       </Button>
-                                    </div>
-                                  </DialogContent>
-                                </Dialog>
-                              </Tooltip>
-                            )}
+                                    </Tooltip>
+                                    <Tooltip label="Copy Code">
+                                      <Button
+                                        variant="outline"
+                                        size="icon"
+                                        onClick={() => copyToken(participant.access_token)}
+                                      >
+                                        {copiedToken === 'token-' + participant.access_token ? <Check className="size-4" /> : <Copy className="size-4" />}
+                                        <span className="sr-only">Copy Code</span>
+                                      </Button>
+                                    </Tooltip>
+                                  </>
+                                )}
+                                {/* Remove button only in edit mode */}
+                                {editingGroupId === -1 && (
+                                  <Tooltip label="Remove">
+                                    <Dialog open={confirmRemoveId === participant.id} onOpenChange={open => setConfirmRemoveId(open ? participant.id : null)}>
+                                      <DialogTrigger asChild>
+                                        <Button
+                                          variant="outline"
+                                          size="icon"
+                                          onClick={() => setConfirmRemoveId(participant.id)}
+                                          disabled={removingId === participant.id}
+                                          className="hover:bg-red-50"
+                                        >
+                                          <Trash2 className="size-4 text-red-600" />
+                                          <span className="sr-only">Remove</span>
+                                        </Button>
+                                      </DialogTrigger>
+                                      <DialogContent>
+                                        <DialogHeader>
+                                          <DialogTitle>Remove Participant</DialogTitle>
+                                          <DialogDescription>
+                                            Are you sure you want to remove <span className="font-semibold">{participant.name}</span>? This cannot be undone.
+                                          </DialogDescription>
+                                        </DialogHeader>
+                                        <div className="flex justify-end gap-2 mt-4">
+                                          <Button variant="outline" onClick={() => setConfirmRemoveId(null)}>
+                                            Cancel
+                                          </Button>
+                                          <Button
+                                            variant="destructive"
+                                            onClick={() => {
+                                              setConfirmRemoveId(null);
+                                              removeParticipant(participant.id);
+                                            }}
+                                            disabled={removingId === participant.id}
+                                          >
+                                            Remove
+                                          </Button>
+                                        </div>
+                                      </DialogContent>
+                                    </Dialog>
+                                  </Tooltip>
+                                )}
+                              </div>
+                            </div>
                           </div>
-                        </div>
+                        ))}
                       </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            )}
-          </div>
+                    </CardContent>
+                  </Card>
+                )}
+              </div>
+            </>
+          )}
         </div>
 
         {/* Right: Expenses */}

@@ -1,10 +1,10 @@
 import { useEffect } from 'react'
 import { Outlet, useNavigate } from 'react-router-dom'
 import { useAuth } from '@/contexts/AuthContext'
-import { Button } from '@/components/ui/button'
+import { Header } from '@/components/ui/header'
 
 export default function AdminLayout() {
-  const { user, loading, signOut } = useAuth()
+  const { user, loading } = useAuth()
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -12,11 +12,6 @@ export default function AdminLayout() {
       navigate('/admin/login')
     }
   }, [user, loading, navigate])
-
-  const handleSignOut = async () => {
-    await signOut()
-    navigate('/')
-  }
 
   if (loading) {
     return (
@@ -35,30 +30,7 @@ export default function AdminLayout() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="border-b">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center space-x-4">
-            <h1 className="text-xl font-bold">LinkEase Admin</h1>
-            <nav className="hidden md:flex space-x-4">
-              <Button 
-                variant="ghost" 
-                onClick={() => navigate('/admin')}
-              >
-                Dashboard
-              </Button>
-            </nav>
-          </div>
-          
-          <div className="flex items-center space-x-4">
-            <span className="text-sm text-muted-foreground">
-              {user.email}
-            </span>
-            <Button variant="outline" size="sm" onClick={handleSignOut}>
-              Sign Out
-            </Button>
-          </div>
-        </div>
-      </header>
+      <Header showAdminActions={true} />
       
       <main className="container mx-auto px-4 py-8">
         <Outlet />
