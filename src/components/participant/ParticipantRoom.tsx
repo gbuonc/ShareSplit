@@ -252,7 +252,7 @@ export default function ParticipantRoom() {
               <Users className="h-4 w-4 text-muted-foreground" />
               <span className="text-xs font-medium">{myBalance.entityType === 'group' ? 'Group' : 'Your'} Balance</span>
             </div>
-            <div className={`text-lg font-bold ${myBalance.balance >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+            <div className={`text-lg font-bold ${myBalance.balance >= 0 ? 'text-accent-foreground' : 'text-destructive'}`}>
               {myBalance.balance >= 0 ? '+' : ''}{formatCurrency(myBalance.balance)}
             </div>
             <div className="text-[10px] text-muted-foreground">
@@ -305,7 +305,7 @@ export default function ParticipantRoom() {
                         </p>
                       )}
                     </div>
-                    <div className={`text-right ${balance >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                    <div className={`text-right ${balance >= 0 ? 'text-accent-foreground' : 'text-destructive'}`}>
                       <div className="font-semibold">
                         {balance >= 0 ? '+' : ''}{formatCurrency(balance)}
                       </div>
@@ -423,7 +423,7 @@ export default function ParticipantRoom() {
                   Delete
                 </Button>
                 <div className="flex space-x-2">
-                  <Button variant="outline" onClick={() => setEditDialogOpen(false)}>
+                  <Button variant="ghost" onClick={() => setEditDialogOpen(false)}>
                     Cancel
                   </Button>
                   <Button onClick={editExpense} disabled={updateMutation.isPending}>
@@ -489,7 +489,7 @@ export default function ParticipantRoom() {
                   </ToggleGroup>
                 </div>
                 <div className="flex justify-end space-x-2">
-                  <Button variant="outline" onClick={() => setDialogOpen(false)}>
+                  <Button variant="ghost" onClick={() => setDialogOpen(false)}>
                     Cancel
                   </Button>
                   <Button onClick={addExpense} disabled={addMutation.isPending}>

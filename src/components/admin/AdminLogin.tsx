@@ -41,15 +41,19 @@ export default function AdminLogin() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-background px-4">
       <div className="w-full max-w-md">
-        <Card>
-          <CardHeader className="text-center">
+        <Card className="relative">
+          <CardHeader className="text-center pt-8">
+            {/* Circular Logo Placeholder */}
+            <div className="w-20 h-20 rounded-full bg-primary flex items-center justify-center absolute left-1/2 -translate-x-1/2 -top-10 margin-y-12">
+              <span className="text-primary-foreground font-bold text-2xl ">L</span>
+            </div>
             <CardTitle className="text-2xl">
-              {isSignUp ? 'Create Admin Account' : 'Admin Login'}
+              {isSignUp ? 'Sign Up' : 'Sign In'}
             </CardTitle>
             <CardDescription>
               {isSignUp 
-                ? 'Create your admin account to manage expense rooms'
-                : 'Sign in to your admin account'
+                ? 'Sign up to manage your rooms'
+                : 'Sign in to your account'
               }
             </CardDescription>
           </CardHeader>
@@ -62,7 +66,7 @@ export default function AdminLogin() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="admin@example.com"
+                  placeholder="Insert your email"
                   required
                 />
               </div>
@@ -90,21 +94,21 @@ export default function AdminLogin() {
                 className="w-full"
                 disabled={loading}
               >
-                {loading ? 'Loading...' : (isSignUp ? 'Create Account' : 'Sign In')}
+                {loading ? 'Loading...' : (isSignUp ? 'Create account' : 'Sign In')}
               </Button>
             </form>
 
             <div className="mt-6 text-center text-sm">
-              <button
+              <Button
                 type="button"
+                variant="ghost"
                 onClick={() => setIsSignUp(!isSignUp)}
-                className="text-primary hover:underline"
               >
                 {isSignUp 
                   ? 'Already have an account? Sign in'
                   : "Don't have an account? Create one"
                 }
-              </button>
+              </Button>
             </div>
 
             <div className="mt-4 text-center">

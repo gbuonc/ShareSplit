@@ -66,12 +66,11 @@ export default function HomePage() {
             autoFocus
           />
           {codeError && <div className="text-destructive text-sm">{codeError}</div>}
-          <button
+          <Button
             type="submit"
-            className="bg-primary text-white rounded px-4 py-2 font-semibold hover:bg-primary/90 transition"
           >
             Join Room
-          </button>
+          </Button>
         </form>
       </div>
 

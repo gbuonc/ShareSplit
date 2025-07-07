@@ -2,14 +2,14 @@ import { Button } from '@/components/ui/button'
 import { useAuth } from '@/contexts/AuthContext'
 import { useParticipant } from '@/contexts/ParticipantContext'
 import { useNavigate } from 'react-router-dom'
-import { LogOut, Settings, User } from 'lucide-react'
+import { LogOut, User } from 'lucide-react'
 
 interface HeaderProps {
   showAdminActions?: boolean
   showParticipantInfo?: boolean
 }
 
-export function Header({ showAdminActions = false, showParticipantInfo = false }: HeaderProps) {
+export function Header({ showParticipantInfo = false }: HeaderProps) {
   const navigate = useNavigate()
   const { user, signOut } = useAuth()
   const { participantName, clearParticipant } = useParticipant()
@@ -60,19 +60,6 @@ export function Header({ showAdminActions = false, showParticipantInfo = false }
               </div>
             )}
 
-            {/* Admin Actions */}
-            {showAdminActions && user && (
-              <div className="flex items-center gap-2">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => navigate('/admin')}
-                >
-                  <Settings className="h-4 w-4 mr-1" />
-                  Admin
-                </Button>
-              </div>
-            )}
 
             {/* Logout/Exit Button */}
             {(user || participantName) && (
@@ -81,8 +68,9 @@ export function Header({ showAdminActions = false, showParticipantInfo = false }
                 size="sm"
                 onClick={handleLogout}
               >
+                
+                {user ? 'Logout' : 'Leave room'}
                 <LogOut className="h-4 w-4 mr-1" />
-                {user ? 'Logout' : 'Exit'}
               </Button>
             )}
           </div>

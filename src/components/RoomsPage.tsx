@@ -63,12 +63,9 @@ export default function RoomsPage() {
         {/* Access Code Input */}
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Key className="h-5 w-5" />
-              Enter Access Code
-            </CardTitle>
-            <CardDescription>
-              Have an access code? Enter it here to join a room.
+            
+            <CardDescription className="text-md text-center">
+              <strong className="text-bold">Have an access code? </strong><br />Enter it here to join a new room.
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -101,7 +98,7 @@ export default function RoomsPage() {
                   onClick={() => handleAccessedRoomClick(room)}
                 >
                   <CardHeader className="pb-3">
-                    <CardTitle className="text-xl font-bold text-primary">
+                    <CardTitle className="text-xl font-bold">
                       {room.roomName || `Room #${room.roomId}`}
                     </CardTitle>
                     <CardDescription className="text-base">

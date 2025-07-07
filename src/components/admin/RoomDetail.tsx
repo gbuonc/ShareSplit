@@ -192,13 +192,40 @@ export default function RoomDetail() {
             >
               <ArrowLeft className="h-4 w-4" />
             </Button>
-            <h1 className="text-3xl font-bold tracking-tight">{room.name}</h1>
+            <h1 className="text-2xl font-bold tracking-tight">{room.name}</h1>
           </div>
           <p className="text-muted-foreground ml-11">
             Created {new Date(room.created_at).toLocaleDateString()}
           </p>
         </div>
-        <div className="flex gap-2">
+        
+      </div>
+
+      {/* Compact Summary Row */}
+      <div className="flex w-full items-stretch justify-between bg-white rounded-lg border divide-x divide-muted mb-6">
+        <div className="flex-1 flex flex-col items-center justify-center px-2 py-3">
+          <div className="flex items-center gap-2 mb-1">
+            <Users className="h-4 w-4 text-muted-foreground" />
+            <span className="text-xs font-medium">Groups</span>
+          </div>
+          <div className="text-lg font-bold">{groupCount}</div>
+        </div>
+        <div className="flex-1 flex flex-col items-center justify-center px-2 py-3">
+          <div className="flex items-center gap-2 mb-1">
+            <Users className="h-4 w-4 text-muted-foreground" />
+            <span className="text-xs font-medium">Participants</span>
+          </div>
+          <div className="text-lg font-bold">{participants.length}</div>
+        </div>
+        <div className="flex-1 flex flex-col items-center justify-center px-2 py-3">
+          <div className="flex items-center gap-2 mb-1">
+                            <Coins className="h-4 w-4 text-muted-foreground" />
+            <span className="text-xs font-medium">Total Expenses</span>
+          </div>
+          <div className="text-lg font-bold">${totalExpenses.toFixed(2)}</div>
+        </div>
+      </div>
+      <div className="flex gap-2">
           <Dialog open={groupDialogOpen} onOpenChange={setGroupDialogOpen}>
             <DialogTrigger asChild>
               <Button size="sm">
@@ -227,7 +254,7 @@ export default function RoomDetail() {
                 <div className="flex justify-end space-x-2">
                   <Button 
                     type="button" 
-                    variant="outline" 
+                    variant="ghost" 
                     onClick={() => setGroupDialogOpen(false)}
                   >
                     Cancel
@@ -241,7 +268,7 @@ export default function RoomDetail() {
           </Dialog>
           <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
             <DialogTrigger asChild>
-              <Button size="sm">
+              <Button size="sm" variant="secondary">
                 <Plus className="mr-2 h-4 w-4" />
                 Add Participant
               </Button>
@@ -283,7 +310,7 @@ export default function RoomDetail() {
                 <div className="flex justify-end space-x-2">
                   <Button 
                     type="button" 
-                    variant="outline" 
+                    variant="ghost" 
                     onClick={() => setDialogOpen(false)}
                   >
                     Cancel
@@ -296,32 +323,6 @@ export default function RoomDetail() {
             </DialogContent>
           </Dialog>
         </div>
-      </div>
-
-      {/* Compact Summary Row */}
-      <div className="flex w-full items-stretch justify-between bg-white rounded-lg border divide-x divide-muted mb-6">
-        <div className="flex-1 flex flex-col items-center justify-center px-2 py-3">
-          <div className="flex items-center gap-2 mb-1">
-            <Users className="h-4 w-4 text-muted-foreground" />
-            <span className="text-xs font-medium">Groups</span>
-          </div>
-          <div className="text-lg font-bold">{groupCount}</div>
-        </div>
-        <div className="flex-1 flex flex-col items-center justify-center px-2 py-3">
-          <div className="flex items-center gap-2 mb-1">
-            <Users className="h-4 w-4 text-muted-foreground" />
-            <span className="text-xs font-medium">Participants</span>
-          </div>
-          <div className="text-lg font-bold">{participants.length}</div>
-        </div>
-        <div className="flex-1 flex flex-col items-center justify-center px-2 py-3">
-          <div className="flex items-center gap-2 mb-1">
-                            <Coins className="h-4 w-4 text-muted-foreground" />
-            <span className="text-xs font-medium">Total Expenses</span>
-          </div>
-          <div className="text-lg font-bold">${totalExpenses.toFixed(2)}</div>
-        </div>
-      </div>
 
       {/* Main two-column layout */}
       <div className="grid gap-8 md:grid-cols-2">
@@ -342,7 +343,7 @@ export default function RoomDetail() {
                     <CardHeader className="pb-2 flex flex-row items-center justify-between">
                       <CardTitle className="text-base font-semibold">{group.name}</CardTitle>
                       <button
-                        className="text-xs text-primary underline hover:text-primary/80 px-2 py-1"
+                        className="text-xs underline hover:text-primary/80 px-2 py-1"
                         onClick={() => setEditingGroupId(editingGroupId === group.id ? null : group.id)}
                       >
                         {editingGroupId === group.id ? 'Done' : 'Edit'}
@@ -360,7 +361,7 @@ export default function RoomDetail() {
                                   <span className="font-medium truncate leading-tight block">{participant.name}</span>
                                   <div className="flex items-center gap-2 mt-0.5">
                                     <span className="font-mono text-xs bg-muted px-2 py-0.5 rounded">{participant.access_token}</span>
-                                    <span className={`text-xs font-semibold ${participant.token_used ? 'text-red-600' : 'text-green-600'}`}>{participant.token_used ? 'Used' : 'Available'}</span>
+                                    <span className={`text-xs font-semibold ${participant.token_used ? 'text-destructive' : 'text-accent-foreground'}`}>{participant.token_used ? 'Used' : 'Available'}</span>
                                   </div>
                                 </div>
                                 <div className="flex items-center gap-2 ml-4">
@@ -411,7 +412,7 @@ export default function RoomDetail() {
                                             disabled={removingId === participant.id}
                                             className="hover:bg-red-50"
                                           >
-                                            <Trash2 className="size-4 text-red-600" />
+                                            <Trash2 className="size-4 text-destructive" />
                                             <span className="sr-only">Remove</span>
                                           </Button>
                                         </DialogTrigger>
@@ -423,7 +424,7 @@ export default function RoomDetail() {
                                             </DialogDescription>
                                           </DialogHeader>
                                           <div className="flex justify-end gap-2 mt-4">
-                                            <Button variant="outline" onClick={() => setConfirmRemoveId(null)}>
+                                            <Button variant="ghost" onClick={() => setConfirmRemoveId(null)}>
                                               Cancel
                                             </Button>
                                             <Button
@@ -468,7 +469,7 @@ export default function RoomDetail() {
                                 </DialogDescription>
                               </DialogHeader>
                               <div className="flex justify-end gap-2 mt-4">
-                                <Button variant="outline" onClick={() => setConfirmRemoveGroupId(null)}>
+                                <Button variant="ghost" onClick={() => setConfirmRemoveGroupId(null)}>
                                   Cancel
                                 </Button>
                                 <Button
@@ -496,7 +497,7 @@ export default function RoomDetail() {
                     <CardHeader className="pb-2 flex flex-row items-center justify-between">
                       <CardTitle className="text-base font-semibold">No Group</CardTitle>
                       <button
-                        className="text-xs text-primary underline hover:text-primary/80 px-2 py-1"
+                        className="text-xs underline hover:text-primary/80 px-2 py-1"
                         onClick={() => setEditingGroupId(editingGroupId === -1 ? null : -1)}
                       >
                         {editingGroupId === -1 ? 'Done' : 'Edit'}
@@ -511,7 +512,7 @@ export default function RoomDetail() {
                                 <span className="font-medium truncate leading-tight block">{participant.name}</span>
                                 <div className="flex items-center gap-2 mt-0.5">
                                   <span className="font-mono text-xs bg-muted px-2 py-0.5 rounded">{participant.access_token}</span>
-                                  <span className={`text-xs font-semibold ${participant.token_used ? 'text-red-600' : 'text-green-600'}`}>{participant.token_used ? 'Used' : 'Available'}</span>
+                                  <span className={`text-xs font-semibold ${participant.token_used ? 'text-destructive' : 'text-accent-foreground'}`}>{participant.token_used ? 'Used' : 'Available'}</span>
                                 </div>
                               </div>
                               <div className="flex items-center gap-2 ml-4">
@@ -564,7 +565,7 @@ export default function RoomDetail() {
                                           disabled={removingId === participant.id}
                                           className="hover:bg-red-50"
                                         >
-                                          <Trash2 className="size-4 text-red-600" />
+                                          <Trash2 className="size-4 text-destructive" />
                                           <span className="sr-only">Remove</span>
                                         </Button>
                                       </DialogTrigger>
