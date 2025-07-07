@@ -7,7 +7,7 @@ import { InstallButton, IOSInstallInstructions } from '@/components/ui/install-b
 
 export default function HomePage() {
   const navigate = useNavigate()
-  const { participantId, roomId } = useParticipant()
+  const { participantId, roomId, accessedRooms } = useParticipant()
   const [code, setCode] = useState('')
   const [codeError, setCodeError] = useState('')
 
@@ -15,8 +15,15 @@ export default function HomePage() {
     // If user already has a participant session, redirect to room
     if (participantId && roomId) {
       navigate('/room')
+      return
     }
-  }, [participantId, roomId, navigate])
+    
+    // If user has accessed rooms before, redirect to rooms page
+    if (accessedRooms.length > 0) {
+      navigate('/rooms')
+      return
+    }
+  }, [participantId, roomId, accessedRooms, navigate])
 
   const handleJoinRoom = (e: React.FormEvent) => {
     e.preventDefault()

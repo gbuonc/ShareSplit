@@ -46,7 +46,7 @@ export default function ParticipantWelcome({
       }
 
       // Set participant session
-      setParticipant(participantId, roomId, participantName, token)
+      setParticipant(participantId, roomId, participantName, token, roomName)
 
       // Navigate to room
       navigate('/room')

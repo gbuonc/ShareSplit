@@ -13,7 +13,7 @@ import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 
 export default function ParticipantRoom() {
   // Get participant context
-  const { participantId, roomId, participantName, accessToken, clearParticipant } = useParticipant()
+  const { participantId, roomId, participantName, accessToken, clearParticipant, addAccessedRoom } = useParticipant()
   const navigate = useNavigate()
 
   // All hooks called unconditionally at the top
@@ -36,6 +36,13 @@ export default function ParticipantRoom() {
   const [editAmount, setEditAmount] = useState('')
   const [editSplitType, setEditSplitType] = useState('by_participants')
 
+  // Simple data extraction
+  const room = roomQuery.data
+  const expenses = expensesQuery.data || []
+  const groupBalanceData = balanceQuery.data
+  const entityExpenses = entityQuery.data || []
+  const isLoading = roomQuery.isLoading || expensesQuery.isLoading || balanceQuery.isLoading || entityQuery.isLoading
+
   // Single useEffect for redirect
   useEffect(() => {
     if (!participantId || !roomId || !accessToken) {
@@ -43,12 +50,13 @@ export default function ParticipantRoom() {
     }
   }, [participantId, roomId, accessToken, navigate])
 
-  // Simple data extraction
-  const room = roomQuery.data
-  const expenses = expensesQuery.data || []
-  const groupBalanceData = balanceQuery.data
-  const entityExpenses = entityQuery.data || []
-  const isLoading = roomQuery.isLoading || expensesQuery.isLoading || balanceQuery.isLoading || entityQuery.isLoading
+  // Update room name in localStorage when fresh room data is available
+  useEffect(() => {
+    if (room && participantId && roomId && participantName && accessToken) {
+      // Update the room name in localStorage with fresh data from database
+      addAccessedRoom(roomId, room.name, participantId, participantName, accessToken)
+    }
+  }, [room, participantId, roomId, participantName, accessToken, addAccessedRoom])
 
   // Simple functions
   const addExpense = async () => {
@@ -187,7 +195,7 @@ export default function ParticipantRoom() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
         <p className="text-muted-foreground">Room not found</p>
-        <Button onClick={() => { clearParticipant(); navigate('/') }}>
+        <Button onClick={() => { clearParticipant(); navigate('/rooms') }}>
           Go Home
         </Button>
       </div>
@@ -208,7 +216,7 @@ export default function ParticipantRoom() {
                 </p>
               )}
             </div>
-            <Button variant="outline" size="sm" onClick={() => { clearParticipant(); navigate('/') }}>
+            <Button variant="outline" size="sm" onClick={() => { clearParticipant(); navigate('/rooms') }}>
               <ArrowLeft className="mr-1 h-4 w-4" />
               Leave Room
             </Button>

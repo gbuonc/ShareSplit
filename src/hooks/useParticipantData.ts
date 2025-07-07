@@ -70,25 +70,28 @@ export function useValidateToken(token: string | undefined) {
         throw new Error('Token is required')
       }
 
-      const { data, error } = await supabase.rpc('validate_participant_token', {
-        token_input: token
-      })
-
-      if (error) throw error
-      if (!data || data.length === 0) {
-        throw new Error('Invalid or expired access link')
-      }
-
-      const participantData = data[0]
-
-      // Get additional participant info
+      // Get participant details directly (no RPC needed)
       const { data: participantDetails, error: participantError } = await supabase
         .from('participants')
         .select('id, name, room_id, token_used, group_id')
         .eq('access_token', token)
         .single()
 
-      if (participantError) throw participantError
+      if (participantError) {
+        if (participantError.code === 'PGRST116') {
+          throw new Error('Invalid or expired access link')
+        }
+        throw participantError
+      }
+
+      // Get room name
+      const { data: roomData, error: roomError } = await supabase
+        .from('rooms')
+        .select('name')
+        .eq('id', participantDetails.room_id)
+        .single()
+
+      if (roomError) throw roomError
 
       // Get group name if participant is in a group
       let groupName = null
@@ -108,7 +111,7 @@ export function useValidateToken(token: string | undefined) {
         participant_id: participantDetails.id,
         participant_name: participantDetails.name,
         room_id: participantDetails.room_id,
-        room_name: participantData.room_name,
+        room_name: roomData.name,
         group_name: groupName,
         token_used: participantDetails.token_used
       }

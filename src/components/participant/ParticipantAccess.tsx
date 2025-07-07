@@ -59,7 +59,7 @@ export default function ParticipantAccess() {
               Please contact the person who shared this link for assistance.
             </p>
             <button 
-              onClick={() => navigate('/')}
+              onClick={() => navigate('/rooms')}
               className="text-primary hover:underline"
             >
               Return to Home
@@ -85,7 +85,7 @@ export default function ParticipantAccess() {
               Please contact the person who shared this link for assistance.
             </p>
             <button 
-              onClick={() => navigate('/')}
+              onClick={() => navigate('/rooms')}
               className="text-primary hover:underline"
             >
               Return to Home
@@ -109,7 +109,7 @@ export default function ParticipantAccess() {
               Access links can only be used once for security. Please contact the person who shared this link for a new one.
             </p>
             <button 
-              onClick={() => navigate('/')}
+              onClick={() => navigate('/rooms')}
               className="text-primary hover:underline"
             >
               Return to Home

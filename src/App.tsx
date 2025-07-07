@@ -3,6 +3,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ParticipantProvider } from '@/contexts/ParticipantContext'
 import { AuthProvider } from '@/contexts/AuthContext'
 import HomePage from '@/components/HomePage'
+import RoomsPage from '@/components/RoomsPage'
 import ParticipantAccess from '@/components/participant/ParticipantAccess'
 import ParticipantRoom from '@/components/participant/ParticipantRoom'
 import AdminDashboard from '@/components/admin/AdminDashboard'
@@ -57,6 +58,7 @@ function App() {
           <BrowserRouter>
             <Routes>
               <Route path="/" element={<HomePage />} />
+              <Route path="/rooms" element={<RoomsPage />} />
               <Route path="/access/:token" element={<ParticipantAccess />} />
               <Route path="/room" element={<ParticipantRoom />} />
               <Route path="/admin/login" element={<AdminLogin />} />
