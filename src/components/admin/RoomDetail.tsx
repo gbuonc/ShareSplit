@@ -384,8 +384,9 @@ export default function RoomDetail() {
                                           variant="outline"
                                           size="icon"
                                           onClick={() => copyAccessLink(participant.access_token)}
+                                          className={copiedToken === 'link-' + participant.access_token ? 'bg-accent' : ''}
                                         >
-                                          <LinkIcon className="size-4" />
+                                          {copiedToken === 'link-' + participant.access_token ? <Check className="size-4 bg-accent" /> : <LinkIcon className="size-4" />}
                                           <span className="sr-only">Copy Link</span>
                                         </Button>
                                       </Tooltip>
@@ -394,8 +395,9 @@ export default function RoomDetail() {
                                           variant="outline"
                                           size="icon"
                                           onClick={() => copyToken(participant.access_token)}
+                                          className={copiedToken === 'token-' + participant.access_token ? 'bg-accent' : ''}
                                         >
-                                          {copiedToken === 'token-' + participant.access_token ? <Check className="size-4" /> : <Copy className="size-4" />}
+                                          {copiedToken === 'token-' + participant.access_token ? <Check className="size-4 bg-accent" /> : <Copy className="size-4" />}
                                           <span className="sr-only">Copy Code</span>
                                         </Button>
                                       </Tooltip>
