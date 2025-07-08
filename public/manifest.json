@@ -2,29 +2,15 @@
   "name": "LinkEase - Effortless Shared Expenses",
   "short_name": "LinkEase",
   "description": "Effortless shared expenses for groups and friends",
+  "theme_color": "#fafafa",
+  "background_color": "#ffffff",
   "display": "standalone",
   "orientation": "portrait",
-  "scope": "/",
-  "start_url": "/",
   "capture_links": "existing-client-navigate",
   "launch_handler": {
     "client_mode": "navigate-existing"
   },
   "categories": ["finance", "productivity", "utilities"],
-  "share_target": {
-    "action": "/",
-    "method": "GET",
-    "params": {
-      "url": "share_url"
-    }
-  },
-  "file_handlers": [],
-  "protocol_handlers": [
-    {
-      "protocol": "web+linkease",
-      "url": "/access/%s"
-    }
-  ],
   "screenshots": [
     {
       "src": "/screenshots/desktop.png",
