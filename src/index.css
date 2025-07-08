@@ -1,41 +1,53 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
 @import "tailwindcss";
 
 :root {
   --background: oklch(0.9851 0 0);
-  --foreground: oklch(0.5946 0.0185 274.6323);
-  --card: oklch(0.9970 0 0);
-  --card-foreground: oklch(0.5946 0.0185 274.6323);
+  --foreground: oklch(0 0 0);
+  --card: oklch(1.0000 0 0);
+  --card-foreground: oklch(0 0 0);
   --popover: oklch(1.0000 0 0);
-  --popover-foreground: oklch(0.5946 0.0185 274.6323);
-  --primary: oklch(0.8711 0.1830 121.1573);
-  --primary-foreground: oklch(0.5946 0.0185 274.6323);
-  --secondary: oklch(0.9221 0.1444 97.9380);
-  --secondary-foreground: oklch(0.5946 0.0185 274.6323);
-  --muted: oklch(0.9679 0.0011 17.1783);
-  --muted-foreground: oklch(0.7777 0.0143 277.0009);
-  --accent: oklch(0.9293 0.0161 99.0049);
-  --accent-foreground: oklch(0.5471 0.1314 138.2634);
-  --destructive: oklch(0.5596 0.2271 28.9886);
+  --popover-foreground: oklch(0 0 0);
+  --primary: oklch(0.7267 0.1689 22.1774);
+  --primary-foreground: oklch(0 0 0);
+  --secondary: oklch(0.8924 0.0341 212.8620);
+  --secondary-foreground: oklch(0 0 0);
+  --muted: oklch(0.9551 0 0);
+  --muted-foreground: oklch(0 0 0);
+  --accent: oklch(0.8915 0.2007 114.7124);
+  --accent-foreground: oklch(0 0 0);
+  --destructive: oklch(0.5077 0.2020 28.5665);
   --destructive-foreground: oklch(1.0000 0 0);
-  --border: oklch(0.8751 0.0238 275.3255);
-  --input: oklch(0.8751 0.0238 275.3255);
-  --ring: oklch(0.8751 0.0238 275.3255);
-  
-  --font-sans: Plus Jakarta Sans, serif;
+  --border: oklch(0 0 0);
+  --input: oklch(0 0 0);
+  --ring: oklch(0 0 0);
+  --chart-1: oklch(0.6489 0.2370 26.9728);
+  --chart-2: oklch(0.9680 0.2110 109.7692);
+  --chart-3: oklch(0.5635 0.2408 260.8178);
+  --chart-4: oklch(0.7323 0.2492 142.4953);
+  --chart-5: oklch(0.5931 0.2726 328.3634);
+  --sidebar: oklch(0.9551 0 0);
+  --sidebar-foreground: oklch(0 0 0);
+  --sidebar-primary: oklch(0.6489 0.2370 26.9728);
+  --sidebar-primary-foreground: oklch(1.0000 0 0);
+  --sidebar-accent: oklch(0.5635 0.2408 260.8178);
+  --sidebar-accent-foreground: oklch(1.0000 0 0);
+  --sidebar-border: oklch(0 0 0);
+  --sidebar-ring: oklch(0.6489 0.2370 26.9728);
+  --font-sans: Lora, serif;
   --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  --radius: 0.8rem;
-  --shadow-2xs: 2px 5px 5.5px -3.5px hsl(32.1951 89.1304% 18.0392% / 0.23);
-  --shadow-xs: 2px 5px 5.5px -3.5px hsl(32.1951 89.1304% 18.0392% / 0.23);
-  --shadow-sm: 2px 5px 5.5px -3.5px hsl(32.1951 89.1304% 18.0392% / 0.46), 2px 1px 2px -4.5px hsl(32.1951 89.1304% 18.0392% / 0.46);
-  --shadow: 2px 5px 5.5px -3.5px hsl(32.1951 89.1304% 18.0392% / 0.46), 2px 1px 2px -4.5px hsl(32.1951 89.1304% 18.0392% / 0.46);
-  --shadow-md: 2px 5px 5.5px -3.5px hsl(32.1951 89.1304% 18.0392% / 0.46), 2px 2px 4px -4.5px hsl(32.1951 89.1304% 18.0392% / 0.46);
-  --shadow-lg: 2px 5px 5.5px -3.5px hsl(32.1951 89.1304% 18.0392% / 0.46), 2px 4px 6px -4.5px hsl(32.1951 89.1304% 18.0392% / 0.46);
-  --shadow-xl: 2px 5px 5.5px -3.5px hsl(32.1951 89.1304% 18.0392% / 0.46), 2px 8px 10px -4.5px hsl(32.1951 89.1304% 18.0392% / 0.46);
-  --shadow-2xl: 2px 5px 5.5px -3.5px hsl(32.1951 89.1304% 18.0392% / 1.15);
-  --tracking-normal: 0em;
-  --spacing: 0.25rem;
+  --font-mono: Space Mono, monospace;
+  --radius: 0px;
+  --shadow-2xs: 4px 4px 0px 0px hsl(0 0% 0% / 0.50);
+  --shadow-xs: 4px 4px 0px 0px hsl(0 0% 0% / 0.50);
+  --shadow-sm: 4px 4px 0px 0px hsl(0 0% 0% / 1.00), 4px 1px 2px -1px hsl(0 0% 0% / 1.00);
+  --shadow: 4px 4px 0px 0px hsl(0 0% 0% / 1.00), 4px 1px 2px -1px hsl(0 0% 0% / 1.00);
+  --shadow-md: 4px 4px 0px 0px hsl(0 0% 0% / 1.00), 4px 2px 4px -1px hsl(0 0% 0% / 1.00);
+  --shadow-lg: 4px 4px 0px 0px hsl(0 0% 0% / 1.00), 4px 4px 6px -1px hsl(0 0% 0% / 1.00);
+  --shadow-xl: 4px 4px 0px 0px hsl(0 0% 0% / 1.00), 4px 8px 10px -1px hsl(0 0% 0% / 1.00);
+  --shadow-2xl: 4px 4px 0px 0px hsl(0 0% 0% / 2.50);
+  --tracking-normal: 0.025em;
+  --spacing: 0.27rem;
 }
 @theme {
   --color-background: var(--background);
@@ -97,6 +109,7 @@
   
   body {
     @apply bg-background text-foreground;
-    font-family: 'Plus Jakarta Sans', serif;
+    font-family: 'Lora', serif;
+    letter-spacing: var(--tracking-normal);
   }
 }
