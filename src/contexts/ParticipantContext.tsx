@@ -14,6 +14,7 @@ export function ParticipantProvider({ children }: ParticipantProviderProps) {
   const [participantName, setParticipantName] = useState<string | null>(null)
   const [accessToken, setAccessToken] = useState<string | null>(null)
   const [accessedRooms, setAccessedRooms] = useState<AccessedRoom[]>([])
+  const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
     // Load participant data from localStorage on mount
@@ -38,6 +39,9 @@ export function ParticipantProvider({ children }: ParticipantProviderProps) {
         setAccessedRooms([])
       }
     }
+    
+    // Mark loading as complete
+    setIsLoading(false)
   }, [])
 
   const addAccessedRoom = useCallback((roomId: number, roomName: string, participantId: number, participantName: string, accessToken: string) => {
@@ -97,6 +101,7 @@ export function ParticipantProvider({ children }: ParticipantProviderProps) {
     participantName,
     accessToken,
     accessedRooms,
+    isLoading,
     setParticipant,
     clearParticipant,
     addAccessedRoom,

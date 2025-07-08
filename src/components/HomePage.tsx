@@ -7,11 +7,14 @@ import { InstallButton, IOSInstallInstructions } from '@/components/ui/install-b
 
 export default function HomePage() {
   const navigate = useNavigate()
-  const { participantId, roomId, accessedRooms } = useParticipant()
+  const { participantId, roomId, accessedRooms, isLoading } = useParticipant()
   const [code, setCode] = useState('')
   const [codeError, setCodeError] = useState('')
 
   useEffect(() => {
+    // Wait for localStorage loading to complete
+    if (isLoading) return
+    
     // If user already has a participant session, redirect to room
     if (participantId && roomId) {
       navigate('/room')
@@ -23,7 +26,19 @@ export default function HomePage() {
       navigate('/rooms')
       return
     }
-  }, [participantId, roomId, accessedRooms, navigate])
+  }, [participantId, roomId, accessedRooms, isLoading, navigate])
+
+  // Show loading while context initializes
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
+          <p className="text-muted-foreground">Loading...</p>
+        </div>
+      </div>
+    )
+  }
 
   const handleJoinRoom = (e: React.FormEvent) => {
     e.preventDefault()

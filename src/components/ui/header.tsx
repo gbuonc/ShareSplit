@@ -70,7 +70,7 @@ export function Header({ showParticipantInfo = false }: HeaderProps) {
               >
                 
                 {user ? 'Logout' : 'Leave room'}
-                <LogOut className="h-4 w-4 mr-1" />
+                <LogOut className="h-4 w-4" />
               </Button>
             )}
           </div>
