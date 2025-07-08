@@ -33,9 +33,9 @@ export default function RoomsPage() {
     }
   }
 
-  const handleAccessedRoomClick = (room: AccessedRoom) => {
+  const handleAccessedRoomClick = async (room: AccessedRoom) => {
     // Set participant session and navigate to room
-    setParticipant(room.participantId, room.roomId, room.participantName, room.accessToken, room.roomName)
+    await setParticipant(room.participantId, room.roomId, room.participantName, room.accessToken, room.roomName)
     navigate('/room')
   }
 

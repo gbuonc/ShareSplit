@@ -22,11 +22,11 @@ export function Header({ showParticipantInfo = false }: HeaderProps) {
     }
   }
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     if (user) {
       signOut()
     } else {
-      clearParticipant()
+      await clearParticipant()
     }
     navigate('/rooms')
   }

@@ -14,7 +14,7 @@ export interface ParticipantContextType {
   accessToken: string | null
   accessedRooms: AccessedRoom[]
   isLoading: boolean
-  setParticipant: (id: number, roomId: number, name: string, token: string, roomName: string) => void
-  clearParticipant: () => void
-  addAccessedRoom: (roomId: number, roomName: string, participantId: number, participantName: string, accessToken: string) => void
+  setParticipant: (id: number, roomId: number, name: string, token: string, roomName: string) => Promise<void>
+  clearParticipant: () => Promise<void>
+  addAccessedRoom: (roomId: number, roomName: string, participantId: number, participantName: string, accessToken: string) => Promise<void>
 } 

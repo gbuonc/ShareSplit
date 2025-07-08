@@ -196,7 +196,7 @@ export default function ParticipantRoom() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
         <p className="text-muted-foreground">Room not found</p>
-        <Button onClick={() => { clearParticipant(); navigate('/rooms') }}>
+        <Button onClick={async () => { await clearParticipant(); navigate('/rooms') }}>
           Go Home
         </Button>
       </div>

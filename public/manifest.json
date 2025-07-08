@@ -2,7 +2,7 @@
   "name": "LinkEase - Effortless Shared Expenses",
   "short_name": "LinkEase",
   "description": "Effortless shared expenses for groups and friends",
-  "theme_color": "#fafafa",
+  "theme_color": "#c3e647",
   "background_color": "#ffffff",
   "display": "standalone",
   "orientation": "portrait",
