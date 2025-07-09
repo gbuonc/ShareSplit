@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@/contexts/AuthContext'
 import { useAdminRooms } from '@/hooks/useRoomData'
+import { useAdminRealtimeSync } from '@/hooks/useRealtimeSync'
 import { useCreateRoom, useDeleteRoom } from '@/hooks/useMutations'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -24,6 +25,12 @@ export default function AdminDashboard() {
   const { data: rooms = [], isLoading: loading, error } = useAdminRooms(user?.id)
   const createRoomMutation = useCreateRoom()
   const deleteRoomMutation = useDeleteRoom()
+  
+  // Set up real-time synchronization for admin
+  const { isConnected, error: realtimeError } = useAdminRealtimeSync({ 
+    userId: user?.id, 
+    enabled: !!user?.id 
+  })
   
   // Local state for forms and dialogs
   const [newRoomName, setNewRoomName] = useState('')
@@ -95,7 +102,9 @@ export default function AdminDashboard() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
+                      <div className="flex items-center gap-3 mb-1">
+              <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
+            </div>
           <p className="text-muted-foreground">
             Manage your expense sharing rooms
           </p>

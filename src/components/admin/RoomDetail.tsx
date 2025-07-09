@@ -2,9 +2,11 @@ import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useAuth } from '@/contexts/AuthContext'
 import { useRoomData } from '@/hooks/useRoomData'
+import { useRealtimeSync } from '@/hooks/useRealtimeSync'
 import { useCreateParticipant, useCreateGroup, useRegenerateToken, useDeleteParticipant, useDeleteGroup } from '@/hooks/useMutations'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+
 import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
@@ -35,6 +37,12 @@ export default function RoomDetail() {
   
   // React Query hooks
   const { data, isLoading, error } = useRoomData(roomId, user?.id)
+  
+  // Set up real-time synchronization for this room
+  useRealtimeSync({ 
+    roomId: roomId ? parseInt(roomId) : undefined, 
+    enabled: !!roomId 
+  })
   const createParticipantMutation = useCreateParticipant()
   const createGroupMutation = useCreateGroup()
   const regenerateTokenMutation = useRegenerateToken()
@@ -53,8 +61,7 @@ export default function RoomDetail() {
   const [editingGroupId, setEditingGroupId] = useState<number | null>(null)
   const [confirmRemoveGroupId, setConfirmRemoveGroupId] = useState<number | null>(null)
 
-  // Debug logging
-  console.log('[RoomDetail] roomId:', roomId, 'data:', data, 'error:', error, 'isLoading:', isLoading)
+
 
   useEffect(() => {
     if (!isLoading && (error || !data)) {

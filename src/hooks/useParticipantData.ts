@@ -65,7 +65,6 @@ export function useValidateToken(token: string | undefined) {
   return useQuery({
     queryKey: ['validate-token', token],
     queryFn: async (): Promise<TokenValidationData> => {
-      console.log('[useValidateToken] queryFn called', { token });
       if (!token) {
         throw new Error('Token is required')
       }
@@ -149,7 +148,6 @@ export function useParticipantExpenses(roomId: number | undefined) {
   return useQuery({
     queryKey: ['participant-expenses', roomId],
     queryFn: async (): Promise<Expense[]> => {
-      console.log('🔄 Refetching participant expenses for room:', roomId)
       if (!roomId) {
         throw new Error('Room ID is required')
       }
@@ -164,16 +162,14 @@ export function useParticipantExpenses(roomId: number | undefined) {
         .order('created_at', { ascending: false })
 
       if (error) throw error
-      console.log('✅ Fetched', data?.length || 0, 'expenses')
       return data || []
     },
     enabled: !!roomId,
-    staleTime: 1000 * 15, // 10 seconds
+    staleTime: 1000 * 30, // 30 seconds (longer since we have real-time updates)
     refetchOnWindowFocus: true, // Refetch when user switches back to tab
     refetchOnMount: true, // Refetch on component mount
     refetchOnReconnect: true, // Refetch on reconnect
-    refetchInterval: 5000, // Poll every 5 seconds for cross-participant sync
-    refetchIntervalInBackground: false, // Continue polling when tab is not focused
+    // Removed polling - using WebSocket real-time sync instead
     notifyOnChangeProps: ['data', 'error'], // Only re-render when data or error changes
   })
 }
@@ -182,7 +178,6 @@ export function useGroupBalanceData(accessToken: string | undefined) {
   return useQuery({
     queryKey: ['group-balance', accessToken],
     queryFn: async (): Promise<GroupBalanceData | null> => {
-      console.log('🔄 Refetching group balance data')
       if (!accessToken) {
         throw new Error('Access token is required')
       }
@@ -192,16 +187,14 @@ export function useGroupBalanceData(accessToken: string | undefined) {
       })
 
       if (error) throw error
-      console.log('✅ Fetched group balance data:', data?.length ? 'found' : 'not found')
       return data && data.length > 0 ? data[0] : null
     },
     enabled: !!accessToken,
-    staleTime: 1000 * 15, // 15 seconds
+    staleTime: 1000 * 30, // 30 seconds (longer since we have real-time updates)
     refetchOnWindowFocus: true, // Refetch when user switches back to tab
     refetchOnMount: true, // Refetch on component mount
     refetchOnReconnect: true, // Refetch on reconnect
-    refetchInterval: 5000, // Poll every 5 seconds for balance updates
-    refetchIntervalInBackground: false, // Continue polling when tab is not focused
+    // Removed polling - using WebSocket real-time sync instead
     notifyOnChangeProps: ['data', 'error'], // Only re-render when data or error changes
   })
 }
@@ -230,7 +223,6 @@ export function useEntityExpensesWithSplitTypes(accessToken: string | undefined)
   return useQuery({
     queryKey: ['entityExpensesWithSplitTypes', accessToken],
     queryFn: async () => {
-      console.log('🔄 Refetching entity expenses with split types')
       if (!accessToken) throw new Error('No access token')
 
       const { data, error } = await supabase.rpc('get_entity_expenses_with_split_types', {
@@ -259,16 +251,14 @@ export function useEntityExpensesWithSplitTypes(accessToken: string | undefined)
         member_count: item.member_count || 0,
       })) as EntityExpenseWithSplitTypes[] || []
 
-      console.log('✅ Fetched', result?.length || 0, 'entity expenses')
       return result
     },
     enabled: !!accessToken,
-    staleTime: 1000 * 15, // 15 seconds
+    staleTime: 1000 * 30, // 30 seconds (longer since we have real-time updates)
     refetchOnWindowFocus: true, // Refetch when user switches back to tab
     refetchOnMount: true, // Refetch on component mount
     refetchOnReconnect: true, // Refetch on reconnect
-    refetchInterval: 5000, // Poll every 5 seconds for entity expense updates
-    refetchIntervalInBackground: false, // Continue polling when tab is not focused
+    // Removed polling - using WebSocket real-time sync instead
     notifyOnChangeProps: ['data', 'error'], // Only re-render when data or error changes
   })
 } 

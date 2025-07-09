@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useParticipant } from '@/contexts/ParticipantContext'
 import { useParticipantRoom, useParticipantExpenses, useGroupBalanceData, useEntityExpensesWithSplitTypes } from '@/hooks/useParticipantData'
 import { useAddExpense, useUpdateExpense, useDeleteExpense } from '@/hooks/useMutations'
+import { useRealtimeSync } from '@/hooks/useRealtimeSync'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -25,6 +26,12 @@ export default function ParticipantRoom() {
   const addMutation = useAddExpense()
   const updateMutation = useUpdateExpense()
   const deleteMutation = useDeleteExpense()
+  
+  // Set up real-time synchronization
+  const { isConnected, error: realtimeError } = useRealtimeSync({ 
+    roomId: roomId ?? undefined, 
+    enabled: !!roomId 
+  })
 
   // Simple state
   const [newDescription, setNewDescription] = useState('')
@@ -211,7 +218,9 @@ export default function ParticipantRoom() {
       <div className="border-b bg-muted/30">
         <div className="container mx-auto px-4 py-4">
           <div className="text-center space-y-1">
-            <h1 className="text-2xl font-bold">{room.name}</h1>
+            <div className="flex items-center justify-center gap-3">
+              <h1 className="text-2xl font-bold">{room.name}</h1>
+            </div>
             {groupBalanceData.group_name && (
               <p className="text-sm text-muted-foreground">
                 Member of: {groupBalanceData.group_name}
@@ -314,11 +323,12 @@ export default function ParticipantRoom() {
                       </div>
                       <div className="text-xs">
                         {balance >= 0 ? 'owed' : 'owes'}
-                      </div>
-                    </div>
-                  </div>
-                )
-              })}
+                              </div>
+      </div>
+
+    </div>
+  )
+})}
             </CardContent>
           </Card>
         )}
