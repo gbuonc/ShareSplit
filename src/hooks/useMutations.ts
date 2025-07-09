@@ -1,6 +1,18 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '@/lib/supabase'
 
+// Define expense type for optimistic updates
+interface OptimisticExpense {
+  id: number
+  description: string
+  amount: number
+  created_at: string
+  paid_by_participant_id: number
+  split_type?: string
+  participants: { name: string }
+  _optimistic?: boolean
+}
+
 interface AddExpenseData {
   description: string
   amount: number
@@ -67,8 +79,44 @@ export function useAddExpense() {
 
       if (error) throw error
     },
+    // Optimistic update - immediately update UI
+    onMutate: async (newExpense) => {
+      // Cancel outgoing refetches
+      await queryClient.cancelQueries({ queryKey: ['participant-expenses', newExpense.roomId] })
+
+      // Snapshot previous value
+      const previousExpenses = queryClient.getQueryData(['participant-expenses', newExpense.roomId])
+
+      // Optimistically update to new value
+      queryClient.setQueryData(['participant-expenses', newExpense.roomId], (old: OptimisticExpense[] | undefined) => {
+        if (!old) return []
+        
+        const optimisticExpense: OptimisticExpense = {
+          id: Date.now(), // Temporary ID
+          description: newExpense.description.trim(),
+          amount: newExpense.amount,
+          created_at: new Date().toISOString(),
+          paid_by_participant_id: newExpense.participantId,
+          split_type: newExpense.splitType,
+          participants: { name: 'You' }, // We don't have participant name in context
+          _optimistic: true // Flag to identify optimistic updates
+        }
+        
+        return [optimisticExpense, ...old]
+      })
+
+      // Return context with rollback function
+      return { previousExpenses }
+    },
+    // Rollback on error
+    onError: (err, newExpense, context) => {
+      if (context?.previousExpenses) {
+        queryClient.setQueryData(['participant-expenses', newExpense.roomId], context.previousExpenses)
+      }
+    },
+    // Refetch on success to get real data
     onSuccess: (_, variables) => {
-      // Invalidate relevant queries for both admin and participant views
+      // Invalidate relevant queries to get fresh data
       queryClient.invalidateQueries({ queryKey: ['room', variables.roomId.toString()] })
       queryClient.invalidateQueries({ queryKey: ['participant-expenses', variables.roomId] })
       queryClient.invalidateQueries({ queryKey: ['group-balance'] })
@@ -302,6 +350,48 @@ export function useUpdateExpense() {
       if (error) throw error
       return { roomId: expenseData.room_id }
     },
+    // Optimistic update for editing
+    onMutate: async (updatedExpense) => {
+      // Get room ID first to determine cache key
+      const { data: expenseData } = await supabase
+        .from('expenses')
+        .select('room_id')
+        .eq('id', updatedExpense.id)
+        .single()
+      
+      if (!expenseData) return
+
+      // Cancel outgoing refetches
+      await queryClient.cancelQueries({ queryKey: ['participant-expenses', expenseData.room_id] })
+
+      // Snapshot previous value
+      const previousExpenses = queryClient.getQueryData(['participant-expenses', expenseData.room_id])
+
+      // Optimistically update
+      queryClient.setQueryData(['participant-expenses', expenseData.room_id], (old: OptimisticExpense[] | undefined) => {
+        if (!old) return []
+        
+        return old.map(expense => 
+          expense.id === updatedExpense.id 
+            ? { 
+                ...expense, 
+                description: updatedExpense.description.trim(),
+                amount: updatedExpense.amount,
+                split_type: updatedExpense.splitType,
+                _optimistic: true
+              }
+            : expense
+        )
+      })
+
+      return { previousExpenses, roomId: expenseData.room_id }
+    },
+    // Rollback on error
+    onError: (err, updatedExpense, context) => {
+      if (context?.previousExpenses && context?.roomId) {
+        queryClient.setQueryData(['participant-expenses', context.roomId], context.previousExpenses)
+      }
+    },
     onSuccess: (data) => {
       // Invalidate relevant queries
       queryClient.invalidateQueries({ queryKey: ['room', data.roomId.toString()] })
@@ -338,6 +428,37 @@ export function useDeleteExpense() {
 
       if (error) throw error
       return { roomId: expenseData.room_id }
+    },
+    // Optimistic update for deleting
+    onMutate: async (deleteData) => {
+      // Get room ID first to determine cache key
+      const { data: expenseData } = await supabase
+        .from('expenses')
+        .select('room_id')
+        .eq('id', deleteData.id)
+        .single()
+      
+      if (!expenseData) return
+
+      // Cancel outgoing refetches
+      await queryClient.cancelQueries({ queryKey: ['participant-expenses', expenseData.room_id] })
+
+      // Snapshot previous value
+      const previousExpenses = queryClient.getQueryData(['participant-expenses', expenseData.room_id])
+
+      // Optimistically remove the expense
+      queryClient.setQueryData(['participant-expenses', expenseData.room_id], (old: OptimisticExpense[] | undefined) => {
+        if (!old) return []
+        return old.filter(expense => expense.id !== deleteData.id)
+      })
+
+      return { previousExpenses, roomId: expenseData.room_id }
+    },
+    // Rollback on error
+    onError: (err, deleteData, context) => {
+      if (context?.previousExpenses && context?.roomId) {
+        queryClient.setQueryData(['participant-expenses', context.roomId], context.previousExpenses)
+      }
     },
     onSuccess: (data) => {
       // Invalidate relevant queries
