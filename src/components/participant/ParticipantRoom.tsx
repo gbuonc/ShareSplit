@@ -227,7 +227,7 @@ export default function ParticipantRoom() {
           <div className="flex-1 flex flex-col items-center justify-center px-2 py-3">
             <div className="flex items-center gap-2 mb-1">
               <Coins className="h-4 w-4 text-muted-foreground" />
-              <span className="text-xs font-medium">Total Room Expenses</span>
+              <span className="text-xs font-medium">Total Expenses</span>
             </div>
             <div className="text-lg font-bold">{formatCurrency(totalRoomExpenses)}</div>
             <div className="text-[10px] text-muted-foreground">
@@ -238,7 +238,7 @@ export default function ParticipantRoom() {
           <div className="flex-1 flex flex-col items-center justify-center px-2 py-3">
             <div className="flex items-center gap-2 mb-1">
               <Receipt className="h-4 w-4 text-muted-foreground" />
-              <span className="text-xs font-medium">{myBalance.entityType === 'group' ? 'Group' : 'Your'} Contribution</span>
+              <span className="text-xs font-medium">Your {myBalance.entityType === 'group' ? 'Group' : ''} Contribution</span>
             </div>
             <div className="text-lg font-bold">{formatCurrency(myBalance.totalSpent)}</div>
             {myBalance.entityType === 'group' && myBalance.memberNames && myBalance.memberNames.length > 1 && (
@@ -250,7 +250,7 @@ export default function ParticipantRoom() {
           <div className="flex-1 flex flex-col items-center justify-center px-2 py-3">
             <div className="flex items-center gap-2 mb-1">
               <Users className="h-4 w-4 text-muted-foreground" />
-              <span className="text-xs font-medium">{myBalance.entityType === 'group' ? 'Group' : 'Your'} Balance</span>
+              <span className="text-xs font-medium">Your {myBalance.entityType === 'group' ? 'Group' : ''} Balance</span>
             </div>
             <div className={`text-lg font-bold ${myBalance.balance >= 0 ? 'text-accent-foreground' : 'text-destructive'}`}>
               {myBalance.balance >= 0 ? '+' : ''}{formatCurrency(myBalance.balance)}
@@ -281,18 +281,21 @@ export default function ParticipantRoom() {
                 return (
                   <div 
                     key={entity.entity_id} 
-                    className={`flex items-center justify-between p-3 border rounded-lg ${
-                      entity.entity_id.includes(String(participantId)) || 
-                      (groupBalanceData.participant_group_id && entity.entity_id === `group_${groupBalanceData.participant_group_id}`)
-                        ? 'bg-primary/5 border-primary/20' 
-                        : ''
-                    }`}
+                    className={`flex items-center justify-between p-3 border rounded-lg`}
                   >
                     <div className="flex-1">
                       <div className="flex items-center gap-2">
                         <h3 className="font-medium">{entity.entity_name}</h3>
-                        <span className="text-xs px-2 py-1 rounded-full bg-secondary text-secondary-foreground">
-                          {entity.entity_type}
+                        <span className={`text-xs px-2 py-1 rounded-full  text-secondary-foreground 
+                          ${
+                            entity.entity_id.includes(String(participantId)) || 
+                            (groupBalanceData.participant_group_id && entity.entity_id === `group_${groupBalanceData.participant_group_id}`)
+                              ? 'bg-accent' 
+                              : 'bg-secondary'
+                          }`}>
+                          {entity.entity_type === 'group' && groupBalanceData.participant_group_id && entity.entity_id === `group_${groupBalanceData.participant_group_id}`
+                            ? 'Your Group'
+                            : entity.entity_type}
                         </span>
                       </div>
                       <p className="text-sm text-muted-foreground">
