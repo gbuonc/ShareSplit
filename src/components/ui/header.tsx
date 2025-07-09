@@ -68,8 +68,7 @@ export function Header({ showParticipantInfo = false }: HeaderProps) {
                 size="sm"
                 onClick={handleLogout}
               >
-                
-                {user ? 'Logout' : 'Leave room'}
+ 
                 <LogOut className="h-4 w-4" />
               </Button>
             )}
