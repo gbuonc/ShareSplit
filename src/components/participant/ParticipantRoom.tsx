@@ -28,7 +28,7 @@ export default function ParticipantRoom() {
   const deleteMutation = useDeleteExpense()
   
   // Set up real-time synchronization
-  const { isConnected, error: realtimeError } = useRealtimeSync({ 
+  useRealtimeSync({ 
     roomId: roomId ?? undefined, 
     enabled: !!roomId 
   })

@@ -109,7 +109,7 @@ export function useAddExpense() {
       return { previousExpenses }
     },
     // Rollback on error
-    onError: (err, newExpense, context) => {
+    onError: (_err, newExpense, context) => {
       if (context?.previousExpenses) {
         queryClient.setQueryData(['participant-expenses', newExpense.roomId], context.previousExpenses)
       }
@@ -387,7 +387,7 @@ export function useUpdateExpense() {
       return { previousExpenses, roomId: expenseData.room_id }
     },
     // Rollback on error
-    onError: (err, updatedExpense, context) => {
+    onError: (_err, _updatedExpense, context) => {
       if (context?.previousExpenses && context?.roomId) {
         queryClient.setQueryData(['participant-expenses', context.roomId], context.previousExpenses)
       }
@@ -455,7 +455,7 @@ export function useDeleteExpense() {
       return { previousExpenses, roomId: expenseData.room_id }
     },
     // Rollback on error
-    onError: (err, deleteData, context) => {
+    onError: (_err, _deleteData, context) => {
       if (context?.previousExpenses && context?.roomId) {
         queryClient.setQueryData(['participant-expenses', context.roomId], context.previousExpenses)
       }

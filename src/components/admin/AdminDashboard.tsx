@@ -27,7 +27,7 @@ export default function AdminDashboard() {
   const deleteRoomMutation = useDeleteRoom()
   
   // Set up real-time synchronization for admin
-  const { isConnected, error: realtimeError } = useAdminRealtimeSync({ 
+  useAdminRealtimeSync({ 
     userId: user?.id, 
     enabled: !!user?.id 
   })
