@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, useCallback } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { supabase } from '@/lib/supabase'
 import type { RealtimeChannel } from '@supabase/supabase-js'
@@ -19,11 +19,74 @@ export function useRealtimeSync({ roomId, enabled = true }: UseRealtimeSyncOptio
   const channelRef = useRef<RealtimeChannel | null>(null)
   const [isConnected, setIsConnected] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  
+  // Track if we should attempt to reconnect
+  const shouldReconnectRef = useRef(true)
+  const reconnectTimeoutRef = useRef<NodeJS.Timeout | null>(null)
+  const lastActivityRef = useRef(Date.now())
 
-  useEffect(() => {
-    if (!enabled || !roomId) {
-      return
+  // Invalidate all relevant queries when data changes
+  const invalidateQueries = useCallback(() => {
+    if (!roomId) return
+    
+    // Track activity
+    lastActivityRef.current = Date.now()
+    
+    // Invalidate and refetch expenses data
+    queryClient.invalidateQueries({ 
+      queryKey: ['participant-expenses', roomId] 
+    })
+    
+    // Also invalidate balance calculations that depend on expenses
+    queryClient.invalidateQueries({ 
+      queryKey: ['group-balance'] 
+    })
+    queryClient.invalidateQueries({ 
+      queryKey: ['entityExpensesWithSplitTypes'] 
+    })
+    
+    // For admin views
+    queryClient.invalidateQueries({ 
+      queryKey: ['room', roomId.toString()] 
+    })
+  }, [queryClient, roomId])
+
+  // Handle manual refresh when coming back to foreground
+  const handleVisibilityChange = useCallback(() => {
+    if (document.visibilityState === 'visible' && roomId) {
+      // Force refresh data when page becomes visible
+      // This handles cases where WebSocket was disconnected in background
+      invalidateQueries()
+      
+      // If we lost connection, try to reconnect
+      if (!isConnected && shouldReconnectRef.current) {
+        // Small delay to avoid rapid reconnection attempts
+        setTimeout(() => {
+          if (channelRef.current) {
+            supabase.removeChannel(channelRef.current)
+          }
+          setupChannel()
+        }, 1000)
+      }
     }
+  }, [roomId, isConnected, invalidateQueries])
+
+  // Handle network status changes
+  const handleOnline = useCallback(() => {
+    if (shouldReconnectRef.current && roomId) {
+      // Reconnect when network comes back
+      setTimeout(() => {
+        if (channelRef.current) {
+          supabase.removeChannel(channelRef.current)
+        }
+        setupChannel()
+      }, 2000) // Wait a bit for network to stabilize
+    }
+  }, [roomId])
+
+  // Setup WebSocket channel
+  const setupChannel = useCallback(() => {
+    if (!enabled || !roomId || !shouldReconnectRef.current) return
 
     setError(null)
 
@@ -44,25 +107,7 @@ export function useRealtimeSync({ roomId, enabled = true }: UseRealtimeSyncOptio
           table: 'expenses',
           filter: `room_id=eq.${roomId}`
         },
-        () => {
-          // Invalidate and refetch expenses data
-          queryClient.invalidateQueries({ 
-            queryKey: ['participant-expenses', roomId] 
-          })
-          
-          // Also invalidate balance calculations that depend on expenses
-          queryClient.invalidateQueries({ 
-            queryKey: ['group-balance'] 
-          })
-          queryClient.invalidateQueries({ 
-            queryKey: ['entityExpensesWithSplitTypes'] 
-          })
-          
-          // For admin views
-          queryClient.invalidateQueries({ 
-            queryKey: ['room', roomId.toString()] 
-          })
-        }
+        invalidateQueries
       )
       .on(
         'postgres_changes',
@@ -110,26 +155,78 @@ export function useRealtimeSync({ roomId, enabled = true }: UseRealtimeSyncOptio
         if (status === 'SUBSCRIBED') {
           setIsConnected(true)
           setError(null)
+          // Clear any pending reconnection attempts
+          if (reconnectTimeoutRef.current) {
+            clearTimeout(reconnectTimeoutRef.current)
+            reconnectTimeoutRef.current = null
+          }
         } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
           setIsConnected(false)
           setError(err?.message || `Connection failed: ${status}`)
+          
+          // Attempt reconnection if we should and we're in foreground
+          if (shouldReconnectRef.current && document.visibilityState === 'visible') {
+            if (reconnectTimeoutRef.current) {
+              clearTimeout(reconnectTimeoutRef.current)
+            }
+            
+            // Exponential backoff: start with 3 seconds, max 30 seconds
+            const timeSinceLastActivity = Date.now() - lastActivityRef.current
+            const baseDelay = Math.min(3000 + (timeSinceLastActivity / 10), 30000)
+            
+            reconnectTimeoutRef.current = setTimeout(() => {
+              if (shouldReconnectRef.current) {
+                setupChannel()
+              }
+            }, baseDelay)
+          }
         } else {
           setIsConnected(false)
         }
       })
 
     channelRef.current = channel
+  }, [roomId, enabled, queryClient, invalidateQueries])
+
+  useEffect(() => {
+    if (!enabled || !roomId) return
+
+    shouldReconnectRef.current = true
+    setupChannel()
+
+    // Listen for page visibility changes (app going to background/foreground)
+    document.addEventListener('visibilitychange', handleVisibilityChange)
+    
+    // Listen for network status changes
+    window.addEventListener('online', handleOnline)
+    
+    // Listen for page focus (additional fallback)
+    window.addEventListener('focus', handleVisibilityChange)
 
     // Cleanup function
     return () => {
+      shouldReconnectRef.current = false
       setIsConnected(false)
       setError(null)
+      
+      // Clear reconnection timeout
+      if (reconnectTimeoutRef.current) {
+        clearTimeout(reconnectTimeoutRef.current)
+        reconnectTimeoutRef.current = null
+      }
+      
+      // Remove event listeners
+      document.removeEventListener('visibilitychange', handleVisibilityChange)
+      window.removeEventListener('online', handleOnline)
+      window.removeEventListener('focus', handleVisibilityChange)
+      
+      // Clean up channel
       if (channelRef.current) {
         supabase.removeChannel(channelRef.current)
         channelRef.current = null
       }
     }
-  }, [roomId, enabled, queryClient])
+  }, [roomId, enabled, setupChannel, handleVisibilityChange, handleOnline])
 
   // Return connection status and error
   return {
@@ -144,11 +241,32 @@ export function useAdminRealtimeSync({ userId, enabled = true }: { userId?: stri
   const channelRef = useRef<RealtimeChannel | null>(null)
   const [isConnected, setIsConnected] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  
+  // Track if we should attempt to reconnect
+  const shouldReconnectRef = useRef(true)
+  const reconnectTimeoutRef = useRef<NodeJS.Timeout | null>(null)
 
-  useEffect(() => {
-    if (!enabled || !userId) {
-      return
+  // Handle manual refresh when coming back to foreground
+  const handleVisibilityChange = useCallback(() => {
+    if (document.visibilityState === 'visible' && userId) {
+      // Force refresh admin data when page becomes visible
+      queryClient.invalidateQueries({ queryKey: ['admin-rooms', userId] })
+      
+      // If we lost connection, try to reconnect
+      if (!isConnected && shouldReconnectRef.current) {
+        setTimeout(() => {
+          if (channelRef.current) {
+            supabase.removeChannel(channelRef.current)
+          }
+          setupAdminChannel()
+        }, 1000)
+      }
     }
+  }, [userId, isConnected, queryClient])
+
+  // Setup admin WebSocket channel
+  const setupAdminChannel = useCallback(() => {
+    if (!enabled || !userId || !shouldReconnectRef.current) return
 
     setError(null)
 
@@ -221,25 +339,66 @@ export function useAdminRealtimeSync({ userId, enabled = true }: { userId?: stri
         if (status === 'SUBSCRIBED') {
           setIsConnected(true)
           setError(null)
+          // Clear any pending reconnection attempts
+          if (reconnectTimeoutRef.current) {
+            clearTimeout(reconnectTimeoutRef.current)
+            reconnectTimeoutRef.current = null
+          }
         } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
           setIsConnected(false)
           setError(err?.message || `Connection failed: ${status}`)
+          
+          // Attempt reconnection if we should and we're in foreground
+          if (shouldReconnectRef.current && document.visibilityState === 'visible') {
+            if (reconnectTimeoutRef.current) {
+              clearTimeout(reconnectTimeoutRef.current)
+            }
+            
+            reconnectTimeoutRef.current = setTimeout(() => {
+              if (shouldReconnectRef.current) {
+                setupAdminChannel()
+              }
+            }, 5000)
+          }
         } else {
           setIsConnected(false)
         }
       })
 
     channelRef.current = channel
+  }, [userId, enabled, queryClient])
+
+  useEffect(() => {
+    if (!enabled || !userId) return
+
+    shouldReconnectRef.current = true
+    setupAdminChannel()
+
+    // Listen for page visibility changes
+    document.addEventListener('visibilitychange', handleVisibilityChange)
+    window.addEventListener('focus', handleVisibilityChange)
 
     return () => {
+      shouldReconnectRef.current = false
       setIsConnected(false)
       setError(null)
+      
+      // Clear reconnection timeout
+      if (reconnectTimeoutRef.current) {
+        clearTimeout(reconnectTimeoutRef.current)
+        reconnectTimeoutRef.current = null
+      }
+      
+      // Remove event listeners
+      document.removeEventListener('visibilitychange', handleVisibilityChange)
+      window.removeEventListener('focus', handleVisibilityChange)
+      
       if (channelRef.current) {
         supabase.removeChannel(channelRef.current)
         channelRef.current = null
       }
     }
-  }, [userId, enabled, queryClient])
+  }, [userId, enabled, setupAdminChannel, handleVisibilityChange])
 
   return {
     isConnected,

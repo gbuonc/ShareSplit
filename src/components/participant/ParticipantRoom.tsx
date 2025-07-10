@@ -4,6 +4,8 @@ import { useParticipant } from '@/contexts/ParticipantContext'
 import { useParticipantRoom, useParticipantExpenses, useGroupBalanceData, useEntityExpensesWithSplitTypes } from '@/hooks/useParticipantData'
 import { useAddExpense, useUpdateExpense, useDeleteExpense } from '@/hooks/useMutations'
 import { useRealtimeSync } from '@/hooks/useRealtimeSync'
+import { SyncIndicator } from '@/components/ui/SyncIndicator'
+import { InstallDrawer } from '@/components/ui/install-drawer'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -226,6 +228,9 @@ export default function ParticipantRoom() {
                 Member of: {groupBalanceData.group_name}
               </p>
             )}
+            <div className="flex justify-center">
+              <SyncIndicator className="text-xs" />
+            </div>
           </div>
         </div>
       </div>
@@ -514,6 +519,9 @@ export default function ParticipantRoom() {
           </Dialog>
         </div>
       </div>
+      
+      {/* Install PWA drawer - appears after 3 seconds for first-time users */}
+      <InstallDrawer delay={3000} showOncePerSession={true} />
     </div>
   )
 } 

@@ -16,8 +16,32 @@ import { useNavigate } from 'react-router-dom'
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      refetchOnWindowFocus: false,
+      // Enable for mobile - refetch when user returns to app
+      refetchOnWindowFocus: true,
+      // Retry once on failure, but not for network errors that might be temporary
+      retry: (failureCount, error) => {
+        // Don't retry for 4xx errors (client errors)
+        if (error && typeof error === 'object' && 'status' in error) {
+          const status = (error as { status: number }).status
+          if (status >= 400 && status < 500) return false
+        }
+        // Retry up to 2 times for other errors
+        return failureCount < 2
+      },
+      retryDelay: (attemptIndex) => Math.min(1000 * 2 ** attemptIndex, 10000), // Exponential backoff
+      // Default stale time - individual queries can override
+      staleTime: 1000 * 60, // 1 minute default
+      // Garbage collection time
+      gcTime: 1000 * 60 * 5, // 5 minutes
+      // Don't refetch in background to save mobile battery
+      refetchIntervalInBackground: false,
+      // Refetch on network reconnect (important for mobile)
+      refetchOnReconnect: true,
+    },
+    mutations: {
+      // Retry mutations once for network errors
       retry: 1,
+      retryDelay: 1000,
     },
   },
 })

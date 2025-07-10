@@ -165,10 +165,12 @@ export function useParticipantExpenses(roomId: number | undefined) {
       return data || []
     },
     enabled: !!roomId,
-    staleTime: 1000 * 30, // 30 seconds (longer since we have real-time updates)
-    refetchOnWindowFocus: true, // Refetch when user switches back to tab
+    staleTime: 1000 * 15, // 15 seconds - shorter for mobile to handle connectivity issues
+    gcTime: 1000 * 60 * 5, // 5 minutes
+    refetchOnWindowFocus: true, // Critical for mobile - refetch when app comes to foreground
     refetchOnMount: true, // Refetch on component mount
-    refetchOnReconnect: true, // Refetch on reconnect
+    refetchOnReconnect: true, // Refetch on network reconnect
+    refetchIntervalInBackground: false, // Don't refetch in background to save battery
     // Removed polling - using WebSocket real-time sync instead
     notifyOnChangeProps: ['data', 'error'], // Only re-render when data or error changes
   })
@@ -190,10 +192,12 @@ export function useGroupBalanceData(accessToken: string | undefined) {
       return data && data.length > 0 ? data[0] : null
     },
     enabled: !!accessToken,
-    staleTime: 1000 * 30, // 30 seconds (longer since we have real-time updates)
-    refetchOnWindowFocus: true, // Refetch when user switches back to tab
+    staleTime: 1000 * 15, // 15 seconds - shorter for mobile
+    gcTime: 1000 * 60 * 5, // 5 minutes
+    refetchOnWindowFocus: true, // Critical for mobile - refetch when app comes to foreground
     refetchOnMount: true, // Refetch on component mount
-    refetchOnReconnect: true, // Refetch on reconnect
+    refetchOnReconnect: true, // Refetch on network reconnect
+    refetchIntervalInBackground: false, // Don't refetch in background to save battery
     // Removed polling - using WebSocket real-time sync instead
     notifyOnChangeProps: ['data', 'error'], // Only re-render when data or error changes
   })
