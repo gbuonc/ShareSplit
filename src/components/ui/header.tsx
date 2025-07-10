@@ -44,10 +44,6 @@ export function Header({ showParticipantInfo = false }: HeaderProps) {
             <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
               <span className="text-primary-foreground font-bold text-lg">L</span>
             </div>
-            <div>
-              <h1 className="text-xl font-bold text-foreground">LinkEase</h1>
-              <p className="text-xs text-muted-foreground">Expense Sharing</p>
-            </div>
           </div>
 
           {/* Right Side Actions */}

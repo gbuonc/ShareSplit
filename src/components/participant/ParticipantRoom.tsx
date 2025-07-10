@@ -206,7 +206,7 @@ export default function ParticipantRoom() {
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
         <p className="text-muted-foreground">Room not found</p>
         <Button onClick={async () => { await clearParticipant(); navigate('/rooms') }}>
-          Go Home
+          Back
         </Button>
       </div>
     )
@@ -217,62 +217,45 @@ export default function ParticipantRoom() {
       <Header showParticipantInfo={true} />
       
       {/* Room Info Section */}
-      <div className="border-b bg-muted/30">
-        <div className="container mx-auto px-4 py-4">
-          <div className="text-center space-y-1">
-            <div className="flex items-center justify-center gap-3">
-              <h1 className="text-2xl font-bold">{room.name}</h1>
-            </div>
-            {groupBalanceData.group_name && (
-              <p className="text-sm text-muted-foreground">
-                Member of: {groupBalanceData.group_name}
-              </p>
-            )}
-            <div className="flex justify-center">
-              <SyncIndicator className="text-xs" />
-            </div>
+      <div className="container mx-auto px-2 pt-2">
+        <div className="text-center space-y-1">
+          <h1 className="text-2xl font-bold">{room.name}</h1>
+          <div className="flex justify-center">
+            <SyncIndicator className="text-xs" />
           </div>
         </div>
       </div>
+      
 
-      <main className="container mx-auto px-4 py-6 pb-24 space-y-6">
+      <main className="container mx-auto px-4 pb-24 space-y-4">
         {/* Compact Summary Row */}
-        <div className="flex w-full items-stretch justify-between bg-white rounded-lg border divide-x divide-muted mb-6">
-          <div className="flex-1 flex flex-col items-center justify-center px-2 py-3">
-            <div className="flex items-center gap-2 mb-1">
+        <div className="flex w-full items-stretch justify-between my-2">
+          <div className="flex-1 flex flex-col items-center py-3">
+            <div className="flex items-center">
               <Coins className="h-4 w-4 text-muted-foreground" />
               <span className="text-xs font-medium">Total Expenses</span>
             </div>
-            <div className="text-lg font-bold">{formatCurrency(totalRoomExpenses)}</div>
-            <div className="text-[10px] text-muted-foreground">
-              Split among {groupBalanceData.total_entities} {groupBalanceData.total_entities === 1 ? 'entity' : 'entities'} 
-              and {groupBalanceData.total_participants} {groupBalanceData.total_participants === 1 ? 'participant' : 'participants'}
+            <div className="text-2xl font-bold ">
+              {formatCurrency(totalRoomExpenses)}
+            </div>
+            <div className="text-[11px] text-muted-foreground text-center">
+              Split among {groupBalanceData.total_entities} {groupBalanceData.total_entities === 1 ? 'group ' : 'groups '} 
+              <br /> and {groupBalanceData.total_participants} {groupBalanceData.total_participants === 1 ? 'participant' : 'participants'}
             </div>
           </div>
-          <div className="flex-1 flex flex-col items-center justify-center px-2 py-3">
-            <div className="flex items-center gap-2 mb-1">
-              <Receipt className="h-4 w-4 text-muted-foreground" />
-              <span className="text-xs font-medium">Your {myBalance.entityType === 'group' ? 'Group' : ''} Contribution</span>
-            </div>
-            <div className="text-lg font-bold">{formatCurrency(myBalance.totalSpent)}</div>
-            {myBalance.entityType === 'group' && myBalance.memberNames && myBalance.memberNames.length > 1 && (
-              <div className="text-[10px] text-muted-foreground">
-                {myBalance.memberNames.join(', ')}
-              </div>
-            )}
-          </div>
-          <div className="flex-1 flex flex-col items-center justify-center px-2 py-3">
-            <div className="flex items-center gap-2 mb-1">
+          
+          <div className="flex-1 flex flex-col items-center py-3">
+            <div className="flex items-center">
               <Users className="h-4 w-4 text-muted-foreground" />
               <span className="text-xs font-medium">Your {myBalance.entityType === 'group' ? 'Group' : ''} Balance</span>
             </div>
-            <div className={`text-lg font-bold ${myBalance.balance >= 0 ? 'text-accent-foreground' : 'text-destructive'}`}>
+            <div className={`text-2xl font-bold ${myBalance.balance >= 0 ? 'text-accent' : 'text-destructive'}`}>
               {myBalance.balance >= 0 ? '+' : ''}{formatCurrency(myBalance.balance)}
             </div>
-            <div className="text-[10px] text-muted-foreground">
-              Fair share: {formatCurrency(myBalance.fairShare)}
+            <div className="text-[11px] text-muted-foreground">
+              Fair share: <strong>{formatCurrency(myBalance.fairShare)}</strong>
             </div>
-            <div className="text-[10px] text-muted-foreground">
+            <div className="text-[11px] text-muted-foreground">
               {myBalance.balance >= 0 ? `${myBalance.entityName} is owed money` : `${myBalance.entityName} owes money`}
             </div>
           </div>
@@ -282,7 +265,7 @@ export default function ParticipantRoom() {
         {entityExpenses.length > 1 && (
           <Card>
             <CardHeader>
-              <CardTitle>Balance Summary</CardTitle>
+              <CardTitle className="text-center">Balance Summary</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               {entityExpenses.map((entity) => {
@@ -295,12 +278,12 @@ export default function ParticipantRoom() {
                 return (
                   <div 
                     key={entity.entity_id} 
-                    className={`flex items-center justify-between p-3 border rounded-lg`}
+                    className={`flex items-center justify-between ${entityExpenses.length - 1 !== entityExpenses.findIndex(e => e.entity_id === entity.entity_id) ? 'border-b pb-2' : ''}`}
                   >
                     <div className="flex-1">
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center">
                         <h3 className="font-medium">{entity.entity_name}</h3>
-                        <span className={`text-xs px-2 py-1 rounded-full  text-secondary-foreground 
+                        <span className={`text-xs px-1 py-0.5 text-secondary-foreground 
                           ${
                             entity.entity_id.includes(String(participantId)) || 
                             (groupBalanceData.participant_group_id && entity.entity_id === `group_${groupBalanceData.participant_group_id}`)
@@ -313,11 +296,11 @@ export default function ParticipantRoom() {
                         </span>
                       </div>
                       <p className="text-sm text-muted-foreground">
-                        Spent: {formatCurrency(totalSpent)} • 
-                        Fair share: {formatCurrency(totalFairShare)}
+                        Spent: <strong>{formatCurrency(totalSpent)}</strong> • 
+                        Fair share: <strong>{formatCurrency(totalFairShare)}</strong>
                       </p>
                       {entity.entity_type === 'group' && entity.member_names.length > 1 && (
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-[10px] text-muted-foreground">
                           Members: {entity.member_names.join(', ')} ({entity.member_count})
                         </p>
                       )}
@@ -329,8 +312,8 @@ export default function ParticipantRoom() {
                       <div className="text-xs">
                         {balance >= 0 ? 'owed' : 'owes'}
                               </div>
+                              
       </div>
-
     </div>
   )
 })}
@@ -339,50 +322,52 @@ export default function ParticipantRoom() {
         )}
 
         {/* Expenses List */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Recent Expenses ({expenses.length})</CardTitle>
-          </CardHeader>
-          <CardContent>
+        <div className="container mx-auto px-2 pt-2">
+            <div className="text-center text-bold font-medium">Recent Expenses ({expenses.length})</div>
+          
             {expenses.length === 0 ? (
               <p className="text-muted-foreground text-center py-4">No expenses yet</p>
             ) : (
-              <div className="space-y-2">
+              <div className="space-y-1">
                 {expenses.map((expense, idx) => (
                   <div key={expense.id}>
-                    <div className="flex items-center justify-between px-2 py-2">
+                    <div className="flex items-center justify-between py-1">
                       <div>
-                        <div className="flex items-center gap-2 mb-1">
-                          <h3 className="font-semibold text-base">{expense.description}</h3>
-                          <span className="text-xs px-2 py-1 rounded-full bg-secondary text-secondary-foreground">
+                      <p className="text-xs text-muted-foreground">
+                          {new Date(expense.created_at).toLocaleDateString()}
+                        </p>
+                        <div className="flex items-center gap-2">
+                          <h3 className=" text-base">{expense.description}</h3>
+                          <span className="text-xs px-1 py-0.5 bg-secondary text-secondary-foreground">
                             {expense.split_type === 'by_participants' ? 'Per Person' : 'Per Group'}
                           </span>
                         </div>
                         <p className="text-xs text-muted-foreground">
-                          Paid by {expense.participants?.name} • {new Date(expense.created_at).toLocaleDateString()}
+                          {expense.participants?.name}
                         </p>
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-lg">{formatCurrency(expense.amount)}</span>
-                        {expense.paid_by_participant_id === participantId && (
+                      {expense.paid_by_participant_id === participantId && (
                           <Button
                             variant="ghost"
                             size="sm"
-                            className="h-8 w-8 p-0"
+                            className="h-4 w-4 p-0"
                             onClick={() => startEdit(expense)}
                           >
                             <Edit2 className="h-4 w-4" />
                           </Button>
                         )}
+                        <span className="font-bold text-lg">{formatCurrency(expense.amount)}</span>
+                        
                       </div>
                     </div>
-                    {idx < expenses.length - 1 && <hr className="border-t border-muted" />}
+                    {idx < expenses.length - 1 && <hr className="border-t border-secondary" />}
                   </div>
                 ))}
               </div>
             )}
-          </CardContent>
-        </Card>
+         
+        </div>
 
         {/* Edit Dialog */}
         <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
