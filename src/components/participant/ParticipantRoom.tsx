@@ -283,7 +283,7 @@ export default function ParticipantRoom() {
                     <div className="flex-1">
                       <div className="flex items-center">
                         <h3 className="font-medium">{entity.entity_name}</h3>
-                        <span className={`text-xs px-1 py-0.5 text-secondary-foreground 
+                        <span className={`text-xs px-1 py-0.5 mx-2 text-secondary-foreground 
                           ${
                             entity.entity_id.includes(String(participantId)) || 
                             (groupBalanceData.participant_group_id && entity.entity_id === `group_${groupBalanceData.participant_group_id}`)
