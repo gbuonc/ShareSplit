@@ -13,6 +13,23 @@ export default defineConfig(({ command }) => {
         "@": path.resolve(__dirname, "./src"),
       },
     },
+    build: {
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            'react-vendor': ['react', 'react-dom', 'react-router-dom'],
+            'admin': [
+              '@/components/admin/AdminDashboard',
+              '@/components/admin/AdminLogin',
+              '@/components/admin/RoomDetail',
+              '@/components/admin/AdminLayout'
+            ],
+            'query': ['@tanstack/react-query']
+          }
+        }
+      },
+      chunkSizeWarningLimit: 500
+    },
     server: {
       headers: {
         'Service-Worker-Allowed': '/'

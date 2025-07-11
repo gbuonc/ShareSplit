@@ -59,7 +59,6 @@ export function canInstallPWA(): boolean {
  */
 export function isPWAWindow(): boolean {
   return window.matchMedia('(display-mode: standalone)').matches || 
-         // @ts-expect-error - iOS specific property not in standard navigator type
          window.navigator.standalone === true
 }
 

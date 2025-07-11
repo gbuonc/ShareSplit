@@ -2,16 +2,18 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ParticipantProvider } from '@/contexts/ParticipantContext'
 import { AuthProvider } from '@/contexts/AuthContext'
+import { Suspense, lazy, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import HomePage from '@/components/HomePage'
 import RoomsPage from '@/components/RoomsPage'
 import ParticipantAccess from '@/components/participant/ParticipantAccess'
 import ParticipantRoom from '@/components/participant/ParticipantRoom'
-import AdminDashboard from '@/components/admin/AdminDashboard'
-import AdminLogin from '@/components/admin/AdminLogin'
-import RoomDetail from '@/components/admin/RoomDetail'
-import AdminLayout from '@/components/admin/AdminLayout'
-import { useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+
+// Lazy load admin components
+const AdminDashboard = lazy(() => import('@/components/admin/AdminDashboard'))
+const AdminLogin = lazy(() => import('@/components/admin/AdminLogin'))
+const RoomDetail = lazy(() => import('@/components/admin/RoomDetail'))
+const AdminLayout = lazy(() => import('@/components/admin/AdminLayout'))
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -74,6 +76,16 @@ function ResetApp() {
   );
 }
 
+function LoadingFallback() {
+  return (
+    <div className="min-h-screen flex items-center justify-center">
+      <div className="text-center space-y-4">
+        <div className="text-lg">Loading...</div>
+      </div>
+    </div>
+  )
+}
+
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
@@ -85,10 +97,26 @@ function App() {
               <Route path="/rooms" element={<RoomsPage />} />
               <Route path="/access/:token" element={<ParticipantAccess />} />
               <Route path="/room" element={<ParticipantRoom />} />
-              <Route path="/admin/login" element={<AdminLogin />} />
-              <Route path="/admin" element={<AdminLayout />}>
-                <Route index element={<AdminDashboard />} />
-                <Route path="room/:roomId" element={<RoomDetail />} />
+              <Route path="/admin/login" element={
+                <Suspense fallback={<LoadingFallback />}>
+                  <AdminLogin />
+                </Suspense>
+              } />
+              <Route path="/admin" element={
+                <Suspense fallback={<LoadingFallback />}>
+                  <AdminLayout />
+                </Suspense>
+              }>
+                <Route index element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <AdminDashboard />
+                  </Suspense>
+                } />
+                <Route path="room/:roomId" element={
+                  <Suspense fallback={<LoadingFallback />}>
+                    <RoomDetail />
+                  </Suspense>
+                } />
               </Route>
               <Route path="/reset" element={<ResetApp />} />
             </Routes>
