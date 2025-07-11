@@ -16,6 +16,7 @@ export function InstallDrawer({ delay = 3000, showOncePerSession = true }: Insta
   const [isInstalled, setIsInstalled] = useState(false)
   const [isIOS, setIsIOS] = useState(false)
   const [hasShownThisSession, setHasShownThisSession] = useState(false)
+  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null)
 
   useEffect(() => {
     // Check if already shown this session
@@ -34,7 +35,11 @@ export function InstallDrawer({ delay = 3000, showOncePerSession = true }: Insta
     setIsIOS(iOS)
 
     // Listen for the beforeinstallprompt event
-    const handleBeforeInstallPrompt = () => {
+    const handleBeforeInstallPrompt = (e: Event) => {
+      // Prevent the mini-infobar from appearing on mobile
+      e.preventDefault()
+      // Store the event for later use
+      setDeferredPrompt(e as BeforeInstallPromptEvent)
       setCanInstall(true)
     }
 
@@ -43,6 +48,7 @@ export function InstallDrawer({ delay = 3000, showOncePerSession = true }: Insta
       setCanInstall(false)
       setIsInstalled(true)
       setIsOpen(false)
+      setDeferredPrompt(null)
     }
 
     window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt)
@@ -66,10 +72,30 @@ export function InstallDrawer({ delay = 3000, showOncePerSession = true }: Insta
     }
   }, [delay, showOncePerSession, hasShownThisSession, isInstalled, canInstall, isIOS])
 
-  const handleInstallClick = () => {
-    if (window.showInstallPrompt) {
-      window.showInstallPrompt()
+  const handleInstallClick = async () => {
+    if (!deferredPrompt) {
+      console.log('No install prompt available')
+      return
+    }
+
+    try {
+      // Show the install prompt
+      await deferredPrompt.prompt()
+      
+      // Wait for the user to respond to the prompt
+      const choiceResult = await deferredPrompt.userChoice
+      
+      if (choiceResult.outcome === 'accepted') {
+        console.log('User accepted the install prompt')
+      } else {
+        console.log('User dismissed the install prompt')
+      }
+      
+      // Clear the prompt
+      setDeferredPrompt(null)
       setIsOpen(false)
+    } catch (err) {
+      console.error('Error during installation:', err)
     }
   }
 
@@ -88,7 +114,7 @@ export function InstallDrawer({ delay = 3000, showOncePerSession = true }: Insta
         <SheetHeader className="text-center">
           <SheetTitle className="flex items-center justify-center gap-2">
             <Smartphone className="h-5 w-5 text-primary" />
-                              Install LinkEase
+            Install LinkEase
           </SheetTitle>
           <SheetDescription>
             Install the app for a better experience with offline access and quick launch from your home screen.
