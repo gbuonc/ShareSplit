@@ -13,6 +13,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Plus, Copy, Link as LinkIcon, Users, Coins, Check, Trash2, RotateCcw, ArrowLeft } from 'lucide-react'
 import * as TooltipPrimitive from '@radix-ui/react-tooltip'
+import { handleNavigation } from '@/lib/utils'
 
 function Tooltip({ label, children }: { label: string, children: React.ReactNode }) {
   return (
@@ -65,7 +66,7 @@ export default function RoomDetail() {
 
   useEffect(() => {
     if (!isLoading && (error || !data)) {
-      navigate('/admin');
+      handleNavigation('/admin', navigate)
     }
   }, [isLoading, error, data, navigate]);
 
@@ -194,7 +195,7 @@ export default function RoomDetail() {
             <Button
               variant="ghost"
               size="sm"
-              onClick={() => navigate('/admin')}
+              onClick={() => handleNavigation('/admin', navigate)}
               className="h-8 w-8 p-0"
             >
               <ArrowLeft className="h-4 w-4" />

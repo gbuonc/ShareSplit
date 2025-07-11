@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useParticipant } from '@/contexts/ParticipantContext'
 import { useAuth } from '@/contexts/AuthContext'
+import { handleNavigation } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -24,7 +25,7 @@ export default function RoomsPage() {
     setAccessCodeLoading(true)
     try {
       // Navigate to participant access with the code
-      navigate(`/access/${accessCode.trim()}`)
+      handleNavigation(`/access/${accessCode.trim()}`, navigate)
     } catch (error) {
       console.error('Error with access code:', error)
     } finally {
@@ -36,7 +37,7 @@ export default function RoomsPage() {
   const handleAccessedRoomClick = async (room: AccessedRoom) => {
     // Set participant session and navigate to room
     await setParticipant(room.participantId, room.roomId, room.participantName, room.accessToken, room.roomName)
-    navigate('/room')
+    handleNavigation('/room', navigate)
   }
 
   const formatDate = (dateString: string) => {
@@ -142,7 +143,7 @@ export default function RoomsPage() {
                   <p className="text-muted-foreground mb-4">
                     Create new rooms, manage participants, and track expenses.
                   </p>
-                  <Button onClick={() => navigate('/admin')}>
+                  <Button onClick={() => handleNavigation('/admin', navigate)}>
                     <Plus className="mr-2 h-4 w-4" />
                     Go to Admin Dashboard
                   </Button>
@@ -162,7 +163,7 @@ export default function RoomsPage() {
                 Enter an access code above to join a room, or login as admin to manage your own rooms.
               </p>
               {!user && (
-                <Button variant="outline" onClick={() => navigate('/admin/login')}>
+                <Button variant="outline" onClick={() => handleNavigation('/admin/login', navigate)}>
                   <LogIn className="mr-2 h-4 w-4" />
                   Login as Admin
                 </Button>

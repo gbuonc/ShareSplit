@@ -10,6 +10,7 @@ import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Plus, Users, Coins, Trash2 } from 'lucide-react'
+import { handleNavigation } from '@/lib/utils'
 
 interface Room {
   id: number
@@ -203,7 +204,7 @@ export default function AdminDashboard() {
             <Card 
               key={room.id}
               className="cursor-pointer hover:shadow-md transition-shadow relative group"
-                              onClick={() => navigate(`/admin/room/${room.id}`)}
+              onClick={() => handleNavigation(`/admin/room/${room.id}`, navigate)}
             >
               <CardHeader>
                 <div className="flex items-start justify-between">

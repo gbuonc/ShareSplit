@@ -53,3 +53,30 @@ export function canInstallPWA(): boolean {
     !/Chrome/.test(navigator.userAgent) &&
     /Mobile/.test(navigator.userAgent))
 }
+
+/**
+ * Checks if the current window is the PWA window
+ */
+export function isPWAWindow(): boolean {
+  return window.matchMedia('(display-mode: standalone)').matches || 
+         // @ts-expect-error - iOS specific property not in standard navigator type
+         window.navigator.standalone === true
+}
+
+/**
+ * Handles navigation consistently across PWA and browser contexts
+ * @param url The URL to navigate to
+ * @param navigate Optional react-router navigate function
+ */
+export function handleNavigation(url: string, navigate?: (path: string) => void): void {
+  if (isPWA()) {
+    // In PWA context, use window.location to ensure we stay in the PWA
+    window.location.href = url
+  } else if (navigate) {
+    // In browser context with react-router available, use it
+    navigate(url)
+  } else {
+    // Fallback to regular navigation
+    window.location.href = url
+  }
+}

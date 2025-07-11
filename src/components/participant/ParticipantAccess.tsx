@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useValidateToken } from '@/hooks/useParticipantData'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
 import ParticipantWelcome from './ParticipantWelcome'
 import PWAInstallPage from '@/components/ui/pwa-install-page'
-import { isPWA, canInstallPWA } from '@/lib/utils'
+import { isPWA, canInstallPWA, handleNavigation } from '@/lib/utils'
 
 export default function ParticipantAccess() {
   const { token } = useParams<{ token: string }>()
@@ -66,12 +67,12 @@ export default function ParticipantAccess() {
             <p className="text-sm text-muted-foreground mb-4">
               Please contact the person who shared this link for assistance.
             </p>
-            <button 
-              onClick={() => navigate('/rooms')}
-              className="text-primary hover:underline"
+            <Button 
+              variant="link"
+              onClick={() => handleNavigation('/rooms', navigate)}
             >
               Return to Home
-            </button>
+            </Button>
           </CardContent>
         </Card>
       </div>
@@ -92,12 +93,12 @@ export default function ParticipantAccess() {
             <p className="text-sm text-muted-foreground mb-4">
               Please contact the person who shared this link for assistance.
             </p>
-            <button 
-              onClick={() => navigate('/rooms')}
-              className="text-primary hover:underline"
+            <Button 
+              variant="link"
+              onClick={() => handleNavigation('/rooms', navigate)}
             >
               Return to Home
-            </button>
+            </Button>
           </CardContent>
         </Card>
       </div>
@@ -116,12 +117,12 @@ export default function ParticipantAccess() {
             <p className="text-sm text-muted-foreground mb-4">
               Access links can only be used once for security. Please contact the person who shared this link for a new one.
             </p>
-            <button 
-              onClick={() => navigate('/rooms')}
-              className="text-primary hover:underline"
+            <Button 
+              variant="link"
+              onClick={() => handleNavigation('/rooms', navigate)}
             >
               Return to Home
-            </button>
+            </Button>
           </CardContent>
         </Card>
       </div>

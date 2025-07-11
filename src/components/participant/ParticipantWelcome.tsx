@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useParticipant } from '@/contexts/ParticipantContext'
 import { supabase } from '@/lib/supabase'
+import { handleNavigation } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { ArrowRight, Loader2 } from 'lucide-react'
@@ -23,10 +24,10 @@ export default function ParticipantWelcome({
   groupName,
   token
 }: ParticipantWelcomeProps) {
-  const navigate = useNavigate()
   const { setParticipant } = useParticipant()
   const [isEntering, setIsEntering] = useState(false)
   const [error, setError] = useState('')
+  const navigate = useNavigate()
 
   const handleEnterRoom = async () => {
     setIsEntering(true)
@@ -48,8 +49,8 @@ export default function ParticipantWelcome({
       // Set participant session
       await setParticipant(participantId, roomId, participantName, token, roomName)
 
-      // Navigate to room
-      navigate('/room')
+      // Use navigation utility
+      handleNavigation('/room', navigate)
 
     } catch (error) {
       console.error('Error entering room:', error)

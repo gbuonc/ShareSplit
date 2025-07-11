@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button'
 import { useAuth } from '@/contexts/AuthContext'
 import { useParticipant } from '@/contexts/ParticipantContext'
 import { useNavigate } from 'react-router-dom'
+import { handleNavigation } from '@/lib/utils'
 import { LogOut, User } from 'lucide-react'
 
 interface HeaderProps {
@@ -16,9 +17,9 @@ export function Header({ showParticipantInfo = false }: HeaderProps) {
 
   const handleLogoClick = () => {
     if (user) {
-      navigate('/admin')
+      handleNavigation('/admin', navigate)
     } else {
-      navigate('/rooms')
+      handleNavigation('/rooms', navigate)
     }
   }
 
@@ -28,7 +29,7 @@ export function Header({ showParticipantInfo = false }: HeaderProps) {
     } else {
       await clearParticipant()
     }
-    navigate('/rooms')
+    handleNavigation('/rooms', navigate)
   }
 
   return (

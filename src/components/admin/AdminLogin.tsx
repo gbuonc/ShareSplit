@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { useAuth } from '@/contexts/AuthContext'
+import { handleNavigation } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -29,7 +30,7 @@ export default function AdminLogin() {
       if (error) {
         setError(error.message)
       } else {
-        navigate('/admin')
+        handleNavigation('/admin', navigate)
       }
     } catch {
       setError('An unexpected error occurred')
