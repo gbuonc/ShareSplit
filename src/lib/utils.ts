@@ -68,14 +68,20 @@ export function isPWAWindow(): boolean {
  * @param navigate Optional react-router navigate function
  */
 export function handleNavigation(url: string, navigate?: (path: string) => void): void {
+  // Ensure the URL starts with a forward slash
+  const normalizedUrl = url.startsWith('/') ? url : `/${url}`
+  
   if (isPWA()) {
     // In PWA context, use window.location to ensure we stay in the PWA
-    window.location.href = url
+    // Use the full URL to prevent any relative path issues
+    const baseUrl = window.location.origin
+    const fullUrl = `${baseUrl}${normalizedUrl}`
+    window.location.assign(fullUrl)
   } else if (navigate) {
     // In browser context with react-router available, use it
-    navigate(url)
+    navigate(normalizedUrl)
   } else {
     // Fallback to regular navigation
-    window.location.href = url
+    window.location.assign(normalizedUrl)
   }
 }

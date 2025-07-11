@@ -3,7 +3,6 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { useValidateToken } from '@/hooks/useParticipantData'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import ParticipantWelcome from './ParticipantWelcome'
 import PWAInstallPage from '@/components/ui/pwa-install-page'
 import { isPWA, canInstallPWA, handleNavigation } from '@/lib/utils'
 
@@ -143,16 +142,18 @@ export default function ParticipantAccess() {
 
   // Show welcome page if token is valid and not used
   if (showWelcome && tokenData && !tokenData.token_used) {
-    return (
-      <ParticipantWelcome
-        participantId={tokenData.participant_id}
-        participantName={tokenData.participant_name}
-        roomId={tokenData.room_id}
-        roomName={tokenData.room_name}
-        groupName={tokenData.group_name}
-        token={token}
-      />
-    )
+    // Construct URL with query parameters
+    const welcomeParams = new URLSearchParams({
+      token: token,
+      participantId: tokenData.participant_id.toString(),
+      roomId: tokenData.room_id.toString(),
+      participantName: tokenData.participant_name,
+      roomName: tokenData.room_name
+    })
+
+    // Navigate to welcome page with parameters
+    handleNavigation(`/welcome?${welcomeParams.toString()}`, navigate)
+    return null
   }
 
   return null

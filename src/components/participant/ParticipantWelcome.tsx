@@ -3,31 +3,34 @@ import { useNavigate } from 'react-router-dom'
 import { useParticipant } from '@/contexts/ParticipantContext'
 import { supabase } from '@/lib/supabase'
 import { handleNavigation } from '@/lib/utils'
+import { usePWAState } from '@/hooks/usePWAState'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { ArrowRight, Loader2 } from 'lucide-react'
 
-interface ParticipantWelcomeProps {
-  participantId: number
-  participantName: string
-  roomId: number
-  roomName: string
-  groupName: string | null
-  token: string
-}
-
-export default function ParticipantWelcome({
-  participantId,
-  participantName,
-  roomId,
-  roomName,
-  groupName,
-  token
-}: ParticipantWelcomeProps) {
+export default function ParticipantWelcome() {
+  const navigate = useNavigate()
   const { setParticipant } = useParticipant()
   const [isEntering, setIsEntering] = useState(false)
   const [error, setError] = useState('')
-  const navigate = useNavigate()
+
+  // Extract query parameters
+  const searchParams = new URLSearchParams(window.location.search)
+  const token = searchParams.get('token') || ''
+  const participantId = parseInt(searchParams.get('participantId') || '0')
+  const roomId = parseInt(searchParams.get('roomId') || '0')
+  const participantName = searchParams.get('participantName') || ''
+  const roomName = searchParams.get('roomName') || ''
+
+  // Use PWA state persistence
+  usePWAState({
+    token,
+    participantId,
+    roomId,
+    participantName,
+    roomName,
+    isEntering
+  })
 
   const handleEnterRoom = async () => {
     setIsEntering(true)
@@ -59,89 +62,62 @@ export default function ParticipantWelcome({
     }
   }
 
+  if (!token || !participantId || !roomId || !participantName || !roomName) {
+    return (
+      <div className="min-h-screen flex items-center justify-center p-4">
+        <Card className="w-full max-w-md">
+          <CardHeader>
+            <CardTitle>Invalid Access Link</CardTitle>
+            <CardDescription>
+              This access link appears to be invalid or has expired.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button
+              className="w-full"
+              onClick={() => navigate('/rooms')}
+            >
+              Go to Rooms
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
+    )
+  }
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background px-4">
-      <Card className="w-full max-w-md relative">
-        <CardHeader className="text-center pt-8">
-          
-          {/* Circular Logo Placeholder */}
-          <div className="w-20 h-20 rounded-full bg-primary flex items-center justify-center absolute left-1/2 -translate-x-1/2 -top-10 margin-y-12">
-              <span className="text-primary-foreground font-bold text-2xl ">L</span>
-            </div>
-          <CardTitle className="text-xl">Hi <span className="font-bold">{participantName}</span>!</CardTitle>
+    <div className="min-h-screen flex items-center justify-center p-4">
+      <Card className="w-full max-w-md">
+        <CardHeader>
+          <CardTitle>Welcome!</CardTitle>
           <CardDescription>
-          You have been invited to join{' '}
-              <span className="font-bold">{roomName}</span>
-              {groupName && (
-                <>
-                  {' '}as a member of{' '}
-                  <span className="font-bold">{groupName}</span>
-                </>
-              )}
-              .
+            You have been invited to join{' '}
+            <span className="font-bold">{roomName}</span>.
           </CardDescription>
         </CardHeader>
-        
-        <CardContent className="space-y-6">
-          {/* Room Info Card */}
-          <div className="bg-muted/50 rounded-lg p-4 space-y-2">
+        <CardContent className="space-y-4">
+          <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-sm font-medium">Room:</span>
-              <span className="text-sm text-muted-foreground">{roomName}</span>
-            </div>
-            <div className="flex items-center justify-between">
-              <span className="text-sm font-medium">Your name:</span>
+              <span className="text-sm font-medium">Name:</span>
               <span className="text-sm text-muted-foreground">{participantName}</span>
             </div>
-            {groupName && (
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium">Group:</span>
-                <span className="text-sm text-muted-foreground">{groupName}</span>
-              </div>
-            )}
           </div>
 
-          {/* Features List */}
-          <div className="space-y-3">
-            <h4 className="text-sm font-medium">What you can do:</h4>
-            <ul className="text-sm text-muted-foreground space-y-2">
-              <li className="flex items-start gap-2">
-                <span className="text-primary text-xs">•</span>
-                <span>Add expenses you've paid for the group</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-primary text-xs">•</span>
-                <span>View real-time balance calculations</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-primary text-xs">•</span>
-                <span>See who owes what to whom</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-primary text-xs">•</span>
-                <span>Track all group expenses in one place</span>
-              </li>
-            </ul>
-          </div>
-
-          {/* Error Message */}
           {error && (
-            <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-3">
-              <p className="text-sm text-destructive">{error}</p>
+            <div className="text-sm text-destructive">
+              {error}
             </div>
           )}
 
-          {/* Enter Room Button */}
-          <Button 
+          <Button
+            className="w-full"
             onClick={handleEnterRoom}
             disabled={isEntering}
-            className="w-full"
-            size="lg"
           >
             {isEntering ? (
               <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Entering room...
+                Entering...
               </>
             ) : (
               <>
@@ -150,11 +126,6 @@ export default function ParticipantWelcome({
               </>
             )}
           </Button>
-
-          {/* Help Text */}
-          <p className="text-xs text-center text-muted-foreground">
-            <strong>This link can only be used once.</strong><br />After entering, you'll be able to participate in the room.
-          </p>
         </CardContent>
       </Card>
     </div>

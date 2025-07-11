@@ -8,6 +8,7 @@ import HomePage from '@/components/HomePage'
 import RoomsPage from '@/components/RoomsPage'
 import ParticipantAccess from '@/components/participant/ParticipantAccess'
 import ParticipantRoom from '@/components/participant/ParticipantRoom'
+import ParticipantWelcome from '@/components/participant/ParticipantWelcome'
 
 // Lazy load admin components
 const AdminDashboard = lazy(() => import('@/components/admin/AdminDashboard'))
@@ -96,6 +97,7 @@ function App() {
               <Route path="/" element={<HomePage />} />
               <Route path="/rooms" element={<RoomsPage />} />
               <Route path="/access/:token" element={<ParticipantAccess />} />
+              <Route path="/welcome" element={<ParticipantWelcome />} />
               <Route path="/room" element={<ParticipantRoom />} />
               <Route path="/admin/login" element={
                 <Suspense fallback={<LoadingFallback />}>

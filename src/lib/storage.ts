@@ -1,12 +1,13 @@
 import type { AccessedRoom } from '@/types/participant'
 
 const DB_NAME = 'LinkEaseDB'
-const DB_VERSION = 2 // Increment version to add new stores
+const DB_VERSION = 3 // Increment version to add new stores
 const STORES = {
   SESSION: 'participantSession',
   ROOMS: 'accessedRooms',
   PREFERENCES: 'userPreferences',
-  CACHE: 'offlineCache'
+  CACHE: 'offlineCache',
+  PAGE_STATE: 'pageState'  // New store for page state
 }
 
 interface ParticipantSession {
@@ -33,6 +34,13 @@ interface CacheEntry<T = JsonValue> {
   data: T
   expiry: number
   lastUpdated: string
+}
+
+interface PageState {
+  id: string
+  path: string
+  timestamp: number
+  data?: Record<string, unknown>
 }
 
 // Initialize IndexedDB with enhanced schema
@@ -70,6 +78,11 @@ const initDB = (): Promise<IDBDatabase> => {
         const cacheStore = db.createObjectStore(STORES.CACHE, { keyPath: 'key' })
         // Add index for expiry to enable cleanup of expired entries
         cacheStore.createIndex('expiry', 'expiry', { unique: false })
+      }
+
+      // Create page state store
+      if (!db.objectStoreNames.contains(STORES.PAGE_STATE)) {
+        db.createObjectStore(STORES.PAGE_STATE, { keyPath: 'id' })
       }
     }
   })
@@ -337,6 +350,52 @@ export const clearExpiredCache = async (): Promise<void> => {
   } catch (error) {
     console.error('Error clearing expired cache:', error)
   }
+}
+
+// NEW: Page state storage functions
+export const savePageState = async (path: string, data?: Record<string, unknown>): Promise<void> => {
+  const state: PageState = {
+    id: 'current',
+    path,
+    timestamp: Date.now(),
+    data
+  }
+
+  await withTransaction(STORES.PAGE_STATE, 'readwrite', async (store) => {
+    const objectStore = store as IDBObjectStore
+    await new Promise<void>((resolve, reject) => {
+      const request = objectStore.put(state)
+      request.onsuccess = () => resolve()
+      request.onerror = () => reject(request.error)
+    })
+  })
+}
+
+export const loadPageState = async (): Promise<PageState | null> => {
+  try {
+    return await withTransaction(STORES.PAGE_STATE, 'readonly', async (store) => {
+      const objectStore = store as IDBObjectStore
+      return new Promise<PageState | null>((resolve, reject) => {
+        const request = objectStore.get('current')
+        request.onsuccess = () => resolve(request.result || null)
+        request.onerror = () => reject(request.error)
+      })
+    })
+  } catch (error) {
+    console.error('Error loading page state:', error)
+    return null
+  }
+}
+
+export const clearPageState = async (): Promise<void> => {
+  await withTransaction(STORES.PAGE_STATE, 'readwrite', async (store) => {
+    const objectStore = store as IDBObjectStore
+    await new Promise<void>((resolve, reject) => {
+      const request = objectStore.delete('current')
+      request.onsuccess = () => resolve()
+      request.onerror = () => reject(request.error)
+    })
+  })
 }
 
 // Utility function to get storage stats
