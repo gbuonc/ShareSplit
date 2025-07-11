@@ -1,24 +1,36 @@
 import { defineConfig } from 'vite'
+import type { ServerOptions } from 'vite'
 import react from '@vitejs/plugin-react'
 import path from 'path'
 import fs from 'fs'
 
 // https://vite.dev/config/
-export default defineConfig({
-  plugins: [react()],
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
+export default defineConfig(({ command }) => {
+  const config = {
+    plugins: [react()],
+    resolve: {
+      alias: {
+        "@": path.resolve(__dirname, "./src"),
+      },
     },
-  },
-  // Ensure PWA files are properly served
-  server: {
-    https: {
-      key: fs.readFileSync('./.cert/key.pem'),
-      cert: fs.readFileSync('./.cert/cert.pem'),
-    },
-    headers: {
-      'Service-Worker-Allowed': '/'
+    server: {
+      headers: {
+        'Service-Worker-Allowed': '/'
+      }
+    } as ServerOptions
+  }
+
+  // Only add HTTPS configuration in development mode
+  if (command === 'serve') {
+    try {
+      config.server.https = {
+        key: fs.readFileSync('./.cert/key.pem'),
+        cert: fs.readFileSync('./.cert/cert.pem'),
+      }
+    } catch (err) {
+      console.warn('SSL certificates not found. Run scripts/generate-cert.sh to enable HTTPS in development.', err)
     }
   }
+
+  return config
 })
