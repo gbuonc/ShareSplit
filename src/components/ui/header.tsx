@@ -34,7 +34,7 @@ export function Header({ showParticipantInfo = false }: HeaderProps) {
 
   return (
     <header className="border-b bg-white">
-      <div className="container mx-auto px-4 py-3">
+      <div className="container mx-auto pl-4 pr-2 py-3">
         <div className="flex items-center justify-between">
           {/* Logo and App Name */}
           <div 
@@ -61,7 +61,7 @@ export function Header({ showParticipantInfo = false }: HeaderProps) {
             {/* Logout/Exit Button */}
             {(user || participantName) && (
               <Button
-                variant="outline"
+                variant="ghost"
                 size="sm"
                 onClick={handleLogout}
               >

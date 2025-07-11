@@ -199,6 +199,20 @@ export default function ParticipantRoom() {
     return amount.toFixed(2)
   }
 
+  // Form reset functions
+  const resetNewExpenseForm = () => {
+    setNewDescription('')
+    setNewAmount('')
+    setNewSplitType('by_participants')
+  }
+
+  const resetEditExpenseForm = () => {
+    setEditingId(null)
+    setEditDescription('')
+    setEditAmount('')
+    setEditSplitType('by_participants')
+  }
+
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -225,47 +239,48 @@ export default function ParticipantRoom() {
     <div className="min-h-screen bg-background">
       <Header showParticipantInfo={true} />
       
+      {/* Fixed Sync Indicator */}
+      <div className="fixed top-18 left-4 z-50">
+        <SyncIndicator className="text-xs" />
+      </div>
+      
       {/* Room Info Section */}
-      <div className="container mx-auto px-2 pt-2">
+      <div className="container mx-auto px-2 pt-6">
         <div className="text-center space-y-1">
           <h1 className="text-2xl font-bold">{room.name}</h1>
-          <div className="flex justify-center">
-            <SyncIndicator className="text-xs" />
-          </div>
         </div>
       </div>
       
-
       <main className="container mx-auto px-4 pb-24 space-y-4">
         {/* Compact Summary Row */}
         <div className="flex w-full items-stretch justify-between my-2">
           <div className="flex-1 flex flex-col items-center py-3">
-            <div className="flex items-center">
-              <Coins className="h-4 w-4 text-muted-foreground" />
-              <span className="text-xs font-medium">Total Expenses</span>
-            </div>
-            <div className="text-2xl font-bold ">
-              {formatCurrency(totalRoomExpenses)}
-            </div>
-            <div className="text-[11px] text-muted-foreground text-center">
-              Split among {groupBalanceData.total_entities} {groupBalanceData.total_entities === 1 ? 'group ' : 'groups '} 
-              <br /> and {groupBalanceData.total_participants} {groupBalanceData.total_participants === 1 ? 'participant' : 'participants'}
+            <div className="w-full">
+              <div className="rounded-lg p-2 flex flex-col items-center">
+                <div className="flex items-center mb-1">
+                  <Coins className="h-4 w-4 text-muted-foreground" />
+                  <span className="text-xs font-medium ml-1">Total Expenses</span>
+                </div>
+                <div className="text-3xl font-bold text-primary">
+                  {formatCurrency(totalRoomExpenses)}
+                </div>
+              </div>
             </div>
           </div>
-          
           <div className="flex-1 flex flex-col items-center py-3">
-            <div className="flex items-center">
-              <Users className="h-4 w-4 text-muted-foreground" />
-              <span className="text-xs font-medium">Your {myBalance.entityType === 'group' ? 'Group' : ''} Balance</span>
-            </div>
-            <div className={`text-2xl font-bold ${myBalance.balance >= 0 ? 'text-accent' : 'text-destructive'}`}>
-              {myBalance.balance >= 0 ? '+' : ''}{formatCurrency(myBalance.balance)}
-            </div>
-            <div className="text-[11px] text-muted-foreground">
-              Fair share: <strong>{formatCurrency(myBalance.fairShare)}</strong>
-            </div>
-            <div className="text-[11px] text-muted-foreground">
-              {myBalance.balance >= 0 ? `${myBalance.entityName} is owed money` : `${myBalance.entityName} owes money`}
+            <div className="w-full">
+              <div className="rounded-lg bg-secondary p-2 flex flex-col items-center shadow">
+                <div className="flex items-center mb-1">
+                  <Users className="h-4 w-4 text-muted-foreground" />
+                  <span className="text-xs font-medium ml-1">
+                    Your {myBalance.entityType === 'group' ? 'Group' : ''} Balance
+                  </span>
+                </div>
+                <div className={`text-3xl font-bold ${myBalance.balance >= 0 ? 'text-accent-foreground' : 'text-destructive'}`}>
+                  {myBalance.balance >= 0 ? '+' : ''}{formatCurrency(myBalance.balance)}
+                </div>
+                
+              </div>
             </div>
           </div>
         </div>
@@ -379,7 +394,15 @@ export default function ParticipantRoom() {
         </div>
 
         {/* Edit Dialog */}
-        <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
+        <Dialog 
+          open={editDialogOpen} 
+          onOpenChange={(open) => {
+            if (!open) {
+              resetEditExpenseForm()
+            }
+            setEditDialogOpen(open)
+          }}
+        >
           <DialogContent>
             <DialogHeader>
               <DialogTitle>Edit Expense</DialogTitle>
@@ -387,7 +410,7 @@ export default function ParticipantRoom() {
             </DialogHeader>
             <div className="space-y-4">
               <div>
-                <Label htmlFor="edit-description">Description</Label>
+                <Label htmlFor="edit-description" className="mb-2">Description</Label>
                 <Input
                   id="edit-description"
                   value={editDescription}
@@ -396,7 +419,7 @@ export default function ParticipantRoom() {
                 />
               </div>
               <div>
-                <Label htmlFor="edit-amount">Amount</Label>
+                <Label htmlFor="edit-amount"  className="mb-2">Amount</Label>
                 <Input
                   id="edit-amount"
                   type="number"
@@ -414,10 +437,24 @@ export default function ParticipantRoom() {
                   onValueChange={(value) => value && setEditSplitType(value as 'by_groups' | 'by_participants')}
                   className="mt-2 grid w-full grid-cols-2"
                 >
-                  <ToggleGroupItem value="by_groups" aria-label="Per Group">
+                  <ToggleGroupItem value="by_groups" aria-label="Per Group" className="border border-muted-accent">
+                    {editSplitType === 'by_groups' && (
+                      <span className="inline-block mr-1 align-middle">
+                        <svg width="16" height="16" fill="none" viewBox="0 0 16 16">
+                          <path d="M4 8.5l3 3 5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </span>
+                    )}
                     Per Group
                   </ToggleGroupItem>
-                  <ToggleGroupItem value="by_participants" aria-label="Per Person">
+                  <ToggleGroupItem value="by_participants" aria-label="Per Person" className="border border-muted-accent">
+                    {editSplitType === 'by_participants' && (
+                      <span className="inline-block mr-1 align-middle">
+                        <svg width="16" height="16" fill="none" viewBox="0 0 16 16">
+                          <path d="M4 8.5l3 3 5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </span>
+                    )}
                     Per Person
                   </ToggleGroupItem>
                 </ToggleGroup>
@@ -435,7 +472,13 @@ export default function ParticipantRoom() {
                   Delete
                 </Button>
                 <div className="flex space-x-2">
-                  <Button variant="ghost" onClick={() => setEditDialogOpen(false)}>
+                  <Button 
+                    variant="ghost" 
+                    onClick={() => {
+                      resetEditExpenseForm()
+                      setEditDialogOpen(false)
+                    }}
+                  >
                     Cancel
                   </Button>
                   <Button onClick={editExpense} disabled={updateMutation.isPending}>
@@ -451,7 +494,15 @@ export default function ParticipantRoom() {
       {/* Fixed Footer with Add Expense Button */}
       <div className="fixed bottom-0 left-0 right-0 bg-white border-t shadow-lg p-4">
         <div className="container mx-auto max-w-md">
-          <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+          <Dialog 
+            open={dialogOpen} 
+            onOpenChange={(open) => {
+              if (!open) {
+                resetNewExpenseForm()
+              }
+              setDialogOpen(open)
+            }}
+          >
             <DialogTrigger asChild>
               <Button size="lg" className="w-full">
                 <Plus className="mr-2 h-5 w-5" />
@@ -465,7 +516,7 @@ export default function ParticipantRoom() {
               </DialogHeader>
               <div className="space-y-4">
                 <div>
-                  <Label htmlFor="description">Description</Label>
+                  <Label htmlFor="description" className="mb-2">Description</Label>
                   <Input
                     id="description"
                     value={newDescription}
@@ -474,7 +525,7 @@ export default function ParticipantRoom() {
                   />
                 </div>
                 <div>
-                  <Label htmlFor="amount">Amount</Label>
+                  <Label htmlFor="amount" className="mb-2">Amount</Label>
                   <Input
                     id="amount"
                     type="number"
@@ -492,16 +543,36 @@ export default function ParticipantRoom() {
                     onValueChange={(value) => value && setNewSplitType(value as 'by_groups' | 'by_participants')}
                     className="mt-2 grid w-full grid-cols-2"
                   >
-                    <ToggleGroupItem value="by_groups" aria-label="Per Group">
-                      Per Group
-                    </ToggleGroupItem>
-                    <ToggleGroupItem value="by_participants" aria-label="Per Person">
-                      Per Person
-                    </ToggleGroupItem>
+                     <ToggleGroupItem value="by_groups" aria-label="Per Group" className="border border-muted-accent">
+                    {newSplitType === 'by_groups' && (
+                      <span className="inline-block mr-1 align-middle">
+                        <svg width="16" height="16" fill="none" viewBox="0 0 16 16">
+                          <path d="M4 8.5l3 3 5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </span>
+                    )}
+                    Per Group
+                  </ToggleGroupItem>
+                  <ToggleGroupItem value="by_participants" aria-label="Per Person" className="border border-muted-accent">
+                    {newSplitType === 'by_participants' && (
+                      <span className="inline-block mr-1 align-middle">
+                        <svg width="16" height="16" fill="none" viewBox="0 0 16 16">
+                          <path d="M4 8.5l3 3 5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                      </span>
+                    )}
+                    Per Person
+                  </ToggleGroupItem>
                   </ToggleGroup>
                 </div>
                 <div className="flex justify-end space-x-2">
-                  <Button variant="ghost" onClick={() => setDialogOpen(false)}>
+                  <Button 
+                    variant="ghost" 
+                    onClick={() => {
+                      resetNewExpenseForm()
+                      setDialogOpen(false)
+                    }}
+                  >
                     Cancel
                   </Button>
                   <Button onClick={addExpense} disabled={addMutation.isPending}>
