@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { useParticipant } from '@/contexts/ParticipantContext'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { InstallButton, IOSInstallInstructions } from '@/components/ui/install-button'
+import { InstallButton } from '@/components/ui/install-button'
 
 export default function HomePage() {
   const navigate = useNavigate()
@@ -56,7 +56,7 @@ export default function HomePage() {
       
       <div className="text-center mb-12">
         <h1 className="text-4xl font-bold tracking-tight text-foreground mb-4">
-                        Welcome to LinkEase
+          Welcome to LinkEase
         </h1>
         <p className="text-xl text-muted-foreground mb-8">
           The easiest way to track shared expenses with friends, family, and groups.
@@ -64,9 +64,10 @@ export default function HomePage() {
         
         {/* PWA Install Button */}
         <div className="flex justify-center mb-6">
-          <InstallButton variant="default" size="lg" />
+          <InstallButton className="w-full md:w-auto" />
         </div>
       </div>
+
       {/* Join Room by Code Section */}
       <div className="mb-10 max-w-md mx-auto bg-white rounded-lg shadow p-6 border border-muted">
         <h2 className="text-2xl font-bold mb-2 text-center">Join a Room</h2>
@@ -88,9 +89,6 @@ export default function HomePage() {
           </Button>
         </form>
       </div>
-
-      {/* iOS Install Instructions */}
-      <IOSInstallInstructions />
 
       <div className="grid md:grid-cols-2 gap-8 mb-12">
         <Card>
@@ -131,7 +129,7 @@ export default function HomePage() {
 
       <div className="text-center text-sm text-muted-foreground">
         <p>
-                      LinkEase makes expense sharing effortless. Participants join with just a link,
+          LinkEase makes expense sharing effortless. Participants join with just a link,
           no apps to download or accounts to create.
         </p>
         <p className="mt-2">

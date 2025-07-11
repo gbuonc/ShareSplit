@@ -37,49 +37,25 @@ initializeStorage().then(() => {
   )
 })
 
-// Handle app install prompt
-interface BeforeInstallPromptEvent extends Event {
-  prompt(): Promise<void>;
-  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
-}
-
-let deferredPrompt: BeforeInstallPromptEvent | null = null;
-
-window.addEventListener('beforeinstallprompt', (e) => {
-  console.log('PWA install prompt available');
-  // Prevent Chrome 67 and earlier from automatically showing the prompt
-  e.preventDefault();
-  // Stash the event so it can be triggered later
-  deferredPrompt = e as BeforeInstallPromptEvent;
-  
-  // You could show a custom install button here
-  // For now, we'll just store the event
-});
-
-window.addEventListener('appinstalled', () => {
-  console.log('PWA was installed successfully');
-  deferredPrompt = null;
-});
-
-// Export the install function for use in components
-declare global {
-  interface Window {
-    showInstallPrompt: () => void;
-  }
-}
-
-window.showInstallPrompt = () => {
-  if (deferredPrompt) {
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.then((choiceResult) => {
-      if (choiceResult.outcome === 'accepted') {
-        console.log('User accepted the install prompt');
-      } else {
-        console.log('User dismissed the install prompt');
+// Register minimal service worker for PWA installation only
+// This service worker does not handle caching or offline functionality
+if (
+  'serviceWorker' in navigator && 
+  (
+    // Only register in production
+    import.meta.env.PROD ||
+    // Or if using a secure context (https or localhost)
+    window.isSecureContext
+  )
+) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').then(
+      () => {
+        console.log('Minimal PWA service worker registered')
+      },
+      (err) => {
+        console.error('Service worker registration failed:', err)
       }
-      deferredPrompt = null;
-    });
-  }
-};
-
-// Service worker registration disabled
+    )
+  })
+}
