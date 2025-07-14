@@ -4,6 +4,7 @@ import { useParticipant } from '@/contexts/ParticipantContext'
 import { supabase } from '@/lib/supabase'
 import { handleNavigation } from '@/lib/utils'
 import { usePWAState } from '@/hooks/usePWAState'
+import { useQueryClient } from '@tanstack/react-query'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { ArrowRight, Loader2 } from 'lucide-react'
@@ -13,6 +14,7 @@ export default function ParticipantWelcome() {
   const { setParticipant } = useParticipant()
   const [isEntering, setIsEntering] = useState(false)
   const [error, setError] = useState('')
+  const queryClient = useQueryClient()
 
   // Extract query parameters
   const searchParams = new URLSearchParams(window.location.search)
@@ -84,15 +86,18 @@ export default function ParticipantWelcome() {
         return
       }
 
-      // Set participant session
+      // Invalidate all relevant caches
+      queryClient.invalidateQueries({ queryKey: ['validate-token'] })
+      queryClient.invalidateQueries({ queryKey: ['room', roomId.toString()] })
+      queryClient.invalidateQueries({ queryKey: ['participant-data'] })
+      queryClient.invalidateQueries({ queryKey: ['admin-rooms'] })
+
+      // Set participant context and navigate to room
       await setParticipant(participantId, roomId, participantName, token, roomName)
-
-      // Use navigation utility
-      handleNavigation('/room', navigate)
-
+      handleNavigation(`/room/${roomId}`, navigate)
     } catch (error) {
       console.error('Error entering room:', error)
-      setError('An unexpected error occurred')
+      setError('Failed to enter room')
       setIsEntering(false)
     }
   }
@@ -121,29 +126,22 @@ export default function ParticipantWelcome() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4">
+    <div className="min-h-screen flex items-center justify-center bg-background px-4">
       <Card className="w-full max-w-md">
-        <CardHeader>
-          <CardTitle>Welcome!</CardTitle>
-          <CardDescription>
-            You have been invited to join{' '}
-            <span className="font-bold">{roomName}</span>.
-          </CardDescription>
+        <CardHeader className="text-center">
+          <CardTitle>Welcome, {participantName}!</CardTitle>
+          <CardDescription>You're about to join {roomName}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="text-sm font-medium">Name:</span>
-              <span className="text-sm text-muted-foreground">{participantName}</span>
-            </div>
-          </div>
-
-          {error && (
-            <div className="text-sm text-destructive">
-              {error}
-            </div>
-          )}
-
+          <p className="text-sm text-muted-foreground">
+            Once you enter the room, you'll be able to:
+          </p>
+          <ul className="text-sm text-muted-foreground list-disc list-inside space-y-2">
+            <li>Add your expenses</li>
+            <li>See the group's total spending</li>
+            <li>Track who owes what</li>
+            <li>Get real-time updates</li>
+          </ul>
           <Button
             className="w-full"
             onClick={handleEnterRoom}
@@ -161,6 +159,9 @@ export default function ParticipantWelcome() {
               </>
             )}
           </Button>
+          {error && (
+            <p className="text-sm text-destructive text-center">{error}</p>
+          )}
         </CardContent>
       </Card>
     </div>

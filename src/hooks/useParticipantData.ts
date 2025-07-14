@@ -113,30 +113,20 @@ export function useValidateToken(token: string | undefined) {
 
       if (roomResult.error) throw roomResult.error
 
-      // Mark token as used in a separate transaction
-      const { error: updateError } = await supabase
-        .from('participants')
-        .update({ token_used: true })
-        .eq('id', participantDetails.id)
-        .eq('access_token', token) // Double-check token matches
-
-      if (updateError) throw updateError
-
       return {
         participant_id: participantDetails.id,
         participant_name: participantDetails.name,
         room_id: participantDetails.room_id,
         room_name: roomResult.data.name,
-        group_name: groupResult.data?.name || null,
-        token_used: true
+        group_name: groupResult?.data?.name || null,
+        token_used: false
       }
     },
-    enabled: !!token,
-    staleTime: 0, // Always validate token status
-    gcTime: 1000 * 60, // Cache for 1 minute
-    refetchOnMount: true,
-    refetchOnWindowFocus: true,
-    refetchOnReconnect: true
+    staleTime: 0, // Always fetch fresh data
+    gcTime: 0, // Don't cache at all
+    retry: false, // Don't retry on error
+    refetchOnMount: true, // Always refetch when component mounts
+    refetchOnWindowFocus: true, // Always refetch when window gains focus
   })
 }
 

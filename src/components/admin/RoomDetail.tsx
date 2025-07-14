@@ -11,25 +11,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Plus, Copy, Link as LinkIcon, Users, Coins, Check, Trash2, RotateCcw, ArrowLeft } from 'lucide-react'
-import * as TooltipPrimitive from '@radix-ui/react-tooltip'
-
-function Tooltip({ label, children }: { label: string, children: React.ReactNode }) {
-  return (
-    <TooltipPrimitive.Provider delayDuration={200}>
-      <TooltipPrimitive.Root>
-        <TooltipPrimitive.Trigger className="inline-flex">
-          <span className="inline-flex">{children}</span>
-        </TooltipPrimitive.Trigger>
-        <TooltipPrimitive.Portal>
-          <TooltipPrimitive.Content side="top" className="z-50 rounded bg-black px-2 py-1 text-xs text-white shadow-lg">
-            {label}
-            <TooltipPrimitive.Arrow className="fill-black" />
-          </TooltipPrimitive.Content>
-        </TooltipPrimitive.Portal>
-      </TooltipPrimitive.Root>
-    </TooltipPrimitive.Provider>
-  )
-}
 
 export default function RoomDetail() {
   const { roomId } = useParams<{ roomId: string }>()
@@ -372,58 +353,50 @@ export default function RoomDetail() {
                             </div>
                           </div>
                           <div className="flex items-center gap-1">
-                            <Tooltip label="Copy Access Link">
-                              <Button
-                                size="sm"
-                                variant="ghost"
-                                className="h-8 w-8"
-                                onClick={() => copyAccessLink(participant.access_token)}
-                              >
-                                {copiedToken === 'link-' + participant.access_token ? (
-                                  <Check className="h-4 w-4 text-green-500" />
-                                ) : (
-                                  <LinkIcon className="h-4 w-4" />
-                                )}
-                              </Button>
-                            </Tooltip>
-                            <Tooltip label="Copy Access Code">
-                              <Button
-                                size="sm"
-                                variant="ghost"
-                                className="h-8 w-8"
-                                onClick={() => copyToken(participant.access_token)}
-                              >
-                                {copiedToken === 'token-' + participant.access_token ? (
-                                  <Check className="h-4 w-4 text-green-500" />
-                                ) : (
-                                  <Copy className="h-4 w-4" />
-                                )}
-                              </Button>
-                            </Tooltip>
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              className="h-8 w-8"
+                              onClick={() => copyAccessLink(participant.access_token)}
+                            >
+                              {copiedToken === 'link-' + participant.access_token ? (
+                                <Check className="h-4 w-4 text-green-500" />
+                              ) : (
+                                <LinkIcon className="h-4 w-4" />
+                              )}
+                            </Button>
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              className="h-8 w-8"
+                              onClick={() => copyToken(participant.access_token)}
+                            >
+                              {copiedToken === 'token-' + participant.access_token ? (
+                                <Check className="h-4 w-4 text-green-500" />
+                              ) : (
+                                <Copy className="h-4 w-4" />
+                              )}
+                            </Button>
                             {participant.token_used && (
-                              <Tooltip label="Regenerate Access Code">
-                                <Button
-                                  size="sm"
-                                  variant="ghost"
-                                  className="h-8 w-8"
-                                  onClick={() => regenerateToken(participant.id)}
-                                >
-                                  <RotateCcw className="h-4 w-4" />
-                                </Button>
-                              </Tooltip>
+                              <Button
+                                size="sm"
+                                variant="ghost"
+                                className="h-8 w-8"
+                                onClick={() => regenerateToken(participant.id)}
+                              >
+                                <RotateCcw className="h-4 w-4" />
+                              </Button>
                             )}
                             {editingGroupId === group.id && (
-                              <Tooltip label="Remove Participant">
-                                <Button
-                                  size="sm"
-                                  variant="ghost"
-                                  className="h-8 w-8 text-destructive hover:text-destructive hover:bg-destructive/10"
-                                  onClick={() => removeParticipant(participant.id)}
-                                  disabled={removingId === participant.id}
-                                >
-                                  <Trash2 className="h-4 w-4" />
-                                </Button>
-                              </Tooltip>
+                              <Button
+                                size="sm"
+                                variant="ghost"
+                                className="h-8 w-8 text-destructive hover:text-destructive hover:bg-destructive/10"
+                                onClick={() => removeParticipant(participant.id)}
+                                disabled={removingId === participant.id}
+                              >
+                                <Trash2 className="h-4 w-4" />
+                              </Button>
                             )}
                           </div>
                         </div>
@@ -454,57 +427,49 @@ export default function RoomDetail() {
                           </div>
                         </div>
                         <div className="flex items-center gap-1">
-                          <Tooltip label="Copy Access Link">
-                            <Button
-                              size="sm"
-                              variant="ghost"
-                              className="h-8 w-8"
-                              onClick={() => copyAccessLink(participant.access_token)}
-                            >
-                              {copiedToken === 'link-' + participant.access_token ? (
-                                <Check className="h-4 w-4 text-green-500" />
-                              ) : (
-                                <LinkIcon className="h-4 w-4" />
-                              )}
-                            </Button>
-                          </Tooltip>
-                          <Tooltip label="Copy Access Code">
-                            <Button
-                              size="sm"
-                              variant="ghost"
-                              className="h-8 w-8"
-                              onClick={() => copyToken(participant.access_token)}
-                            >
-                              {copiedToken === 'token-' + participant.access_token ? (
-                                <Check className="h-4 w-4 text-green-500" />
-                              ) : (
-                                <Copy className="h-4 w-4" />
-                              )}
-                            </Button>
-                          </Tooltip>
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            className="h-8 w-8"
+                            onClick={() => copyAccessLink(participant.access_token)}
+                          >
+                            {copiedToken === 'link-' + participant.access_token ? (
+                              <Check className="h-4 w-4 text-green-500" />
+                            ) : (
+                              <LinkIcon className="h-4 w-4" />
+                            )}
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            className="h-8 w-8"
+                            onClick={() => copyToken(participant.access_token)}
+                          >
+                            {copiedToken === 'token-' + participant.access_token ? (
+                              <Check className="h-4 w-4 text-green-500" />
+                            ) : (
+                              <Copy className="h-4 w-4" />
+                            )}
+                          </Button>
                           {participant.token_used && (
-                            <Tooltip label="Regenerate Access Code">
-                              <Button
-                                size="sm"
-                                variant="ghost"
-                                className="h-8 w-8"
-                                onClick={() => regenerateToken(participant.id)}
-                              >
-                                <RotateCcw className="h-4 w-4" />
-                              </Button>
-                            </Tooltip>
-                          )}
-                          <Tooltip label="Remove Participant">
                             <Button
                               size="sm"
                               variant="ghost"
-                              className="h-8 w-8 text-destructive hover:text-destructive hover:bg-destructive/10"
-                              onClick={() => removeParticipant(participant.id)}
-                              disabled={removingId === participant.id}
+                              className="h-8 w-8"
+                              onClick={() => regenerateToken(participant.id)}
                             >
-                              <Trash2 className="h-4 w-4" />
+                              <RotateCcw className="h-4 w-4" />
                             </Button>
-                          </Tooltip>
+                          )}
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            className="h-8 w-8 text-destructive hover:text-destructive hover:bg-destructive/10"
+                            onClick={() => removeParticipant(participant.id)}
+                            disabled={removingId === participant.id}
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
                         </div>
                       </div>
                     ))}
