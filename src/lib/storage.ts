@@ -354,21 +354,25 @@ export const clearExpiredCache = async (): Promise<void> => {
 
 // NEW: Page state storage functions
 export const savePageState = async (path: string, data?: Record<string, unknown>): Promise<void> => {
-  const state: PageState = {
-    id: 'current',
-    path,
-    timestamp: Date.now(),
-    data
-  }
+  try {
+    const state: PageState = {
+      id: 'current',
+      path,
+      timestamp: Date.now(),
+      data
+    }
 
-  await withTransaction(STORES.PAGE_STATE, 'readwrite', async (store) => {
-    const objectStore = store as IDBObjectStore
-    await new Promise<void>((resolve, reject) => {
-      const request = objectStore.put(state)
-      request.onsuccess = () => resolve()
-      request.onerror = () => reject(request.error)
+    await withTransaction(STORES.PAGE_STATE, 'readwrite', async (store) => {
+      const objectStore = store as IDBObjectStore
+      await new Promise<void>((resolve, reject) => {
+        const request = objectStore.put(state)
+        request.onsuccess = () => resolve()
+        request.onerror = () => reject(request.error)
+      })
     })
-  })
+  } catch (error) {
+    console.error('Error saving page state:', error)
+  }
 }
 
 export const loadPageState = async (): Promise<PageState | null> => {
@@ -388,14 +392,18 @@ export const loadPageState = async (): Promise<PageState | null> => {
 }
 
 export const clearPageState = async (): Promise<void> => {
-  await withTransaction(STORES.PAGE_STATE, 'readwrite', async (store) => {
-    const objectStore = store as IDBObjectStore
-    await new Promise<void>((resolve, reject) => {
-      const request = objectStore.delete('current')
-      request.onsuccess = () => resolve()
-      request.onerror = () => reject(request.error)
+  try {
+    await withTransaction(STORES.PAGE_STATE, 'readwrite', async (store) => {
+      const objectStore = store as IDBObjectStore
+      await new Promise<void>((resolve, reject) => {
+        const request = objectStore.delete('current')
+        request.onsuccess = () => resolve()
+        request.onerror = () => reject(request.error)
+      })
     })
-  })
+  } catch (error) {
+    console.error('Error clearing page state:', error)
+  }
 }
 
 // Utility function to get storage stats

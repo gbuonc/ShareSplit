@@ -52,6 +52,14 @@ if (
     navigator.serviceWorker.register('/sw.js').then(
       () => {
         console.log('Minimal PWA service worker registered')
+
+        // Listen for messages from service worker
+        navigator.serviceWorker.addEventListener('message', (event) => {
+          if (event.data && event.data.type === 'resume') {
+            // Dispatch resume event for the PWA state hook
+            document.dispatchEvent(new Event('resume'))
+          }
+        })
       },
       (err) => {
         console.error('Service worker registration failed:', err)

@@ -1,13 +1,27 @@
 // Minimal service worker for PWA installation
 self.addEventListener('install', (event) => {
-  // Skip waiting to activate immediately
-  event.waitUntil(self.skipWaiting());
-});
+  self.skipWaiting()
+})
 
 self.addEventListener('activate', (event) => {
-  // Claim all clients to ensure proper PWA behavior
-  event.waitUntil(self.clients.claim());
-});
+  event.waitUntil(clients.claim())
+})
+
+// Handle resume for iOS PWA
+self.addEventListener('fetch', (event) => {
+  // Check if this is an iOS PWA
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream
+  const isPWA = window.navigator.standalone
+
+  if (isIOS && isPWA) {
+    // Dispatch resume event when the app comes back from background
+    clients.matchAll().then((clients) => {
+      clients.forEach((client) => {
+        client.postMessage({ type: 'resume' })
+      })
+    })
+  }
+})
 
 // No fetch handler - we don't want any caching
 // No sync handler - we don't want offline functionality
