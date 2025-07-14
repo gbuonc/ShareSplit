@@ -158,7 +158,7 @@ export default function RoomsPage() {
           <Card>
             <CardContent className="py-8 text-center">
               <Key className="mx-auto h-12 w-12 text-muted-foreground mb-4" />
-              <h3 className="text-lg font-medium mb-2">Welcome to LinkEase</h3>
+              <h3 className="text-lg font-medium mb-2">Welcome to ShareSplit</h3>
               <p className="text-muted-foreground mb-4">
                 Enter an access code above to join a room, or login as admin to manage your own rooms.
               </p>

@@ -1,4 +1,4 @@
-# LinkEase - Effortless Shared Expenses
+# ShareSplit - Effortless Shared Expenses
 
 An effortless, mobile-first web application that makes shared expenses simple for groups and friends. No accounts needed - participants join with just a link. Built with React Query for optimal state management and real-time updates.
 
@@ -55,8 +55,8 @@ An effortless, mobile-first web application that makes shared expenses simple fo
 ### 1. Clone the Repository
 
 \`\`\`bash
-git clone https://github.com/gbuonc/linkease.git
-cd linkease
+git clone https://github.com/gbuonc/shareSplit.git
+cd shareSplit
 \`\`\`
 
 ### 2. Install Dependencies
@@ -443,6 +443,6 @@ If you encounter any issues or have questions:
 
 ---
 
-**LinkEase** - Making group expense sharing simple, fair, and effortless! 🎉
+**ShareSplit** - Making group expense sharing simple, fair, and effortless! 🎉
 
 *Built with React Query for optimal performance and effortless user experience.*

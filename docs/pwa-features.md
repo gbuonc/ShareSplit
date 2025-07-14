@@ -1,7 +1,7 @@
 # PWA Installation Features
 
 ## Overview
-LinkEase now includes comprehensive Progressive Web App (PWA) installation features to provide users with a native app-like experience.
+ShareSplit now includes comprehensive Progressive Web App (PWA) installation features to provide users with a native app-like experience.
 
 ## Participant Access Flow
 

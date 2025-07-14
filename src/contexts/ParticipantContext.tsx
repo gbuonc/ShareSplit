@@ -48,11 +48,11 @@ export function ParticipantProvider({ children }: ParticipantProviderProps) {
   // Migration function to move data from localStorage to IndexedDB
   const migrateFromLocalStorage = async () => {
     try {
-      const storedParticipantId = localStorage.getItem('linkease_participant_id')
-      const storedRoomId = localStorage.getItem('linkease_room_id')
-      const storedParticipantName = localStorage.getItem('linkease_participant_name')
-      const storedAccessToken = localStorage.getItem('linkease_access_token')
-      const storedAccessedRooms = localStorage.getItem('linkease_accessed_rooms')
+      const storedParticipantId = localStorage.getItem('shareSplit_participant_id')
+    const storedRoomId = localStorage.getItem('shareSplit_room_id')
+    const storedParticipantName = localStorage.getItem('shareSplit_participant_name')
+    const storedAccessToken = localStorage.getItem('shareSplit_access_token')
+    const storedAccessedRooms = localStorage.getItem('shareSplit_accessed_rooms')
 
       // Migrate session data
       if (storedParticipantId && storedRoomId && storedParticipantName && storedAccessToken) {
@@ -70,10 +70,10 @@ export function ParticipantProvider({ children }: ParticipantProviderProps) {
         setAccessToken(session.accessToken)
 
         // Clear localStorage after migration
-        localStorage.removeItem('linkease_participant_id')
-        localStorage.removeItem('linkease_room_id')
-        localStorage.removeItem('linkease_participant_name')
-        localStorage.removeItem('linkease_access_token')
+            localStorage.removeItem('shareSplit_participant_id')
+    localStorage.removeItem('shareSplit_room_id')
+    localStorage.removeItem('shareSplit_participant_name')
+    localStorage.removeItem('shareSplit_access_token')
       }
 
       // Migrate accessed rooms
@@ -88,7 +88,7 @@ export function ParticipantProvider({ children }: ParticipantProviderProps) {
             setAccessedRooms(migratedRooms)
           }
           // Clear localStorage after migration
-          localStorage.removeItem('linkease_accessed_rooms')
+          localStorage.removeItem('shareSplit_accessed_rooms')
         } catch (error) {
           console.error('Error migrating accessed rooms:', error)
         }

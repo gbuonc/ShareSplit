@@ -1,6 +1,6 @@
 import type { AccessedRoom } from '@/types/participant'
 
-const DB_NAME = 'LinkEaseDB'
+const DB_NAME = 'ShareSplitDB'
 const DB_VERSION = 3 // Increment version to add new stores
 const STORES = {
   SESSION: 'participantSession',

@@ -38,9 +38,9 @@ export default function PWAInstallPage({ onContinue }: PWAInstallPageProps) {
     <div className="min-h-screen flex items-center justify-center bg-background px-4">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
-          <CardTitle>Install LinkEase</CardTitle>
+          <CardTitle>Install ShareSplit</CardTitle>
           <CardDescription>
-            For the best experience, please install LinkEase as a standalone app
+            For the best experience, please install ShareSplit as a standalone app
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">

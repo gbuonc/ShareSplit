@@ -1,4 +1,4 @@
-# LinkEase Development Status
+# ShareSplit Development Status
 
 ## ✅ Phase 1: Backend and Admin Foundation - COMPLETED
 
