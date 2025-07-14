@@ -17,7 +17,9 @@ function Tooltip({ label, children }: { label: string, children: React.ReactNode
   return (
     <TooltipPrimitive.Provider delayDuration={200}>
       <TooltipPrimitive.Root>
-        <TooltipPrimitive.Trigger asChild>{children}</TooltipPrimitive.Trigger>
+        <TooltipPrimitive.Trigger className="inline-flex">
+          <span className="inline-flex">{children}</span>
+        </TooltipPrimitive.Trigger>
         <TooltipPrimitive.Portal>
           <TooltipPrimitive.Content side="top" className="z-50 rounded bg-black px-2 py-1 text-xs text-white shadow-lg">
             {label}

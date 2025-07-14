@@ -250,10 +250,9 @@ export default function HomePage() {
           <CardContent>
             <div className="space-y-2">
               {adminRooms.map(room => (
-                <Button
+                <div
                   key={room.id}
-                  variant="ghost"
-                  className="w-full justify-start text-left h-auto py-3 relative group"
+                  className="w-full relative group flex items-center p-3 rounded-md hover:bg-accent cursor-pointer"
                   onClick={() => navigate(`/room/${room.id}`)}
                 >
                   <div className="flex-1">
@@ -272,12 +271,12 @@ export default function HomePage() {
                   <Button
                     size="sm"
                     variant="ghost"
-                    className="opacity-0 group-hover:opacity-100 transition-opacity text-destructive hover:text-destructive hover:bg-destructive/10 p-1 h-8 w-8 absolute right-2"
+                    className="opacity-0 group-hover:opacity-100 transition-opacity text-destructive hover:text-destructive hover:bg-destructive/10 p-1 h-8 w-8"
                     onClick={(e) => handleDeleteClick(e, room)}
                   >
                     <Trash2 className="h-4 w-4" />
                   </Button>
-                </Button>
+                </div>
               ))}
             </div>
           </CardContent>
