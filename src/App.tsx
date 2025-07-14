@@ -9,6 +9,9 @@ import RoomsPage from '@/components/RoomsPage'
 import ParticipantAccess from '@/components/participant/ParticipantAccess'
 import ParticipantRoom from '@/components/participant/ParticipantRoom'
 import ParticipantWelcome from '@/components/participant/ParticipantWelcome'
+import { isDesktopDevice } from '@/lib/device'
+import { ComingSoonPage } from '@/components/ComingSoonPage'
+import { NotFoundPage } from '@/components/404'
 
 // Lazy load admin components
 const AdminDashboard = lazy(() => import('@/components/admin/AdminDashboard'))
@@ -94,33 +97,38 @@ function App() {
         <AuthProvider>
           <BrowserRouter>
             <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/rooms" element={<RoomsPage />} />
-              <Route path="/access/:token" element={<ParticipantAccess />} />
-              <Route path="/welcome" element={<ParticipantWelcome />} />
-              <Route path="/room" element={<ParticipantRoom />} />
+              <Route path="/" element={isDesktopDevice() ? <ComingSoonPage /> : <HomePage />} />
+              <Route path="/rooms" element={isDesktopDevice() ? <ComingSoonPage /> : <RoomsPage />} />
+              <Route path="/access/:token" element={isDesktopDevice() ? <ComingSoonPage /> : <ParticipantAccess />} />
+              <Route path="/welcome" element={isDesktopDevice() ? <ComingSoonPage /> : <ParticipantWelcome />} />
+              <Route path="/room" element={isDesktopDevice() ? <ComingSoonPage /> : <ParticipantRoom />} />
               <Route path="/admin/login" element={
+                isDesktopDevice() ? <ComingSoonPage /> :
                 <Suspense fallback={<LoadingFallback />}>
                   <AdminLogin />
                 </Suspense>
               } />
               <Route path="/admin" element={
+                isDesktopDevice() ? <ComingSoonPage /> :
                 <Suspense fallback={<LoadingFallback />}>
                   <AdminLayout />
                 </Suspense>
               }>
                 <Route index element={
+                  isDesktopDevice() ? <ComingSoonPage /> :
                   <Suspense fallback={<LoadingFallback />}>
                     <AdminDashboard />
                   </Suspense>
                 } />
                 <Route path="room/:roomId" element={
+                  isDesktopDevice() ? <ComingSoonPage /> :
                   <Suspense fallback={<LoadingFallback />}>
                     <RoomDetail />
                   </Suspense>
                 } />
               </Route>
-              <Route path="/reset" element={<ResetApp />} />
+              <Route path="/reset" element={isDesktopDevice() ? <ComingSoonPage /> : <ResetApp />} />
+              <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </BrowserRouter>
         </AuthProvider>
