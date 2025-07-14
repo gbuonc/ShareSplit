@@ -6,7 +6,6 @@ import { useAddExpense, useUpdateExpense, useDeleteExpense } from '@/hooks/useMu
 import { useRealtimeSync } from '@/hooks/useRealtimeSync'
 import { usePWAState } from '@/hooks/usePWAState'
 import { SyncIndicator } from '@/components/ui/SyncIndicator'
-import { InstallDrawer } from '@/components/ui/install-drawer'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -228,7 +227,7 @@ export default function ParticipantRoom() {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
         <p className="text-muted-foreground">Room not found</p>
-        <Button onClick={async () => { await clearParticipant(); navigate('/rooms') }}>
+        <Button onClick={async () => { await clearParticipant(); navigate('/') }}>
           Back
         </Button>
       </div>
@@ -585,8 +584,6 @@ export default function ParticipantRoom() {
         </div>
       </div>
       
-      {/* Install PWA drawer - appears after 3 seconds for first-time users */}
-      <InstallDrawer delay={3000} showOncePerSession={true} />
     </div>
   )
 } 

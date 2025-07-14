@@ -69,7 +69,7 @@ export function useValidateToken(token: string | undefined) {
         throw new Error('Token is required')
       }
 
-      // Get participant details directly (no RPC needed)
+      // Start a transaction to validate and mark token
       const { data: participantDetails, error: participantError } = await supabase
         .from('participants')
         .select('id, name, room_id, token_used, group_id')
@@ -83,41 +83,60 @@ export function useValidateToken(token: string | undefined) {
         throw participantError
       }
 
-      // Get room name
-      const { data: roomData, error: roomError } = await supabase
-        .from('rooms')
-        .select('name')
-        .eq('id', participantDetails.room_id)
-        .single()
-
-      if (roomError) throw roomError
-
-      // Get group name if participant is in a group
-      let groupName = null
-      if (participantDetails.group_id) {
-        const { data: groupData, error: groupError } = await supabase
-          .from('groups')
-          .select('name')
-          .eq('id', participantDetails.group_id)
-          .single()
-        
-        if (!groupError && groupData) {
-          groupName = groupData.name
+      // If token is already used, return early
+      if (participantDetails.token_used) {
+        return {
+          participant_id: participantDetails.id,
+          participant_name: participantDetails.name,
+          room_id: participantDetails.room_id,
+          room_name: '', // Will be filled in if needed
+          group_name: null,
+          token_used: true
         }
       }
+
+      // Get room name and group name in parallel
+      const [roomResult, groupResult] = await Promise.all([
+        supabase
+          .from('rooms')
+          .select('name')
+          .eq('id', participantDetails.room_id)
+          .single(),
+        participantDetails.group_id
+          ? supabase
+              .from('groups')
+              .select('name')
+              .eq('id', participantDetails.group_id)
+              .single()
+          : Promise.resolve({ data: null, error: null })
+      ])
+
+      if (roomResult.error) throw roomResult.error
+
+      // Mark token as used in a separate transaction
+      const { error: updateError } = await supabase
+        .from('participants')
+        .update({ token_used: true })
+        .eq('id', participantDetails.id)
+        .eq('access_token', token) // Double-check token matches
+
+      if (updateError) throw updateError
 
       return {
         participant_id: participantDetails.id,
         participant_name: participantDetails.name,
         room_id: participantDetails.room_id,
-        room_name: roomData.name,
-        group_name: groupName,
-        token_used: participantDetails.token_used
+        room_name: roomResult.data.name,
+        group_name: groupResult.data?.name || null,
+        token_used: true
       }
     },
     enabled: !!token,
-    staleTime: 0, // Don't cache this since token status can change
-    retry: false
+    staleTime: 0, // Always validate token status
+    gcTime: 1000 * 60, // Cache for 1 minute
+    refetchOnMount: true,
+    refetchOnWindowFocus: true,
+    refetchOnReconnect: true
   })
 }
 

@@ -245,7 +245,7 @@ export function useRegenerateToken() {
         .from('participants')
         .update({ 
           access_token: newToken,
-          token_used: false 
+          token_used: false
         })
         .eq('id', data.participantId)
 
@@ -253,8 +253,11 @@ export function useRegenerateToken() {
       return { newToken }
     },
     onSuccess: (_, variables) => {
-      // Invalidate room data to refetch participant with new token
+      // Invalidate all queries that might contain token information
       queryClient.invalidateQueries({ queryKey: ['room', variables.roomId.toString()] })
+      queryClient.invalidateQueries({ queryKey: ['validate-token'] })
+      queryClient.invalidateQueries({ queryKey: ['participant-data'] })
+      queryClient.invalidateQueries({ queryKey: ['admin-rooms'] })
     },
   })
 }

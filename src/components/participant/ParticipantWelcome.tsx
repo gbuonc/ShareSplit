@@ -37,13 +37,48 @@ export default function ParticipantWelcome() {
     setError('')
 
     try {
-      // Mark token as used
+      // Try to mark token as used with optimistic locking
+      const { data: participantCheck, error: checkError } = await supabase
+        .from('participants')
+        .select('token_used')
+        .eq('id', participantId)
+        .eq('access_token', token)
+        .single()
+
+      if (checkError) {
+        setError('Failed to validate access link')
+        setIsEntering(false)
+        return
+      }
+
+      if (participantCheck.token_used) {
+        setError('This access link has already been used')
+        setIsEntering(false)
+        return
+      }
+
+      // Mark token as used with optimistic locking
       const { error: updateError } = await supabase
         .from('participants')
         .update({ token_used: true })
+        .eq('id', participantId)
         .eq('access_token', token)
+        .eq('token_used', false) // Only update if not already used
 
       if (updateError) {
+        // Double-check if token was used by another session
+        const { data: refreshCheck, error: refreshError } = await supabase
+          .from('participants')
+          .select('token_used')
+          .eq('id', participantId)
+          .single()
+
+        if (refreshError || (refreshCheck && refreshCheck.token_used)) {
+          setError('This access link has already been used')
+          setIsEntering(false)
+          return
+        }
+
         setError('Failed to activate access link')
         setIsEntering(false)
         return
@@ -75,9 +110,9 @@ export default function ParticipantWelcome() {
           <CardContent>
             <Button
               className="w-full"
-              onClick={() => navigate('/rooms')}
+              onClick={() => navigate('/')}
             >
-              Go to Rooms
+              Return to Home
             </Button>
           </CardContent>
         </Card>

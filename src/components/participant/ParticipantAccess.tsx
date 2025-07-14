@@ -3,14 +3,12 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { useValidateToken } from '@/hooks/useParticipantData'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import PWAInstallPage from '@/components/ui/pwa-install-page'
-import { isPWA, canInstallPWA, handleNavigation } from '@/lib/utils'
+import { handleNavigation } from '@/lib/utils'
 
 export default function ParticipantAccess() {
   const { token } = useParams<{ token: string }>()
   const navigate = useNavigate()
   const [showWelcome, setShowWelcome] = useState(false)
-  const [showInstallPrompt, setShowInstallPrompt] = useState(false)
 
   const { 
     data: tokenData, 
@@ -24,17 +22,9 @@ export default function ParticipantAccess() {
     }
 
     if (tokenData) {
-      if (tokenData.token_used) {
-        // Token already used, don't show welcome
-        return
-      } else {
-        // Check if we need to show the install prompt
-        if (!isPWA() && canInstallPWA()) {
-          setShowInstallPrompt(true)
-        } else {
-          // Valid token, show welcome page
-          setShowWelcome(true)
-        }
+      // Only show welcome if token is valid and not used
+      if (!tokenData.token_used) {
+        setShowWelcome(true)
       }
     }
   }, [token, tokenData])
@@ -68,7 +58,7 @@ export default function ParticipantAccess() {
             </p>
             <Button 
               variant="link"
-              onClick={() => handleNavigation('/rooms', navigate)}
+              onClick={() => handleNavigation('/', navigate)}
             >
               Return to Home
             </Button>
@@ -94,7 +84,7 @@ export default function ParticipantAccess() {
             </p>
             <Button 
               variant="link"
-              onClick={() => handleNavigation('/rooms', navigate)}
+              onClick={() => handleNavigation('/', navigate)}
             >
               Return to Home
             </Button>
@@ -118,25 +108,13 @@ export default function ParticipantAccess() {
             </p>
             <Button 
               variant="link"
-              onClick={() => handleNavigation('/rooms', navigate)}
+              onClick={() => handleNavigation('/', navigate)}
             >
               Return to Home
             </Button>
           </CardContent>
         </Card>
       </div>
-    )
-  }
-
-  // Show install prompt if needed
-  if (showInstallPrompt) {
-    return (
-      <PWAInstallPage 
-        onContinue={() => {
-          setShowInstallPrompt(false)
-          setShowWelcome(true)
-        }} 
-      />
     )
   }
 
