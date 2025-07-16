@@ -44,6 +44,17 @@ export default function HomePage() {
   const [authError, setAuthError] = useState('')
   const [authDialogOpen, setAuthDialogOpen] = useState(false)
 
+  // Pre-fill join code from hashbang (for PWA/sessionless onboarding)
+  useEffect(() => {
+    if (!code && window.location.hash) {
+      // Accept only numeric, alphanumeric, or UUID codes, e.g. #1234567 or #abcDEF12 or #d3b99807-d2ee-4594-84f5-37bf6f96e2b8
+      const hash = window.location.hash.replace(/^#/, '')
+      if (/^[a-zA-Z0-9-]{6,}$/.test(hash)) {
+        setCode(hash)
+      }
+    }
+  }, [code])
+
   useEffect(() => {
     // Wait for localStorage loading to complete
     if (participantLoading) return
