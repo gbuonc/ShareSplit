@@ -38,7 +38,6 @@ import {
   X,
   Loader2,
   ArrowRight,
-  LogOut,
 } from "lucide-react";
 import { IOSShareIcon, IOSAddToHomeIcon } from "@/components/ui/ios-icons";
 import { canInstallPWA } from "@/lib/utils";
