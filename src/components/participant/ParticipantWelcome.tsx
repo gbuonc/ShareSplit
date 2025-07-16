@@ -3,13 +3,10 @@ import { useNavigate } from 'react-router-dom'
 import { useParticipant } from '@/contexts/ParticipantContext'
 import { supabase } from '@/lib/supabase'
 import { handleNavigation } from '@/lib/utils'
-import { usePWAState } from '@/hooks/usePWAState'
 import { useQueryClient } from '@tanstack/react-query'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { ArrowRight, Loader2 } from 'lucide-react'
-import { isPWA } from '@/lib/utils'
-import { useEffect } from 'react'
 
 export default function ParticipantWelcome() {
   const navigate = useNavigate()
@@ -25,40 +22,6 @@ export default function ParticipantWelcome() {
   const roomId = parseInt(searchParams.get('roomId') || '0')
   const participantName = searchParams.get('participantName') || ''
   const roomName = searchParams.get('roomName') || ''
-
-  // Use PWA state persistence
-  usePWAState({
-    token,
-    participantId,
-    roomId,
-    participantName,
-    roomName,
-    isEntering
-  })
-
-  // --- PWA onboarding logic ---
-  const [showPWABanner, setShowPWABanner] = useState(false)
-
-  useEffect(() => {
-    // If not in PWA and all required params are present, update the URL to include them
-    if (!isPWA() && token && participantId && roomId && participantName && roomName) {
-      const params = new URLSearchParams({
-        token,
-        participantId: participantId.toString(),
-        roomId: roomId.toString(),
-        participantName,
-        roomName,
-      })
-      // Only update if params are not already in the URL
-      if (window.location.search !== `?${params.toString()}`) {
-        window.history.replaceState({}, '', `?${params.toString()}`)
-      }
-      setShowPWABanner(true)
-    }
-  }, [token, participantId, roomId, participantName, roomName])
-
-  // Only allow room entry in PWA context
-  const canEnterRoom = isPWA() || !showPWABanner
 
   const handleEnterRoom = async () => {
     setIsEntering(true)
@@ -159,13 +122,6 @@ export default function ParticipantWelcome() {
           <CardDescription>You're about to join {roomName}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          {showPWABanner && !isPWA() && (
-            <div className="bg-yellow-100 border border-yellow-300 text-yellow-800 rounded p-3 mb-4 text-sm">
-              <b>For the best experience, install this app as a PWA before entering the room.</b><br />
-              Tap <b>Share</b> &rarr; <b>Add to Home Screen</b> (iOS) or <b>Install App</b> (Android/Chrome).<br />
-              <span className="block mt-2">After installing, open the app from your home screen to join the room directly.</span>
-            </div>
-          )}
           <p className="text-sm text-muted-foreground">
             Once you enter the room, you'll be able to:
           </p>
@@ -178,7 +134,7 @@ export default function ParticipantWelcome() {
           <Button
             className="w-full"
             onClick={handleEnterRoom}
-            disabled={isEntering || !canEnterRoom}
+            disabled={isEntering}
           >
             {isEntering ? (
               <>

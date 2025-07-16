@@ -45,13 +45,48 @@ export function isPWA(): boolean {
  * Check if the app can be installed as a PWA
  */
 export function canInstallPWA(): boolean {
-  // Check if the browser supports PWA installation
-  return !!window.BeforeInstallPromptEvent || 
-    // iOS Safari
-    (navigator.standalone === false && 
-    /Safari/.test(navigator.userAgent) && 
-    !/Chrome/.test(navigator.userAgent) &&
-    /Mobile/.test(navigator.userAgent))
+  // Check if already installed
+  if (isPWA()) {
+    console.log('PWA Debug - App is already installed as PWA')
+    return false
+  }
+
+  // Check for iOS Safari
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream
+  const isSafari = /Safari/.test(navigator.userAgent) && !/Chrome/.test(navigator.userAgent)
+  const isStandalone = window.navigator.standalone === false
+  const isMobile = /Mobile/.test(navigator.userAgent)
+
+  // Check for Android Chrome
+  const isAndroid = /Android/.test(navigator.userAgent)
+  const isChrome = /Chrome/.test(navigator.userAgent)
+  
+  console.log('PWA Debug - Device detection:', {
+    isIOS,
+    isSafari,
+    isStandalone,
+    isMobile,
+    isAndroid,
+    isChrome,
+    hasBeforeInstallPrompt: 'BeforeInstallPromptEvent' in window
+  })
+
+  // iOS Safari
+  if (isIOS && isSafari && isStandalone && isMobile) {
+    console.log('PWA Debug - iOS Safari detected, can install')
+    return true
+  }
+
+  // Android Chrome
+  if (isAndroid && isChrome && 'BeforeInstallPromptEvent' in window) {
+    console.log('PWA Debug - Android Chrome detected, can install')
+    return true
+  }
+
+  // Other browsers that support PWA installation
+  const canInstall = 'BeforeInstallPromptEvent' in window
+  console.log('PWA Debug - Other browser PWA support:', canInstall)
+  return canInstall
 }
 
 /**

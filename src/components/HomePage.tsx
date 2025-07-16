@@ -9,7 +9,10 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { Users, Coins, Trash2 } from 'lucide-react'
+import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerClose } from '@/components/ui/drawer'
+import { Users, Coins, Trash2, Download, Share2, Plus, X } from 'lucide-react'
+import { canInstallPWA } from '@/lib/utils'
+import type { BeforeInstallPromptEvent } from '@/types/pwa'
 import type { AccessedRoom } from '@/types/participant'
 
 interface AdminRoom {
@@ -27,6 +30,86 @@ export default function HomePage() {
   const { data: adminRooms, isLoading: adminRoomsLoading } = useAdminRooms(user?.id)
   const createRoomMutation = useCreateRoom()
   const deleteRoomMutation = useDeleteRoom()
+
+  // PWA state
+  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null)
+  const [showInstallPrompt, setShowInstallPrompt] = useState(false)
+  const [drawerOpen, setDrawerOpen] = useState(false)
+
+  // Detect device type
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream
+  const isAndroid = /Android/.test(navigator.userAgent)
+  console.log('PWA Debug - Device detection:', { isIOS, isAndroid })
+
+  // Debug logs for PWA state
+  useEffect(() => {
+    console.log('PWA Debug - State update:', {
+      canInstall: canInstallPWA(),
+      showInstallPrompt,
+      hasDeferredPrompt: !!deferredPrompt
+    })
+  }, [showInstallPrompt, deferredPrompt])
+
+  // Show install prompt for iOS devices
+  useEffect(() => {
+    if (isIOS && canInstallPWA()) {
+      console.log('PWA Debug - iOS device detected, showing install prompt')
+      setShowInstallPrompt(true)
+    }
+  }, [isIOS])
+
+  // Handle PWA installation prompt
+  useEffect(() => {
+    const handleBeforeInstallPrompt = (e: BeforeInstallPromptEvent) => {
+      console.log('PWA Debug - beforeinstallprompt event fired')
+      e.preventDefault()
+      setDeferredPrompt(e)
+      if (canInstallPWA()) {
+        console.log('PWA Debug - Setting showInstallPrompt to true')
+        setShowInstallPrompt(true)
+      }
+    }
+
+    if (isAndroid || (!isIOS && !isAndroid)) {
+      console.log('PWA Debug - Adding beforeinstallprompt event listener')
+      window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt as EventListener)
+    }
+
+    return () => {
+      if (isAndroid || (!isIOS && !isAndroid)) {
+        console.log('PWA Debug - Removing beforeinstallprompt event listener')
+        window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt as EventListener)
+      }
+    }
+  }, [isAndroid, isIOS])
+
+  // Show install drawer after delay
+  useEffect(() => {
+    if (showInstallPrompt) {
+      const timer = setTimeout(() => {
+        setDrawerOpen(true)
+      }, 500)
+      return () => clearTimeout(timer)
+    }
+  }, [showInstallPrompt])
+
+  // Handle PWA installation
+  const handleInstall = async () => {
+    console.log('PWA Debug - Install button clicked')
+    if (!isIOS && deferredPrompt) {
+      console.log('PWA Debug - Triggering install prompt')
+      await deferredPrompt.prompt()
+      const choiceResult = await deferredPrompt.userChoice
+      console.log('PWA Debug - User choice:', choiceResult.outcome)
+      if (choiceResult.outcome === 'accepted') {
+        console.log('PWA Debug - Installation accepted')
+        setShowInstallPrompt(false)
+      }
+      setDeferredPrompt(null)
+    } else {
+      console.log('PWA Debug - No deferred prompt available')
+    }
+  }
 
   // Local state
   const [code, setCode] = useState('')
@@ -181,250 +264,297 @@ export default function HomePage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8 max-w-4xl">
-      {/* App Logo */}
-      <div className="text-center mb-8">
-        <div className="w-20 h-20 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-          <span className="text-3xl">💰</span>
-        </div>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground">
-          ShareSplit
-        </h1>
-      </div>
-
-      {/* Join Room Form */}
-      <div className="mb-6">
-        <form onSubmit={handleJoinRoom} className="flex flex-col gap-3">
-          <input
-            type="text"
-            value={code}
-            onChange={e => setCode(e.target.value)}
-            placeholder="Enter room code"
-            className="w-full border rounded-xl px-4 py-3 text-lg focus:outline-none focus:ring focus:border-primary bg-muted/10"
-            autoFocus
-          />
-          {codeError && <div className="text-destructive text-sm">{codeError}</div>}
-          <Button
-            type="submit"
-            className="w-full py-6 text-lg rounded-xl"
-          >
-            Join Room
-          </Button>
-        </form>
-      </div>
-
-      {/* Create Room CTA */}
-      <div className="mb-8">
-        <Button 
-          onClick={handleCreateRoom}
-          variant="outline"
-          className="w-full py-6 text-lg rounded-xl border-2"
-        >
-          Create a Room
-        </Button>
-      </div>
-
-      {/* Recently Accessed Rooms */}
-      {accessedRooms.length > 0 && (
-        <Card className="mb-6">
-          <CardHeader>
-            <CardTitle className="text-lg">Recently Joined Rooms</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-2">
-              {accessedRooms.map(room => (
-                <Button
-                  key={room.roomId}
-                  variant="ghost"
-                  className="w-full justify-start text-left h-auto py-3"
-                  onClick={() => handleAccessRoom(room)}
-                >
-                  <div>
-                    <div className="font-medium">{room.roomName}</div>
-                    <div className="text-sm text-muted-foreground">
-                      Joined as {room.participantName}
-                    </div>
-                  </div>
+    <div className="min-h-screen bg-background">
+      <div className="container mx-auto px-4 py-8">
+        {/* Remove the install card and add the drawer */}
+        <Drawer open={drawerOpen} onOpenChange={setDrawerOpen}>
+          <DrawerContent>
+            <div className="relative">
+              <DrawerClose asChild className="absolute right-2 top-[-18px]">
+                <Button variant="ghost" size="icon">
+                  <X className="h-4 w-4" />
                 </Button>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-      )}
-
-      {/* Admin Rooms */}
-      {user && adminRooms && adminRooms.length > 0 && (
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-lg">Your Rooms</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="space-y-2">
-              {adminRooms.map(room => (
-                <div
-                  key={room.id}
-                  className="w-full relative group flex items-center p-3 rounded-md hover:bg-accent cursor-pointer"
-                  onClick={() => navigate(`/room/${room.id}`)}
-                >
-                  <div className="flex-1">
-                    <div className="font-medium">{room.name}</div>
-                    <div className="text-sm text-muted-foreground flex items-center gap-4">
-                      <span className="flex items-center">
-                        <Users className="h-3 w-3 mr-1" />
-                        {room.participant_count}
-                      </span>
-                      <span className="flex items-center">
-                        <Coins className="h-3 w-3 mr-1" />
-                        ${room.total_expenses.toFixed(2)}
-                      </span>
-                    </div>
+              </DrawerClose>
+              <DrawerHeader className="pr-12">
+                <DrawerTitle>Install ShareSplit App</DrawerTitle>
+                <DrawerDescription>
+                  Install ShareSplit on your device for the best experience
+                </DrawerDescription>
+              </DrawerHeader>
+              <div className="p-4 pt-0">
+                {isIOS ? (
+                  <div className="space-y-3">
+                    <p className="font-medium">To install on iOS:</p>
+                    <ol className="list-decimal list-inside space-y-2 text-sm">
+                      <li>Tap the <Share2 className="inline h-4 w-4 mx-1" /> Share button in Safari</li>
+                      <li>Scroll down and tap "Add to Home Screen" <Plus className="inline h-4 w-4 mx-1" /></li>
+                      <li>Tap "Add" to install ShareSplit</li>
+                    </ol>
+                    <p className="text-sm text-muted-foreground mt-2">
+                      Note: Installation only works in Safari browser
+                    </p>
                   </div>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    className="opacity-0 group-hover:opacity-100 transition-opacity text-destructive hover:text-destructive hover:bg-destructive/10 p-1 h-8 w-8"
-                    onClick={(e) => handleDeleteClick(e, room)}
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </Button>
-                </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
-      )}
-
-      {/* Auth Dialog */}
-      <Dialog open={authDialogOpen} onOpenChange={setAuthDialogOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{isSignUp ? 'Create Account' : 'Sign In'}</DialogTitle>
-            <DialogDescription>
-              {isSignUp 
-                ? 'Create an account to manage your expense sharing rooms'
-                : 'Sign in to create and manage rooms'
-              }
-            </DialogDescription>
-          </DialogHeader>
-          <form onSubmit={handleAuthSubmit} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="your@email.com"
-                required
-              />
-            </div>
-            
-            <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
-              <Input
-                id="password"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                required
-              />
-            </div>
-
-            {authError && (
-              <div className="text-sm text-destructive">
-                {authError}
+                ) : (
+                  <div className="flex justify-between items-center">
+                    <div className="space-y-1">
+                      <p className="font-medium">One-click install:</p>
+                      <p className="text-sm text-muted-foreground">Get quick access from your home screen</p>
+                    </div>
+                    <Button onClick={handleInstall} variant="default">
+                      <Download className="mr-2 h-4 w-4" />
+                      Install App
+                    </Button>
+                  </div>
+                )}
               </div>
-            )}
-
-            <div className="flex flex-col gap-2">
-              <Button 
-                type="submit" 
-                disabled={authLoading}
-              >
-                {authLoading ? 'Loading...' : (isSignUp ? 'Create Account' : 'Sign In')}
-              </Button>
-              <Button
-                type="button"
-                variant="ghost"
-                onClick={() => setIsSignUp(!isSignUp)}
-              >
-                {isSignUp 
-                  ? 'Already have an account? Sign in'
-                  : "Don't have an account? Create one"
-                }
-              </Button>
             </div>
+          </DrawerContent>
+        </Drawer>
+
+        {/* App Logo */}
+        <div className="text-center mb-8">
+          <div className="w-20 h-20 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <span className="text-3xl">💰</span>
+          </div>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">
+            ShareSplit
+          </h1>
+        </div>
+
+        {/* Join Room Form */}
+        <div className="mb-6">
+          <form onSubmit={handleJoinRoom} className="flex flex-col gap-3">
+            <input
+              type="text"
+              value={code}
+              onChange={e => setCode(e.target.value)}
+              placeholder="Enter room code"
+              className="w-full border rounded-xl px-4 py-3 text-lg focus:outline-none focus:ring focus:border-primary bg-muted/10"
+              autoFocus
+            />
+            {codeError && <div className="text-destructive text-sm">{codeError}</div>}
+            <Button
+              type="submit"
+              className="w-full py-6 text-lg rounded-xl"
+            >
+              Join Room
+            </Button>
           </form>
-        </DialogContent>
-      </Dialog>
+        </div>
 
-      {/* Create Room Dialog */}
-      <Dialog open={createRoomDialogOpen} onOpenChange={setCreateRoomDialogOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Create New Room</DialogTitle>
-            <DialogDescription>
-              Create a new expense sharing room for your group.
-            </DialogDescription>
-          </DialogHeader>
-          <form onSubmit={handleCreateRoomSubmit} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="roomName">Room Name</Label>
-              <Input
-                id="roomName"
-                value={newRoomName}
-                onChange={(e) => setNewRoomName(e.target.value)}
-                placeholder="e.g., Costa Rica Trip, Apartment Bills"
-                required
-              />
-            </div>
+        {/* Create Room CTA */}
+        <div className="mb-8">
+          <Button 
+            onClick={handleCreateRoom}
+            variant="outline"
+            className="w-full py-6 text-lg rounded-xl border-2"
+          >
+            Create a Room
+          </Button>
+        </div>
+
+        {/* Recently Accessed Rooms */}
+        {accessedRooms.length > 0 && (
+          <Card className="mb-6">
+            <CardHeader>
+              <CardTitle className="text-lg">Recently Joined Rooms</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-2">
+                {accessedRooms.map(room => (
+                  <Button
+                    key={room.roomId}
+                    variant="ghost"
+                    className="w-full justify-start text-left h-auto py-3"
+                    onClick={() => handleAccessRoom(room)}
+                  >
+                    <div>
+                      <div className="font-medium">{room.roomName}</div>
+                      <div className="text-sm text-muted-foreground">
+                        Joined as {room.participantName}
+                      </div>
+                    </div>
+                  </Button>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Admin Rooms */}
+        {user && adminRooms && adminRooms.length > 0 && (
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-lg">Your Rooms</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-2">
+                {adminRooms.map(room => (
+                  <div
+                    key={room.id}
+                    className="w-full relative group flex items-center p-3 rounded-md hover:bg-accent cursor-pointer"
+                    onClick={() => navigate(`/room/${room.id}`)}
+                  >
+                    <div className="flex-1">
+                      <div className="font-medium">{room.name}</div>
+                      <div className="text-sm text-muted-foreground flex items-center gap-4">
+                        <span className="flex items-center">
+                          <Users className="h-3 w-3 mr-1" />
+                          {room.participant_count}
+                        </span>
+                        <span className="flex items-center">
+                          <Coins className="h-3 w-3 mr-1" />
+                          ${room.total_expenses.toFixed(2)}
+                        </span>
+                      </div>
+                    </div>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      className="opacity-0 group-hover:opacity-100 transition-opacity text-destructive hover:text-destructive hover:bg-destructive/10 p-1 h-8 w-8"
+                      onClick={(e) => handleDeleteClick(e, room)}
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Auth Dialog */}
+        <Dialog open={authDialogOpen} onOpenChange={setAuthDialogOpen}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>{isSignUp ? 'Create Account' : 'Sign In'}</DialogTitle>
+              <DialogDescription>
+                {isSignUp 
+                  ? 'Create an account to manage your expense sharing rooms'
+                  : 'Sign in to create and manage rooms'
+                }
+              </DialogDescription>
+            </DialogHeader>
+            <form onSubmit={handleAuthSubmit} className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="email">Email</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="your@email.com"
+                  required
+                />
+              </div>
+              
+              <div className="space-y-2">
+                <Label htmlFor="password">Password</Label>
+                <Input
+                  id="password"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  required
+                />
+              </div>
+
+              {authError && (
+                <div className="text-sm text-destructive">
+                  {authError}
+                </div>
+              )}
+
+              <div className="flex flex-col gap-2">
+                <Button 
+                  type="submit" 
+                  disabled={authLoading}
+                >
+                  {authLoading ? 'Loading...' : (isSignUp ? 'Create Account' : 'Sign In')}
+                </Button>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={() => setIsSignUp(!isSignUp)}
+                >
+                  {isSignUp 
+                    ? 'Already have an account? Sign in'
+                    : "Don't have an account? Create one"
+                  }
+                </Button>
+              </div>
+            </form>
+          </DialogContent>
+        </Dialog>
+
+        {/* Create Room Dialog */}
+        <Dialog open={createRoomDialogOpen} onOpenChange={setCreateRoomDialogOpen}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Create New Room</DialogTitle>
+              <DialogDescription>
+                Create a new expense sharing room for your group.
+              </DialogDescription>
+            </DialogHeader>
+            <form onSubmit={handleCreateRoomSubmit} className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="roomName">Room Name</Label>
+                <Input
+                  id="roomName"
+                  value={newRoomName}
+                  onChange={(e) => setNewRoomName(e.target.value)}
+                  placeholder="e.g., Costa Rica Trip, Apartment Bills"
+                  required
+                />
+              </div>
+              <div className="flex justify-end space-x-2">
+                <Button 
+                  type="button" 
+                  variant="ghost" 
+                  onClick={() => setCreateRoomDialogOpen(false)}
+                >
+                  Cancel
+                </Button>
+                <Button type="submit" disabled={createRoomMutation.isPending}>
+                  {createRoomMutation.isPending ? 'Creating...' : 'Create Room'}
+                </Button>
+              </div>
+            </form>
+          </DialogContent>
+        </Dialog>
+
+        {/* Delete Room Dialog */}
+        <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Delete Room</DialogTitle>
+              <DialogDescription>
+                Are you sure you want to delete "{roomToDelete?.name}"? This action cannot be undone and will delete all participants and expenses in this room.
+              </DialogDescription>
+            </DialogHeader>
             <div className="flex justify-end space-x-2">
               <Button 
                 type="button" 
                 variant="ghost" 
-                onClick={() => setCreateRoomDialogOpen(false)}
+                onClick={() => {
+                  setDeleteDialogOpen(false)
+                  setRoomToDelete(null)
+                }}
               >
                 Cancel
               </Button>
-              <Button type="submit" disabled={createRoomMutation.isPending}>
-                {createRoomMutation.isPending ? 'Creating...' : 'Create Room'}
+              <Button 
+                variant="destructive" 
+                onClick={deleteRoom}
+                disabled={deleteRoomMutation.isPending}
+              >
+                {deleteRoomMutation.isPending ? 'Deleting...' : 'Delete Room'}
               </Button>
             </div>
-          </form>
-        </DialogContent>
-      </Dialog>
-
-      {/* Delete Room Dialog */}
-      <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Delete Room</DialogTitle>
-            <DialogDescription>
-              Are you sure you want to delete "{roomToDelete?.name}"? This action cannot be undone and will delete all participants and expenses in this room.
-            </DialogDescription>
-          </DialogHeader>
-          <div className="flex justify-end space-x-2">
-            <Button 
-              type="button" 
-              variant="ghost" 
-              onClick={() => {
-                setDeleteDialogOpen(false)
-                setRoomToDelete(null)
-              }}
-            >
-              Cancel
-            </Button>
-            <Button 
-              variant="destructive" 
-              onClick={deleteRoom}
-              disabled={deleteRoomMutation.isPending}
-            >
-              {deleteRoomMutation.isPending ? 'Deleting...' : 'Delete Room'}
-            </Button>
-          </div>
-        </DialogContent>
-      </Dialog>
+          </DialogContent>
+        </Dialog>
+      </div>
     </div>
   )
 } 

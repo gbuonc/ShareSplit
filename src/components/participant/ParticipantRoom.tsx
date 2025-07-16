@@ -4,7 +4,6 @@ import { useParticipant } from '@/contexts/ParticipantContext'
 import { useParticipantRoom, useParticipantExpenses, useGroupBalanceData, useEntityExpensesWithSplitTypes } from '@/hooks/useParticipantData'
 import { useAddExpense, useUpdateExpense, useDeleteExpense } from '@/hooks/useMutations'
 import { useRealtimeSync } from '@/hooks/useRealtimeSync'
-import { usePWAState } from '@/hooks/usePWAState'
 import { SyncIndicator } from '@/components/ui/SyncIndicator'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -33,14 +32,6 @@ export default function ParticipantRoom() {
   useRealtimeSync({ 
     roomId: roomId ?? undefined, 
     enabled: !!roomId 
-  })
-
-  // Use PWA state persistence
-  usePWAState({
-    roomId,
-    participantId,
-    accessToken,
-    participantName
   })
 
   // Simple state
