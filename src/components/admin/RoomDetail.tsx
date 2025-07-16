@@ -111,7 +111,7 @@ export default function RoomDetail() {
   }
 
   const copyAccessLink = async (token: string) => {
-    const link = `${window.location.origin}/access/${token}`
+    const link = `${window.location.origin}/#${token}`
     try {
       await navigator.clipboard.writeText(link)
       setCopiedToken('link-' + token)
@@ -502,7 +502,7 @@ export default function RoomDetail() {
                   </p>
                 </div>
                 <div className="text-lg font-semibold">
-                  ${expense.amount.toFixed(2)}
+                  {expense.amount.toFixed(2)}
                 </div>
               </div>
             ))}
