@@ -79,75 +79,69 @@ export default function HomePage() {
   // Detect device type
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream
   const isAndroid = /Android/.test(navigator.userAgent)
-  console.log('PWA Debug - Device detection:', { isIOS, isAndroid })
 
-  // Debug logs for PWA state
-  useEffect(() => {
-    console.log('PWA Debug - State update:', {
-      canInstall: canInstallPWA(),
-      showInstallPrompt,
-      hasDeferredPrompt: !!deferredPrompt
-    })
-  }, [showInstallPrompt, deferredPrompt])
+  const [hasDrawerBeenDismissed, setHasDrawerBeenDismissed] = useState(() => {
+    return sessionStorage.getItem('pwa_drawer_dismissed') === 'true'
+  })
 
   // Show install prompt for iOS devices
   useEffect(() => {
-    if (isIOS && canInstallPWA()) {
-      console.log('PWA Debug - iOS device detected, showing install prompt')
+    if (isIOS && canInstallPWA() && !hasDrawerBeenDismissed) {
       setShowInstallPrompt(true)
     }
-  }, [isIOS])
+  }, [isIOS, hasDrawerBeenDismissed])
 
   // Handle PWA installation prompt
   useEffect(() => {
     const handleBeforeInstallPrompt = (e: BeforeInstallPromptEvent) => {
-      console.log('PWA Debug - beforeinstallprompt event fired')
       e.preventDefault()
       setDeferredPrompt(e)
-      if (canInstallPWA()) {
-        console.log('PWA Debug - Setting showInstallPrompt to true')
+      if (canInstallPWA() && !hasDrawerBeenDismissed) {
         setShowInstallPrompt(true)
       }
     }
 
     if (isAndroid || (!isIOS && !isAndroid)) {
-      console.log('PWA Debug - Adding beforeinstallprompt event listener')
       window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt as EventListener)
     }
 
     return () => {
       if (isAndroid || (!isIOS && !isAndroid)) {
-        console.log('PWA Debug - Removing beforeinstallprompt event listener')
         window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt as EventListener)
       }
     }
-  }, [isAndroid, isIOS])
+  }, [isAndroid, isIOS, hasDrawerBeenDismissed])
 
   // Show install drawer after delay
   useEffect(() => {
-    if (showInstallPrompt) {
+    if (showInstallPrompt && !hasDrawerBeenDismissed) {
       const timer = setTimeout(() => {
         setDrawerOpen(true)
       }, 500)
       return () => clearTimeout(timer)
+    } else {
+      setDrawerOpen(false)
     }
-  }, [showInstallPrompt])
+  }, [showInstallPrompt, hasDrawerBeenDismissed])
+
+  // Handle drawer close
+  const handleDrawerClose = () => {
+    setDrawerOpen(false)
+    setHasDrawerBeenDismissed(true)
+    sessionStorage.setItem('pwa_drawer_dismissed', 'true')
+  }
 
   // Handle PWA installation
   const handleInstall = async () => {
-    console.log('PWA Debug - Install button clicked')
     if (!isIOS && deferredPrompt) {
-      console.log('PWA Debug - Triggering install prompt')
       await deferredPrompt.prompt()
       const choiceResult = await deferredPrompt.userChoice
-      console.log('PWA Debug - User choice:', choiceResult.outcome)
       if (choiceResult.outcome === 'accepted') {
-        console.log('PWA Debug - Installation accepted')
         setShowInstallPrompt(false)
+        setHasDrawerBeenDismissed(true)
+        sessionStorage.setItem('pwa_drawer_dismissed', 'true')
       }
       setDeferredPrompt(null)
-    } else {
-      console.log('PWA Debug - No deferred prompt available')
     }
   }
 
@@ -410,46 +404,40 @@ export default function HomePage() {
     <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-8">
         {/* Remove the install card and add the drawer */}
-        <Drawer open={drawerOpen} onOpenChange={setDrawerOpen}>
-          <DrawerContent>
-            <div className="relative">
-              <DrawerClose asChild className="absolute right-2 top-[-18px]">
-                <Button variant="ghost" size="icon">
-                  <X className="h-4 w-4" />
-                </Button>
-              </DrawerClose>
-              <DrawerHeader className="pr-12">
-                <DrawerTitle>Install ShareSplit App</DrawerTitle>
-                <DrawerDescription>
-                  Install ShareSplit on your device for the best experience
-                </DrawerDescription>
-              </DrawerHeader>
-              <div className="p-4 pt-0">
+        <Drawer open={drawerOpen} onOpenChange={handleDrawerClose}>
+          <DrawerContent className="mx-4">
+            <DrawerHeader className="relative">
+              <DrawerTitle>Install ShareSplit</DrawerTitle>
+              <DrawerDescription>
                 {isIOS ? (
-                  <div className="space-y-3">
-                    <p className="font-medium">To install on iOS:</p>
-                    <ol className="list-decimal list-inside space-y-2 text-sm">
-                      <li>Tap the <Share2 className="inline h-4 w-4 mx-1" /> Share button in Safari</li>
-                      <li>Scroll down and tap "Add to Home Screen" <Plus className="inline h-4 w-4 mx-1" /></li>
-                      <li>Tap "Add" to install ShareSplit</li>
-                    </ol>
-                    <p className="text-sm text-muted-foreground mt-2">
-                      Note: Installation only works in Safari browser
-                    </p>
-                  </div>
+                  'Add ShareSplit to your Home Screen for quick access'
                 ) : (
-                  <div className="flex justify-between items-center">
-                    <div className="space-y-1">
-                      <p className="font-medium">One-click install:</p>
-                      <p className="text-sm text-muted-foreground">Get quick access from your home screen</p>
-                    </div>
-                    <Button onClick={handleInstall} variant="default">
-                      <Download className="mr-2 h-4 w-4" />
-                      Install App
-                    </Button>
-                  </div>
+                  'Install ShareSplit as an app for quick access'
                 )}
-              </div>
+              </DrawerDescription>
+              <DrawerClose className="absolute right-2 top-[-18px]">
+                <X className="h-4 w-4" />
+                <span className="sr-only">Close</span>
+              </DrawerClose>
+            </DrawerHeader>
+            <div className="p-4 space-y-4">
+              {isIOS ? (
+                <div className="space-y-4">
+                  <p className="text-sm text-muted-foreground">
+                    To install ShareSplit on your iOS device:
+                  </p>
+                  <ol className="text-sm text-muted-foreground list-decimal list-inside space-y-2">
+                    <li>Tap the <Share2 className="inline-block h-4 w-4 mb-1" /> Share button</li>
+                    <li>Scroll down and tap <Plus className="inline-block h-4 w-4 mb-1" /> Add to Home Screen</li>
+                    <li>Tap Add to confirm</li>
+                  </ol>
+                </div>
+              ) : (
+                <Button className="w-full" onClick={handleInstall}>
+                  <Download className="mr-2 h-4 w-4" />
+                  Install App
+                </Button>
+              )}
             </div>
           </DrawerContent>
         </Drawer>
