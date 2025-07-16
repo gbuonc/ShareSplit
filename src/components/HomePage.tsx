@@ -11,7 +11,8 @@ import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Drawer, DrawerContent, DrawerHeader, DrawerTitle, DrawerDescription, DrawerClose } from '@/components/ui/drawer'
-import { Users, Coins, Trash2, Download, Share2, Plus, X, Loader2, ArrowRight } from 'lucide-react'
+import { Users, Coins, Trash2, Download, X, Loader2, ArrowRight } from 'lucide-react'
+import { IOSShareIcon, IOSAddToHomeIcon } from '@/components/ui/ios-icons'
 import { canInstallPWA } from '@/lib/utils'
 import type { BeforeInstallPromptEvent } from '@/types/pwa'
 import type { AccessedRoom } from '@/types/participant'
@@ -403,7 +404,7 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-8">
-        {/* Remove the install card and add the drawer */}
+        {/* PWA Install Drawer */}
         <Drawer open={drawerOpen} onOpenChange={handleDrawerClose}>
           <DrawerContent className="mx-4">
             <DrawerHeader className="relative">
@@ -427,10 +428,17 @@ export default function HomePage() {
                     To install ShareSplit on your iOS device:
                   </p>
                   <ol className="text-sm text-muted-foreground list-decimal list-inside space-y-2">
-                    <li>Tap the <Share2 className="inline-block h-4 w-4 mb-1" /> Share button</li>
-                    <li>Scroll down and tap <Plus className="inline-block h-4 w-4 mb-1" /> Add to Home Screen</li>
-                    <li>Tap Add to confirm</li>
+                    <li className="flex items-center gap-2">
+                      Tap <IOSShareIcon className="h-5 w-5" /> in Safari's menu bar
+                    </li>
+                    <li className="flex items-center gap-2">
+                      Select <IOSAddToHomeIcon className="h-5 w-5" /> Add to Home Screen
+                    </li>
+                    <li>Tap "Add" to confirm</li>
                   </ol>
+                  <p className="text-xs text-muted-foreground/80">
+                    Note: Installation only works in Safari browser
+                  </p>
                 </div>
               ) : (
                 <Button className="w-full" onClick={handleInstall}>
