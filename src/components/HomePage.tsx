@@ -452,7 +452,6 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-8 flex flex-col gap-4">
-        
         {/* App Logo */}
         <div className="text-center">
           <div className="w-20 h-20 bg-accent/90 rounded-2xl flex items-center justify-center mx-auto mb-4">
@@ -544,7 +543,8 @@ export default function HomePage() {
           </Card>
         )}
 
-       {/* Accessed rooms list */}
+
+        {/* Accessed rooms list */}
         {accessedRooms.length > 0 && (
           <>
             <div data-slot="card" className="mx-4 my-4 w-full max-w-xl mx-auto">
@@ -555,45 +555,31 @@ export default function HomePage() {
                 >
                   Recently Joined Rooms
                 </div>
-                <div
-                  data-slot="card-description"
-                  className="text-muted-foreground text-sm"
-                >
-                  Lorem ipsum dolor.
-                </div>
               </div>
-              <div data-slot="card-content" className="grid gap-4">
-                {accessedRooms.map(room => (
-                <div className="flex items-center justify-between gap-4" key={room.roomId}>
-                  <div className="flex items-center gap-4">
-                    <span
-                      data-slot="avatar"
-                      className="relative flex size-8 shrink-0 overflow-hidden rounded-full border bg-primary/100"
-                    ></span>
-                    <div className="flex flex-col gap-0.5">
-                      <p className="text-sm leading-none font-medium">
-                      {room.roomName}
-                      </p>
-                      <p className="text-muted-foreground text-xs">
-                        Joined as {room.participantName}
-                      </p>
+              <div data-slot="card-content" className="grid gap-2">
+                {accessedRooms.map((room) => (
+                  <div className="bg-muted after:bg-primary/70 relative rounded-md p-2 pl-6 text-sm after:absolute after:inset-y-2 after:left-2 after:w-1 after:rounded-full" key={room.roomId}>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <div className="font-medium">{room.roomName}</div>
+                      <div className="text-muted-foreground text-xs">Joined as <strong>{room.participantName}</strong></div> 
                     </div>
+                  <Button variant="ghost" onClick={() => handleAccessRoom(room)}>Join</Button>
                   </div>
-                  <Button variant="outline" onClick={() => handleAccessRoom(room)}>Join</Button>
                 </div>
-                
-              ))}
-
-            </div>
+                ))}
+              </div>
             </div>
           </>
         )}
 
-         {/* Create Room CTA */}
-         {!user && (
+        {/* Create Room CTA */}
+        {!user && (
           <footer className="fixed bottom-0 left-0 w-full bg-white border-t z-50">
             <div className="flex flex-col md:flex-row items-center justify-between px-4 py-3 max-w-2xl mx-auto gap-2">
-              <span className="text-sm">Signup or login to create your rooms</span>
+              <span className="text-sm">
+                Signup or login to create your rooms
+              </span>
               <Button onClick={handleCreateRoom} variant="secondary">
                 Create a Room
               </Button>
@@ -601,19 +587,17 @@ export default function HomePage() {
           </footer>
         )}
 
-
         {/* Admin Rooms */}
         {user && adminRooms && adminRooms.length > 0 && (
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle className="">welcome {user.email}</CardTitle>
-              <Button 
-                variant="link" 
+              <Button
+                variant="link"
                 size="sm"
                 onClick={() => signOut()}
                 className="text-muted-foreground hover:text-foreground"
               >
-                
                 Logout
               </Button>
             </CardHeader>
@@ -649,16 +633,15 @@ export default function HomePage() {
                   </div>
                 ))}
                 {/* Create Room CTA */}
-        
-          <Button 
-            onClick={handleCreateRoom}
-            variant="secondary"
-            className=""
-          >
-            Create a new Room
-          </Button>
-        </div>
-              
+
+                <Button
+                  onClick={handleCreateRoom}
+                  variant="secondary"
+                  className=""
+                >
+                  Create a new Room
+                </Button>
+              </div>
             </CardContent>
           </Card>
         )}
