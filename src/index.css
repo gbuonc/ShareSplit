@@ -49,6 +49,29 @@
   --tracking-normal: 0.025em;
   --spacing: 0.26rem;
 }
+
+/* Apply gradient to html element to ensure it covers everything */
+html {
+  min-height: 100%;
+  position: relative;
+  background: linear-gradient(
+    45deg,
+    color-mix(in oklch, var(--primary) 30%, transparent),
+    color-mix(in oklch, var(--accent) 30%, transparent),
+    color-mix(in oklch, var(--secondary) 30%, transparent),
+    color-mix(in oklch, var(--chart-2) 30%, transparent)
+  );
+  background-size: 400% 400%;
+  animation: gradientAnimation 15s ease infinite;
+}
+
+/* Remove body::before and move styles directly to body */
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: transparent;
+}
+
 @theme {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -102,6 +125,18 @@
   --shadow-2xl: var(--shadow-2xl);
 }
 
+@keyframes gradientAnimation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
 @layer base {
   * {
     @apply border-border;
@@ -111,5 +146,7 @@
     @apply bg-background text-foreground;
     font-family: 'Roboto', serif;
     letter-spacing: var(--tracking-normal);
+    position: relative;
+    min-height: 100vh;
   }
 }
