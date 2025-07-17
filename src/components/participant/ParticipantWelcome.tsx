@@ -7,6 +7,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { ArrowRight, Loader2 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 export default function ParticipantWelcome() {
   const navigate = useNavigate()
@@ -14,6 +15,7 @@ export default function ParticipantWelcome() {
   const [isEntering, setIsEntering] = useState(false)
   const [error, setError] = useState('')
   const queryClient = useQueryClient()
+  const { t } = useTranslation()
 
   // Extract query parameters
   const searchParams = new URLSearchParams(window.location.search)
@@ -37,13 +39,13 @@ export default function ParticipantWelcome() {
         .single()
 
       if (checkError) {
-        setError('Failed to validate access link')
+        setError(t('participant.errors.validateAccess'))
         setIsEntering(false)
         return
       }
 
       if (participantCheck.token_used) {
-        setError('This access link has already been used')
+        setError(t('participant.errors.tokenUsed'))
         setIsEntering(false)
         return
       }
@@ -65,12 +67,12 @@ export default function ParticipantWelcome() {
           .single()
 
         if (refreshError || (refreshCheck && refreshCheck.token_used)) {
-          setError('This access link has already been used')
+          setError(t('participant.errors.tokenUsed'))
           setIsEntering(false)
           return
         }
 
-        setError('Failed to activate access link')
+        setError(t('participant.errors.activateAccess'))
         setIsEntering(false)
         return
       }
@@ -86,7 +88,7 @@ export default function ParticipantWelcome() {
       handleNavigation(`/room/${roomId}`, navigate)
     } catch (error) {
       console.error('Error entering room:', error)
-      setError('Failed to enter room')
+      setError(t('participant.errors.enterRoom'))
       setIsEntering(false)
     }
   }
@@ -96,9 +98,9 @@ export default function ParticipantWelcome() {
       <div className="min-h-screen flex items-center justify-center p-4">
         <Card className="w-full max-w-md">
           <CardHeader>
-            <CardTitle>Invalid Access Link</CardTitle>
+            <CardTitle>{t('participant.invalidAccess.title')}</CardTitle>
             <CardDescription>
-              This access link appears to be invalid or has expired.
+              {t('participant.invalidAccess.description')}
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -106,7 +108,7 @@ export default function ParticipantWelcome() {
               className="w-full"
               onClick={() => navigate('/')}
             >
-              Return to Home
+              {t('common.backToHome')}
             </Button>
           </CardContent>
         </Card>
@@ -118,18 +120,18 @@ export default function ParticipantWelcome() {
     <div className="min-h-screen flex items-center justify-center bg-background px-4">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
-          <CardTitle>Welcome, {participantName}!</CardTitle>
-          <CardDescription>You're about to join {roomName}</CardDescription>
+          <CardTitle>{t('welcome.title', { name: participantName })}</CardTitle>
+          <CardDescription>{t('welcome.aboutToJoin', { roomName })}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <p className="text-sm text-muted-foreground">
-            Once you enter the room, you'll be able to:
+            {t('welcome.features.title')}
           </p>
           <ul className="text-sm text-muted-foreground list-disc list-inside space-y-2">
-            <li>Add your expenses</li>
-            <li>See the group's total spending</li>
-            <li>Track who owes what</li>
-            <li>Get real-time updates</li>
+            <li>{t('welcome.features.addExpenses')}</li>
+            <li>{t('welcome.features.seeSpending')}</li>
+            <li>{t('welcome.features.trackBalances')}</li>
+            <li>{t('welcome.features.realTime')}</li>
           </ul>
           <Button
             className="w-full"
@@ -139,11 +141,11 @@ export default function ParticipantWelcome() {
             {isEntering ? (
               <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Entering...
+                {t('common.entering')}
               </>
             ) : (
               <>
-                Enter Room
+                {t('common.enterRoom')}
                 <ArrowRight className="ml-2 h-4 w-4" />
               </>
             )}

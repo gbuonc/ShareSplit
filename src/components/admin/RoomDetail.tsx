@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { useAuth } from '@/hooks/useAuth'
 import { useRoomData } from '@/hooks/useRoomData'
 import { useRealtimeSync } from '@/hooks/useRealtimeSync'
@@ -13,6 +14,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Plus, Copy, Link as LinkIcon, Users, Coins, Check, Trash2, RotateCcw, ArrowLeft } from 'lucide-react'
 
 export default function RoomDetail() {
+  const { t } = useTranslation()
   const { roomId } = useParams<{ roomId: string }>()
   const navigate = useNavigate()
   const { user } = useAuth()
@@ -51,7 +53,7 @@ export default function RoomDetail() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
-          <p className="text-muted-foreground">Loading room data...</p>
+          <p className="text-muted-foreground">{t('admin.roomDetail.loading')}</p>
         </div>
       </div>
     )
@@ -190,22 +192,28 @@ export default function RoomDetail() {
         <Card>
           <CardContent className="p-4 text-center">
             <Users className="h-4 w-4 mx-auto mb-1 text-muted-foreground" />
-            <div className="text-xs font-medium text-muted-foreground mb-1">Groups</div>
+            <div className="text-xs font-medium text-muted-foreground mb-1">{t('admin.roomDetail.stats.groups')}</div>
             <div className="text-lg font-bold">{groupCount}</div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4 text-center">
             <Users className="h-4 w-4 mx-auto mb-1 text-muted-foreground" />
-            <div className="text-xs font-medium text-muted-foreground mb-1">Participants</div>
+            <div className="text-xs font-medium text-muted-foreground mb-1">{t('admin.roomDetail.stats.participants')}</div>
             <div className="text-lg font-bold">{participants.length}</div>
           </CardContent>
         </Card>
         <Card>
           <CardContent className="p-4 text-center">
             <Coins className="h-4 w-4 mx-auto mb-1 text-muted-foreground" />
-            <div className="text-xs font-medium text-muted-foreground mb-1">Total</div>
-            <div className="text-lg font-bold">${totalExpenses.toFixed(2)}</div>
+            <div className="text-xs font-medium text-muted-foreground mb-1">{t('admin.roomDetail.stats.expenses')}</div>
+            <div className="text-lg font-bold">
+              {expenses.length === 0 ? (
+                t('admin.roomDetail.stats.noExpenses')
+              ) : (
+                `${t('admin.roomDetail.stats.currency')}${totalExpenses.toFixed(2)}`
+              )}
+            </div>
           </CardContent>
         </Card>
       </div>
@@ -215,23 +223,23 @@ export default function RoomDetail() {
         <Dialog open={groupDialogOpen} onOpenChange={setGroupDialogOpen}>
           <Button onClick={() => setGroupDialogOpen(true)} size="sm">
             <Plus className="h-4 w-4 mr-2" />
-            Create Group
+            {t('admin.roomDetail.actions.createGroup')}
           </Button>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Create New Group</DialogTitle>
+              <DialogTitle>{t('admin.roomDetail.group.title')}</DialogTitle>
               <DialogDescription>
-                Create a group to organize participants for balance calculations.
+                {t('admin.roomDetail.group.description')}
               </DialogDescription>
             </DialogHeader>
             <form onSubmit={handleCreateGroupSubmit} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="groupName">Group Name</Label>
+                <Label htmlFor="groupName">{t('admin.roomDetail.group.name')}</Label>
                 <Input
                   id="groupName"
                   value={newGroupName}
                   onChange={(e) => setNewGroupName(e.target.value)}
-                  placeholder="e.g., Couple A, Roommates"
+                  placeholder={t('admin.roomDetail.group.namePlaceholder')}
                   required
                 />
               </div>
@@ -241,10 +249,10 @@ export default function RoomDetail() {
                   variant="ghost" 
                   onClick={() => setGroupDialogOpen(false)}
                 >
-                  Cancel
+                  {t('admin.roomDetail.group.cancel')}
                 </Button>
                 <Button type="submit" disabled={createGroupMutation.isPending}>
-                  {createGroupMutation.isPending ? 'Creating...' : 'Create Group'}
+                  {createGroupMutation.isPending ? t('admin.roomDetail.group.creating') : t('admin.roomDetail.actions.createGroup')}
                 </Button>
               </div>
             </form>
@@ -253,34 +261,34 @@ export default function RoomDetail() {
         <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
           <Button onClick={() => setDialogOpen(true)} size="sm" variant="secondary">
             <Plus className="h-4 w-4 mr-2" />
-            Add Participant
+            {t('admin.roomDetail.actions.addParticipant')}
           </Button>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Add New Participant</DialogTitle>
+              <DialogTitle>{t('admin.roomDetail.participant.title')}</DialogTitle>
               <DialogDescription>
-                Add a new participant to this room.
+                {t('admin.roomDetail.participant.description')}
               </DialogDescription>
             </DialogHeader>
             <form onSubmit={handleCreateSubmit} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="participantName">Participant Name</Label>
+                <Label htmlFor="participantName">{t('admin.roomDetail.participant.name')}</Label>
                 <Input
                   id="participantName"
                   value={newParticipantName}
                   onChange={(e) => setNewParticipantName(e.target.value)}
-                  placeholder="e.g., John Doe"
+                  placeholder={t('admin.roomDetail.participant.namePlaceholder')}
                   required
                 />
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="groupSelect">Assign to Group (optional)</Label>
+              <div>
+                <Label htmlFor="groupSelect">{t('admin.roomDetail.participant.groupSelect')}</Label>
                 <Select value={selectedGroupId} onValueChange={setSelectedGroupId}>
                   <SelectTrigger>
-                    <SelectValue placeholder="Select a group or leave as individual" />
+                    <SelectValue placeholder={t('admin.roomDetail.participant.groupSelect')} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="none">Individual (no group)</SelectItem>
+                    <SelectItem value="none">{t('admin.roomDetail.participant.noGroup')}</SelectItem>
                     {groups.map((group) => (
                       <SelectItem key={group.id} value={group.id.toString()}>
                         {group.name}
@@ -295,10 +303,10 @@ export default function RoomDetail() {
                   variant="ghost" 
                   onClick={() => setDialogOpen(false)}
                 >
-                  Cancel
+                  {t('admin.roomDetail.participant.cancel')}
                 </Button>
                 <Button type="submit" disabled={createParticipantMutation.isPending}>
-                  {createParticipantMutation.isPending ? 'Adding...' : 'Add Participant'}
+                  {createParticipantMutation.isPending ? t('admin.roomDetail.participant.adding') : t('admin.roomDetail.actions.addParticipant')}
                 </Button>
               </div>
             </form>
@@ -312,13 +320,13 @@ export default function RoomDetail() {
           <Card>
             <CardContent className="py-8 text-center">
               <Users className="mx-auto h-12 w-12 text-muted-foreground mb-4" />
-              <h3 className="text-lg font-semibold mb-2">No participants yet</h3>
+              <h3 className="text-lg font-semibold mb-2">{t('admin.roomDetail.empty.title')}</h3>
               <p className="text-muted-foreground mb-4">
-                Add your first participant to get started.
+                {t('admin.roomDetail.empty.description')}
               </p>
               <Button onClick={() => setDialogOpen(true)}>
                 <Plus className="mr-2 h-4 w-4" />
-                Add First Participant
+                {t('admin.roomDetail.empty.action')}
               </Button>
             </CardContent>
           </Card>
@@ -333,12 +341,14 @@ export default function RoomDetail() {
                     className="text-xs underline hover:text-primary/80 px-2 py-1"
                     onClick={() => setEditingGroupId(editingGroupId === group.id ? null : group.id)}
                   >
-                    {editingGroupId === group.id ? 'Done' : 'Edit'}
+                    {editingGroupId === group.id ? t('admin.roomDetail.group.done') : t('admin.roomDetail.group.edit')}
                   </button>
                 </CardHeader>
                 <CardContent className="py-2">
                   {participants.length === 0 ? (
-                    <p className="text-sm text-muted-foreground mb-2">No members yet</p>
+                    <div className="text-center text-sm text-muted-foreground py-4">
+                      {t('admin.roomDetail.empty.description')}
+                    </div>
                   ) : (
                     <div className="flex flex-col divide-y divide-muted">
                       {participants.map((participant) => (
@@ -348,7 +358,7 @@ export default function RoomDetail() {
                             <div className="flex items-center gap-2 mt-0.5">
                               <span className="font-mono text-xs bg-muted px-2 py-0.5 rounded">{participant.access_token}</span>
                               <span className={`text-xs font-semibold ${participant.token_used ? 'text-destructive' : 'text-accent-foreground'}`}>
-                                {participant.token_used ? 'Used' : 'Available'}
+                                {participant.token_used ? t('admin.roomDetail.participant.tokenStatus.used') : t('admin.roomDetail.participant.tokenStatus.available')}
                               </span>
                             </div>
                           </div>
@@ -358,6 +368,7 @@ export default function RoomDetail() {
                               variant="ghost"
                               className="h-8 w-8"
                               onClick={() => copyAccessLink(participant.access_token)}
+                              aria-label={t('admin.roomDetail.participants.actions.copyLink')}
                             >
                               {copiedToken === 'link-' + participant.access_token ? (
                                 <Check className="h-4 w-4 text-green-500" />
@@ -370,6 +381,7 @@ export default function RoomDetail() {
                               variant="ghost"
                               className="h-8 w-8"
                               onClick={() => copyToken(participant.access_token)}
+                              aria-label={t('admin.roomDetail.participants.actions.copyToken')}
                             >
                               {copiedToken === 'token-' + participant.access_token ? (
                                 <Check className="h-4 w-4 text-green-500" />
@@ -383,6 +395,7 @@ export default function RoomDetail() {
                                 variant="ghost"
                                 className="h-8 w-8"
                                 onClick={() => regenerateToken(participant.id)}
+                                aria-label={t('admin.roomDetail.participants.actions.regenerateToken')}
                               >
                                 <RotateCcw className="h-4 w-4" />
                               </Button>
@@ -394,6 +407,7 @@ export default function RoomDetail() {
                                 className="h-8 w-8 text-destructive hover:text-destructive hover:bg-destructive/10"
                                 onClick={() => removeParticipant(participant.id)}
                                 disabled={removingId === participant.id}
+                                aria-label={t('admin.roomDetail.participants.actions.remove')}
                               >
                                 <Trash2 className="h-4 w-4" />
                               </Button>
@@ -411,7 +425,7 @@ export default function RoomDetail() {
             {ungroupedParticipants.length > 0 && (
               <Card>
                 <CardHeader>
-                  <CardTitle className="text-base font-semibold">Individual Participants</CardTitle>
+                  <CardTitle className="text-base font-semibold">{t('admin.roomDetail.participants.individual')}</CardTitle>
                 </CardHeader>
                 <CardContent>
                   <div className="flex flex-col divide-y divide-muted">
@@ -422,7 +436,7 @@ export default function RoomDetail() {
                           <div className="flex items-center gap-2 mt-0.5">
                             <span className="font-mono text-xs bg-muted px-2 py-0.5 rounded">{participant.access_token}</span>
                             <span className={`text-xs font-semibold ${participant.token_used ? 'text-destructive' : 'text-accent-foreground'}`}>
-                              {participant.token_used ? 'Used' : 'Available'}
+                              {participant.token_used ? t('admin.roomDetail.participant.tokenStatus.used') : t('admin.roomDetail.participant.tokenStatus.available')}
                             </span>
                           </div>
                         </div>
@@ -432,6 +446,7 @@ export default function RoomDetail() {
                             variant="ghost"
                             className="h-8 w-8"
                             onClick={() => copyAccessLink(participant.access_token)}
+                            aria-label={t('admin.roomDetail.participants.actions.copyLink')}
                           >
                             {copiedToken === 'link-' + participant.access_token ? (
                               <Check className="h-4 w-4 text-green-500" />
@@ -444,6 +459,7 @@ export default function RoomDetail() {
                             variant="ghost"
                             className="h-8 w-8"
                             onClick={() => copyToken(participant.access_token)}
+                            aria-label={t('admin.roomDetail.participants.actions.copyToken')}
                           >
                             {copiedToken === 'token-' + participant.access_token ? (
                               <Check className="h-4 w-4 text-green-500" />
@@ -457,6 +473,7 @@ export default function RoomDetail() {
                               variant="ghost"
                               className="h-8 w-8"
                               onClick={() => regenerateToken(participant.id)}
+                              aria-label={t('admin.roomDetail.participants.actions.regenerateToken')}
                             >
                               <RotateCcw className="h-4 w-4" />
                             </Button>
@@ -467,6 +484,7 @@ export default function RoomDetail() {
                             className="h-8 w-8 text-destructive hover:text-destructive hover:bg-destructive/10"
                             onClick={() => removeParticipant(participant.id)}
                             disabled={removingId === participant.id}
+                            aria-label={t('admin.roomDetail.participants.actions.remove')}
                           >
                             <Trash2 className="h-4 w-4" />
                           </Button>
@@ -483,9 +501,16 @@ export default function RoomDetail() {
 
       {/* Expenses */}
       <div className="mt-8">
-        <h2 className="text-xl font-semibold mb-4">Expenses <span className="text-muted-foreground text-base font-normal">({expenses.length})</span></h2>
+        <h2 className="text-xl font-semibold mb-4">
+          {t('admin.roomDetail.expenses.title')} 
+          <span className="text-muted-foreground text-base font-normal">
+            {t('admin.roomDetail.expenses.count', { count: expenses.length })}
+          </span>
+        </h2>
         {expenses.length === 0 ? (
-          <div className="py-8 text-center text-muted-foreground">No expenses yet</div>
+          <div className="py-8 text-center text-muted-foreground">
+            {t('admin.roomDetail.expenses.empty')}
+          </div>
         ) : (
           <div className="divide-y divide-muted border rounded-lg bg-white">
             {expenses.map((expense, idx) => (
@@ -494,15 +519,15 @@ export default function RoomDetail() {
                   <div className="flex items-center gap-2 mb-1">
                     <h3 className="font-semibold">{expense.description}</h3>
                     <span className="text-xs px-2 py-1 rounded-full bg-secondary text-secondary-foreground">
-                      {expense.split_type === 'by_participants' ? 'Per Person' : 'Per Group'}
+                      {t(`admin.roomDetail.expenses.splitTypes.${expense.split_type}`)}
                     </span>
                   </div>
                   <p className="text-sm text-muted-foreground">
-                    Paid by {expense.participants?.name} • {new Date(expense.created_at).toLocaleDateString()}
+                    {t('admin.roomDetail.expenses.paidBy', { name: expense.participants?.name || '' })} • {t('admin.roomDetail.expenses.date', { date: new Date(expense.created_at).toLocaleDateString() })}
                   </p>
                 </div>
                 <div className="text-lg font-semibold">
-                  {expense.amount.toFixed(2)}
+                  {t('admin.roomDetail.stats.currency')}{expense.amount.toFixed(2)}
                 </div>
               </div>
             ))}

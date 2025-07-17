@@ -4,11 +4,13 @@ import { useValidateToken } from '@/hooks/useParticipantData'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { handleNavigation } from '@/lib/utils'
+import { useTranslation } from 'react-i18next'
 
 export default function ParticipantAccess() {
   const { token } = useParams<{ token: string }>()
   const navigate = useNavigate()
   const [showWelcome, setShowWelcome] = useState(false)
+  const { t } = useTranslation()
 
   const { 
     data: tokenData, 
@@ -36,7 +38,7 @@ export default function ParticipantAccess() {
         <Card className="w-full max-w-md">
           <CardContent className="pt-6 text-center">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
-            <p className="text-muted-foreground">Validating your access...</p>
+            <p className="text-muted-foreground">{t('common.validating')}</p>
           </CardContent>
         </Card>
       </div>
@@ -49,18 +51,18 @@ export default function ParticipantAccess() {
       <div className="min-h-screen flex items-center justify-center bg-background px-4">
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
-            <CardTitle className="text-destructive">Invalid Link</CardTitle>
-            <CardDescription>This access link is not valid</CardDescription>
+            <CardTitle className="text-destructive">{t('participant.invalidAccess.title')}</CardTitle>
+            <CardDescription>{t('participant.invalidAccess.description')}</CardDescription>
           </CardHeader>
           <CardContent className="text-center">
             <p className="text-sm text-muted-foreground mb-4">
-              Please contact the person who shared this link for assistance.
+              {t('participant.invalidAccess.contactAdmin')}
             </p>
             <Button 
               variant="link"
               onClick={() => handleNavigation('/', navigate)}
             >
-              Return to Home
+              {t('common.backToHome')}
             </Button>
           </CardContent>
         </Card>
@@ -73,20 +75,20 @@ export default function ParticipantAccess() {
       <div className="min-h-screen flex items-center justify-center bg-background px-4">
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
-            <CardTitle className="text-destructive">Access Error</CardTitle>
+            <CardTitle className="text-destructive">{t('participant.errors.accessError')}</CardTitle>
             <CardDescription>
-              {queryError.message || 'Failed to validate access link'}
+              {queryError.message || t('participant.errors.validateAccess')}
             </CardDescription>
           </CardHeader>
           <CardContent className="text-center">
             <p className="text-sm text-muted-foreground mb-4">
-              Please contact the person who shared this link for assistance.
+              {t('participant.invalidAccess.contactAdmin')}
             </p>
             <Button 
               variant="link"
               onClick={() => handleNavigation('/', navigate)}
             >
-              Return to Home
+              {t('common.backToHome')}
             </Button>
           </CardContent>
         </Card>
@@ -99,18 +101,18 @@ export default function ParticipantAccess() {
       <div className="min-h-screen flex items-center justify-center bg-background px-4">
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
-            <CardTitle className="text-destructive">Link Already Used</CardTitle>
-            <CardDescription>This access link has already been used</CardDescription>
+            <CardTitle className="text-destructive">{t('participant.errors.tokenUsedTitle')}</CardTitle>
+            <CardDescription>{t('participant.errors.tokenUsed')}</CardDescription>
           </CardHeader>
           <CardContent className="text-center">
             <p className="text-sm text-muted-foreground mb-4">
-              Access links can only be used once for security. Please contact the person who shared this link for a new one.
+              {t('participant.errors.tokenUsedDescription')}
             </p>
             <Button 
               variant="link"
               onClick={() => handleNavigation('/', navigate)}
             >
-              Return to Home
+              {t('common.backToHome')}
             </Button>
           </CardContent>
         </Card>

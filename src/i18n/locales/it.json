@@ -1,0 +1,242 @@
+{
+  "common": {
+    "loading": "Caricamento...",
+    "validating": "Convalida del codice di accesso...",
+    "join": "Unisciti",
+    "enterRoom": "Entra nella Stanza",
+    "entering": "Entrando...",
+    "email": "Email",
+    "password": "Password",
+    "signOut": "Esci",
+    "cancel": "Annulla",
+    "create": "Crea",
+    "delete": "Elimina",
+    "close": "Chiudi",
+    "language": "Lingua",
+    "loggedInAs": "Accesso effettuato come {{email}}",
+    "backToHome": "Torna alla Home"
+  },
+  "header": {
+    "backToHome": "Torna alla Home",
+    "participant": "{{name}}",
+    "logoutTooltip": "Esci",
+    "logoutAriaLabel": "Esci dal tuo account",
+    "switchToItalian": "Passa all'italiano",
+    "switchToEnglish": "Passa all'inglese"
+  },
+  "welcome": {
+    "title": "Benvenuto, {{name}}!",
+    "aboutToJoin": "Stai per unirti a {{roomName}}",
+    "features": {
+      "title": "Una volta entrato nella stanza, potrai:",
+      "addExpenses": "Aggiungere le tue spese",
+      "seeSpending": "Vedere la spesa totale del gruppo",
+      "trackBalances": "Tenere traccia dei debiti",
+      "realTime": "Ricevere aggiornamenti in tempo reale"
+    }
+  },
+  "participant": {
+    "errors": {
+      "validateAccess": "Impossibile validare il link di accesso",
+      "tokenUsed": "Questo link di accesso è già stato utilizzato",
+      "activateAccess": "Impossibile attivare il link di accesso",
+      "enterRoom": "Impossibile entrare nella stanza",
+      "accessError": "Errore di Accesso",
+      "tokenUsedTitle": "Link Già Utilizzato",
+      "tokenUsedDescription": "I link di accesso possono essere utilizzati una sola volta per motivi di sicurezza. Contatta la persona che ha condiviso questo link per ottenerne uno nuovo."
+    },
+    "invalidAccess": {
+      "title": "Link Non Valido",
+      "description": "Questo link di accesso non è valido",
+      "contactAdmin": "Contatta la persona che ha condiviso questo link per assistenza."
+    },
+    "room": {
+      "notFound": "Stanza non trovata",
+      "totalExpenses": "Spese Totali",
+      "balance": "Il tuo {{type}}Saldo",
+      "group": "Gruppo ",
+      "balanceSummary": "Riepilogo Saldi",
+      "yourGroup": "Il tuo Gruppo",
+      "entityType": {
+        "group": "Gruppo",
+        "individual": "Individuale"
+      },
+      "spent": "Speso",
+      "fairShare": "Quota equa",
+      "members": "Membri",
+      "owed": "da ricevere",
+      "owes": "da pagare",
+      "recentExpenses": "Spese Recenti ({{count}})",
+      "noExpenses": "Nessuna spesa ancora",
+      "splitTypes": {
+        "by_participants": "Per Persona",
+        "by_groups": "Per Gruppo"
+      },
+      "editExpense": "Modifica Spesa",
+      "editExpenseDescription": "Aggiorna i dettagli della tua spesa.",
+      "description": "Descrizione",
+      "descriptionPlaceholder": "Inserisci la descrizione della spesa",
+      "amount": "Importo",
+      "splitMethod": "Metodo di Divisione",
+      "deleteConfirm": "Sei sicuro di voler eliminare questa spesa?",
+      "updating": "Aggiornamento in corso...",
+      "update": "Aggiorna",
+      "addExpense": "Aggiungi Spesa",
+      "addExpenseDescription": "Inserisci i dettagli della tua spesa.",
+      "adding": "Aggiunta in corso...",
+      "add": "Aggiungi Spesa"
+    }
+  },
+  "joinRoom": {
+    "title": "Unisciti a una Stanza",
+    "accessCode": "Codice di Accesso",
+    "accessCodePlaceholder": "Inserisci il tuo codice di accesso",
+    "joinButton": "Unisciti alla Stanza"
+  },
+  "recentRooms": {
+    "title": "Stanze Recenti",
+    "joinedAs": "Unito come {{name}}"
+  },
+  "createRoom": {
+    "cta": "Registrati o accedi per creare le tue stanze"
+  },
+  "home": {
+    "createRoom": "Crea una Stanza",
+    "roomName": "Nome della Stanza",
+    "roomNamePlaceholder": "Inserisci il nome della stanza"
+  },
+  "auth": {
+    "signIn": "Accedi",
+    "signUp": "Registrati",
+    "signInDescription": "Bentornato! Accedi al tuo account",
+    "signUpDescription": "Crea un account per gestire le tue stanze",
+    "emailPlaceholder": "Inserisci la tua email",
+    "passwordPlaceholder": "Inserisci la tua password",
+    "alreadyHaveAccount": "Hai già un account? Accedi",
+    "dontHaveAccount": "Non hai un account? Registrati",
+    "errors": {
+      "unexpected": "Si è verificato un errore imprevisto. Riprova."
+    }
+  },
+  "room": {
+    "create": {
+      "title": "Crea Stanza",
+      "description": "Crea una nuova stanza per iniziare a tracciare le spese",
+      "creating": "Creazione in corso..."
+    },
+    "delete": {
+      "title": "Elimina Stanza",
+      "description": "Sei sicuro di voler eliminare {{roomName}}? Questa azione non può essere annullata.",
+      "deleting": "Eliminazione in corso..."
+    }
+  },
+  "pwa": {
+    "install": {
+      "title": "Installa ShareSplit",
+      "description": {
+        "ios": "Installa ShareSplit sul tuo iPhone per la migliore esperienza",
+        "other": "Installa ShareSplit sul tuo dispositivo per la migliore esperienza"
+      },
+      "iosInstructions": {
+        "title": "Segui questi passaggi per installare:",
+        "step1": "Tocca il pulsante Condividi",
+        "step2": "Tocca 'Aggiungi a Home'",
+        "step3": "Tocca 'Aggiungi' per confermare",
+        "note": "Troverai ShareSplit sulla tua schermata Home dopo l'installazione"
+      },
+      "installButton": "Installa App"
+    }
+  },
+  "admin": {
+    "dashboard": {
+      "title": "Dashboard",
+      "subtitle": "Gestisci le tue stanze di condivisione spese",
+      "createRoom": "Crea Stanza",
+      "createRoomTitle": "Crea Nuova Stanza",
+      "createRoomDescription": "Crea una nuova stanza per la condivisione delle spese per il tuo gruppo.",
+      "roomName": "Nome della Stanza",
+      "roomNamePlaceholder": "es., Viaggio in Costa Rica, Bollette Appartamento",
+      "creating": "Creazione in corso...",
+      "cancel": "Annulla",
+      "deleteRoom": "Elimina Stanza",
+      "deleteRoomConfirm": "Sei sicuro di voler eliminare \"{{name}}\"? Questa azione non può essere annullata e eliminerà tutti i partecipanti e le spese in questa stanza.",
+      "deleting": "Eliminazione in corso...",
+      "noRooms": {
+        "title": "Nessuna stanza ancora",
+        "description": "Crea la tua prima stanza di condivisione spese per iniziare.",
+        "action": "Crea la Tua Prima Stanza"
+      },
+      "loading": "Caricamento stanze...",
+      "error": "Errore nel caricamento delle stanze. Riprova.",
+      "stats": {
+        "participant": "partecipante",
+        "participants": "partecipanti",
+        "created": "Creata il {{date}}"
+      }
+    },
+    "roomDetail": {
+      "loading": "Caricamento dati della stanza...",
+      "stats": {
+        "groups": "Gruppi",
+        "participants": "Partecipanti",
+        "total": "Totale",
+        "expenses": "Spese",
+        "noExpenses": "Nessuna spesa ancora",
+        "currency": "€"
+      },
+      "actions": {
+        "createGroup": "Crea Gruppo",
+        "addParticipant": "Aggiungi Partecipante"
+      },
+      "group": {
+        "title": "Crea Nuovo Gruppo",
+        "description": "Crea un gruppo per organizzare i partecipanti per i calcoli dei saldi.",
+        "name": "Nome del Gruppo",
+        "namePlaceholder": "es., Coppia A, Coinquilini",
+        "creating": "Creazione in corso...",
+        "cancel": "Annulla",
+        "edit": "Modifica",
+        "done": "Fatto"
+      },
+      "participant": {
+        "title": "Aggiungi Nuovo Partecipante",
+        "description": "Aggiungi un nuovo partecipante a questa stanza.",
+        "name": "Nome del Partecipante",
+        "namePlaceholder": "es., Mario Rossi",
+        "groupSelect": "Assegna a un Gruppo (opzionale)",
+        "noGroup": "Individuale (nessun gruppo)",
+        "adding": "Aggiunta in corso...",
+        "cancel": "Annulla",
+        "tokenStatus": {
+          "used": "Usato",
+          "available": "Disponibile"
+        }
+      },
+      "empty": {
+        "title": "Nessun partecipante ancora",
+        "description": "Aggiungi il tuo primo partecipante per iniziare.",
+        "action": "Aggiungi Primo Partecipante"
+      },
+      "participants": {
+        "individual": "Partecipanti Individuali",
+        "actions": {
+          "copyLink": "Copia link di accesso",
+          "copyToken": "Copia token",
+          "regenerateToken": "Rigenera token",
+          "remove": "Rimuovi partecipante"
+        }
+      },
+      "expenses": {
+        "title": "Spese",
+        "count": "({{count}})",
+        "empty": "Nessuna spesa ancora",
+        "splitTypes": {
+          "by_participants": "Per Persona",
+          "by_groups": "Per Gruppo"
+        },
+        "paidBy": "Pagato da {{name}}",
+        "date": "{{date}}"
+      }
+    }
+  }
+} 

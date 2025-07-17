@@ -1,13 +1,16 @@
 import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { useAuth } from '@/hooks/useAuth'
 import { handleNavigation } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { ArrowLeft } from 'lucide-react'
 
 export default function AdminLogin() {
+  const { t } = useTranslation()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [isSignUp, setIsSignUp] = useState(false)
@@ -33,7 +36,7 @@ export default function AdminLogin() {
         handleNavigation('/admin', navigate)
       }
     } catch {
-      setError('An unexpected error occurred')
+      setError(t('auth.errors.unexpected'))
     } finally {
       setLoading(false)
     }
@@ -46,40 +49,37 @@ export default function AdminLogin() {
           <CardHeader className="text-center pt-8">
             {/* Circular Logo Placeholder */}
             <div className="w-20 h-20 rounded-full bg-primary flex items-center justify-center absolute left-1/2 -translate-x-1/2 -top-10 margin-y-12">
-              <span className="text-primary-foreground font-bold text-2xl ">S</span>
+              <span className="text-primary-foreground font-bold text-2xl">S</span>
             </div>
             <CardTitle className="text-2xl">
-              {isSignUp ? 'Sign Up' : 'Sign In'}
+              {t(isSignUp ? 'auth.signUp' : 'auth.signIn')}
             </CardTitle>
             <CardDescription>
-              {isSignUp 
-                ? 'Sign up to manage your rooms'
-                : 'Sign in to your account'
-              }
+              {t(isSignUp ? 'auth.signUpDescription' : 'auth.signInDescription')}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
+                <Label htmlFor="email">{t('common.email')}</Label>
                 <Input
                   id="email"
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Insert your email"
+                  placeholder={t('auth.emailPlaceholder')}
                   required
                 />
               </div>
               
               <div className="space-y-2">
-                <Label htmlFor="password">Password</Label>
+                <Label htmlFor="password">{t('common.password')}</Label>
                 <Input
                   id="password"
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
+                  placeholder={t('auth.passwordPlaceholder')}
                   required
                 />
               </div>
@@ -95,7 +95,9 @@ export default function AdminLogin() {
                 className="w-full"
                 disabled={loading}
               >
-                {loading ? 'Loading...' : (isSignUp ? 'Create account' : 'Sign In')}
+                {loading 
+                  ? t('common.loading')
+                  : t(isSignUp ? 'auth.signUp' : 'auth.signIn')}
               </Button>
             </form>
 
@@ -105,19 +107,17 @@ export default function AdminLogin() {
                 variant="ghost"
                 onClick={() => setIsSignUp(!isSignUp)}
               >
-                {isSignUp 
-                  ? 'Already have an account? Sign in'
-                  : "Don't have an account? Create one"
-                }
+                {t(isSignUp ? 'auth.alreadyHaveAccount' : 'auth.dontHaveAccount')}
               </Button>
             </div>
 
             <div className="mt-4 text-center">
               <Link 
                 to="/" 
-                className="text-sm text-muted-foreground hover:underline"
+                className="text-sm text-muted-foreground hover:underline inline-flex items-center gap-1"
               >
-                ← Back to Home
+                <ArrowLeft className="h-4 w-4" />
+                {t('common.backToHome')}
               </Link>
             </div>
           </CardContent>

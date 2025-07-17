@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { useAuth } from '@/hooks/useAuth'
 import { useAdminRooms } from '@/hooks/useRoomData'
 import { useAdminRealtimeSync } from '@/hooks/useRealtimeSync'
@@ -21,6 +22,7 @@ interface Room {
 }
 
 export default function AdminDashboard() {
+  const { t } = useTranslation()
   // React Query hooks
   const { user } = useAuth()
   const { data: rooms = [], isLoading: loading, error } = useAdminRooms(user?.id)
@@ -86,7 +88,7 @@ export default function AdminDashboard() {
     return (
       <div className="text-center py-8">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
-        <p className="text-muted-foreground">Loading rooms...</p>
+        <p className="text-muted-foreground">{t('admin.dashboard.loading')}</p>
       </div>
     )
   }
@@ -94,7 +96,7 @@ export default function AdminDashboard() {
   if (error) {
     return (
       <div className="text-center py-8">
-        <p className="text-destructive">Error loading rooms. Please try again.</p>
+        <p className="text-destructive">{t('admin.dashboard.error')}</p>
       </div>
     )
   }
@@ -103,11 +105,11 @@ export default function AdminDashboard() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-                      <div className="flex items-center gap-3 mb-1">
-              <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
-            </div>
+          <div className="flex items-center gap-3 mb-1">
+            <h1 className="text-3xl font-bold tracking-tight">{t('admin.dashboard.title')}</h1>
+          </div>
           <p className="text-muted-foreground">
-            Manage your expense sharing rooms
+            {t('admin.dashboard.subtitle')}
           </p>
         </div>
         
@@ -115,24 +117,24 @@ export default function AdminDashboard() {
           <DialogTrigger asChild>
             <Button>
               <Plus className="mr-2 h-4 w-4" />
-              Create Room
+              {t('admin.dashboard.createRoom')}
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Create New Room</DialogTitle>
+              <DialogTitle>{t('admin.dashboard.createRoomTitle')}</DialogTitle>
               <DialogDescription>
-                Create a new expense sharing room for your group.
+                {t('admin.dashboard.createRoomDescription')}
               </DialogDescription>
             </DialogHeader>
             <form onSubmit={handleCreateSubmit} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="roomName">Room Name</Label>
+                <Label htmlFor="roomName">{t('admin.dashboard.roomName')}</Label>
                 <Input
                   id="roomName"
                   value={newRoomName}
                   onChange={(e) => setNewRoomName(e.target.value)}
-                  placeholder="e.g., Costa Rica Trip, Apartment Bills"
+                  placeholder={t('admin.dashboard.roomNamePlaceholder')}
                   required
                 />
               </div>
@@ -142,10 +144,10 @@ export default function AdminDashboard() {
                   variant="ghost" 
                   onClick={() => setDialogOpen(false)}
                 >
-                  Cancel
+                  {t('admin.dashboard.cancel')}
                 </Button>
                 <Button type="submit" disabled={createRoomMutation.isPending}>
-                  {createRoomMutation.isPending ? 'Creating...' : 'Create Room'}
+                  {createRoomMutation.isPending ? t('admin.dashboard.creating') : t('admin.dashboard.createRoom')}
                 </Button>
               </div>
             </form>
@@ -157,9 +159,9 @@ export default function AdminDashboard() {
       <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Delete Room</DialogTitle>
+            <DialogTitle>{t('admin.dashboard.deleteRoom')}</DialogTitle>
             <DialogDescription>
-              Are you sure you want to delete "{roomToDelete?.name}"? This action cannot be undone and will delete all participants and expenses in this room.
+              {t('admin.dashboard.deleteRoomConfirm', { name: roomToDelete?.name })}
             </DialogDescription>
           </DialogHeader>
           <div className="flex justify-end space-x-2">
@@ -171,14 +173,14 @@ export default function AdminDashboard() {
                 setRoomToDelete(null)
               }}
             >
-              Cancel
+              {t('admin.dashboard.cancel')}
             </Button>
             <Button 
               variant="destructive" 
               onClick={deleteRoom}
               disabled={deleteRoomMutation.isPending}
             >
-              {deleteRoomMutation.isPending ? 'Deleting...' : 'Delete Room'}
+              {deleteRoomMutation.isPending ? t('admin.dashboard.deleting') : t('admin.dashboard.deleteRoom')}
             </Button>
           </div>
         </DialogContent>
@@ -188,13 +190,13 @@ export default function AdminDashboard() {
         <Card>
           <CardContent className="py-8 text-center">
             <Users className="mx-auto h-12 w-12 text-muted-foreground mb-4" />
-            <h3 className="text-lg font-semibold mb-2">No rooms yet</h3>
+            <h3 className="text-lg font-semibold mb-2">{t('admin.dashboard.noRooms.title')}</h3>
             <p className="text-muted-foreground mb-4">
-              Create your first expense sharing room to get started.
+              {t('admin.dashboard.noRooms.description')}
             </p>
             <Button onClick={() => setDialogOpen(true)}>
               <Plus className="mr-2 h-4 w-4" />
-              Create Your First Room
+              {t('admin.dashboard.noRooms.action')}
             </Button>
           </CardContent>
         </Card>
@@ -211,7 +213,9 @@ export default function AdminDashboard() {
                   <div className="flex-1 min-w-0">
                     <CardTitle className="text-lg truncate">{room.name}</CardTitle>
                     <CardDescription>
-                      Created {new Date(room.created_at).toLocaleDateString()}
+                      {t('admin.dashboard.stats.created', { 
+                        date: new Date(room.created_at).toLocaleDateString() 
+                      })}
                     </CardDescription>
                   </div>
                   <Button
@@ -228,7 +232,11 @@ export default function AdminDashboard() {
                 <div className="flex items-center justify-between text-sm">
                   <div className="flex items-center">
                     <Users className="mr-1 h-4 w-4 text-muted-foreground" />
-                    <span>{room.participant_count} {room.participant_count === 1 ? 'participant' : 'participants'}</span>
+                    <span>
+                      {room.participant_count} {room.participant_count === 1 
+                        ? t('admin.dashboard.stats.participant') 
+                        : t('admin.dashboard.stats.participants')}
+                    </span>
                   </div>
                   <div className="flex items-center">
                     <Coins className="mr-1 h-4 w-4 text-muted-foreground" />

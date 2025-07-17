@@ -1,0 +1,242 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "validating": "Validating access code...",
+    "join": "Join",
+    "enterRoom": "Enter Room",
+    "entering": "Entering...",
+    "email": "Email",
+    "password": "Password",
+    "signOut": "Sign Out",
+    "cancel": "Cancel",
+    "create": "Create",
+    "delete": "Delete",
+    "close": "Close",
+    "language": "Language",
+    "loggedInAs": "Logged in as {{email}}",
+    "backToHome": "Back to Home"
+  },
+  "header": {
+    "backToHome": "Back to Home",
+    "participant": "{{name}}",
+    "logoutTooltip": "Sign out",
+    "logoutAriaLabel": "Sign out of your account",
+    "switchToItalian": "Switch to Italian",
+    "switchToEnglish": "Switch to English"
+  },
+  "welcome": {
+    "title": "Welcome, {{name}}!",
+    "aboutToJoin": "You're about to join {{roomName}}",
+    "features": {
+      "title": "Once you enter the room, you'll be able to:",
+      "addExpenses": "Add your expenses",
+      "seeSpending": "See the group's total spending",
+      "trackBalances": "Track who owes what",
+      "realTime": "Get real-time updates"
+    }
+  },
+  "participant": {
+    "errors": {
+      "validateAccess": "Failed to validate access link",
+      "tokenUsed": "This access link has already been used",
+      "activateAccess": "Failed to activate access link",
+      "enterRoom": "Failed to enter room",
+      "accessError": "Access Error",
+      "tokenUsedTitle": "Link Already Used",
+      "tokenUsedDescription": "Access links can only be used once for security. Please contact the person who shared this link for a new one."
+    },
+    "invalidAccess": {
+      "title": "Invalid Link",
+      "description": "This access link is not valid",
+      "contactAdmin": "Please contact the person who shared this link for assistance."
+    },
+    "room": {
+      "notFound": "Room not found",
+      "totalExpenses": "Total Expenses",
+      "balance": "Your {{type}}Balance",
+      "group": "Group ",
+      "balanceSummary": "Balance Summary",
+      "yourGroup": "Your Group",
+      "entityType": {
+        "group": "Group",
+        "individual": "Individual"
+      },
+      "spent": "Spent",
+      "fairShare": "Fair share",
+      "members": "Members",
+      "owed": "owed",
+      "owes": "owes",
+      "recentExpenses": "Recent Expenses ({{count}})",
+      "noExpenses": "No expenses yet",
+      "splitTypes": {
+        "by_participants": "Per Person",
+        "by_groups": "Per Group"
+      },
+      "editExpense": "Edit Expense",
+      "editExpenseDescription": "Update the details of your expense.",
+      "description": "Description",
+      "descriptionPlaceholder": "Enter expense description",
+      "amount": "Amount",
+      "splitMethod": "Split Method",
+      "deleteConfirm": "Are you sure you want to delete this expense?",
+      "updating": "Updating...",
+      "update": "Update",
+      "addExpense": "Add Expense",
+      "addExpenseDescription": "Enter the details of your expense.",
+      "adding": "Adding...",
+      "add": "Add Expense"
+    }
+  },
+  "joinRoom": {
+    "title": "Join a Room",
+    "accessCode": "Access Code",
+    "accessCodePlaceholder": "Enter your access code",
+    "joinButton": "Join Room"
+  },
+  "recentRooms": {
+    "title": "Recently Joined Rooms",
+    "joinedAs": "Joined as {{name}}"
+  },
+  "createRoom": {
+    "cta": "Signup or login to create your rooms"
+  },
+  "home": {
+    "createRoom": "Create a Room",
+    "roomName": "Room Name",
+    "roomNamePlaceholder": "Enter room name"
+  },
+  "auth": {
+    "signIn": "Sign In",
+    "signUp": "Sign Up",
+    "signInDescription": "Welcome back! Sign in to your account",
+    "signUpDescription": "Create an account to manage your rooms",
+    "emailPlaceholder": "Enter your email",
+    "passwordPlaceholder": "Enter your password",
+    "alreadyHaveAccount": "Already have an account? Sign in",
+    "dontHaveAccount": "Don't have an account? Sign up",
+    "errors": {
+      "unexpected": "An unexpected error occurred. Please try again."
+    }
+  },
+  "room": {
+    "create": {
+      "title": "Create Room",
+      "description": "Create a new room to start tracking expenses",
+      "creating": "Creating..."
+    },
+    "delete": {
+      "title": "Delete Room",
+      "description": "Are you sure you want to delete {{roomName}}? This action cannot be undone.",
+      "deleting": "Deleting..."
+    }
+  },
+  "pwa": {
+    "install": {
+      "title": "Install ShareSplit",
+      "description": {
+        "ios": "Install ShareSplit on your iPhone for the best experience",
+        "other": "Install ShareSplit on your device for the best experience"
+      },
+      "iosInstructions": {
+        "title": "Follow these steps to install:",
+        "step1": "Tap the Share button",
+        "step2": "Tap 'Add to Home Screen'",
+        "step3": "Tap 'Add' to confirm",
+        "note": "You can find ShareSplit on your home screen after installation"
+      },
+      "installButton": "Install App"
+    }
+  },
+  "admin": {
+    "dashboard": {
+      "title": "Dashboard",
+      "subtitle": "Manage your expense sharing rooms",
+      "createRoom": "Create Room",
+      "createRoomTitle": "Create New Room",
+      "createRoomDescription": "Create a new expense sharing room for your group.",
+      "roomName": "Room Name",
+      "roomNamePlaceholder": "e.g., Costa Rica Trip, Apartment Bills",
+      "creating": "Creating...",
+      "cancel": "Cancel",
+      "deleteRoom": "Delete Room",
+      "deleteRoomConfirm": "Are you sure you want to delete \"{{name}}\"? This action cannot be undone and will delete all participants and expenses in this room.",
+      "deleting": "Deleting...",
+      "noRooms": {
+        "title": "No rooms yet",
+        "description": "Create your first expense sharing room to get started.",
+        "action": "Create Your First Room"
+      },
+      "loading": "Loading rooms...",
+      "error": "Error loading rooms. Please try again.",
+      "stats": {
+        "participant": "participant",
+        "participants": "participants",
+        "created": "Created {{date}}"
+      }
+    },
+    "roomDetail": {
+      "loading": "Loading room data...",
+      "stats": {
+        "groups": "Groups",
+        "participants": "Participants",
+        "total": "Total",
+        "expenses": "Expenses",
+        "noExpenses": "No expenses yet",
+        "currency": "$"
+      },
+      "actions": {
+        "createGroup": "Create Group",
+        "addParticipant": "Add Participant"
+      },
+      "group": {
+        "title": "Create New Group",
+        "description": "Create a group to organize participants for balance calculations.",
+        "name": "Group Name",
+        "namePlaceholder": "e.g., Couple A, Roommates",
+        "creating": "Creating...",
+        "cancel": "Cancel",
+        "edit": "Edit",
+        "done": "Done"
+      },
+      "participant": {
+        "title": "Add New Participant",
+        "description": "Add a new participant to this room.",
+        "name": "Participant Name",
+        "namePlaceholder": "e.g., John Doe",
+        "groupSelect": "Assign to Group (optional)",
+        "noGroup": "Individual (no group)",
+        "adding": "Adding...",
+        "cancel": "Cancel",
+        "tokenStatus": {
+          "used": "Used",
+          "available": "Available"
+        }
+      },
+      "empty": {
+        "title": "No participants yet",
+        "description": "Add your first participant to get started.",
+        "action": "Add First Participant"
+      },
+      "participants": {
+        "individual": "Individual Participants",
+        "actions": {
+          "copyLink": "Copy access link",
+          "copyToken": "Copy token",
+          "regenerateToken": "Regenerate token",
+          "remove": "Remove participant"
+        }
+      },
+      "expenses": {
+        "title": "Expenses",
+        "count": "({{count}})",
+        "empty": "No expenses yet",
+        "splitTypes": {
+          "by_participants": "Per Person",
+          "by_groups": "Per Group"
+        },
+        "paidBy": "Paid by {{name}}",
+        "date": "{{date}}"
+      }
+    }
+  }
+} 

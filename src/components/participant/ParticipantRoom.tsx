@@ -13,11 +13,13 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Header } from '@/components/ui/header'
 import { Plus, Coins, Users, Edit2 } from 'lucide-react'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import { useTranslation } from 'react-i18next'
 
 export default function ParticipantRoom() {
   // Get participant context
   const { participantId, roomId, participantName, accessToken, clearParticipant, addAccessedRoom } = useParticipant()
   const navigate = useNavigate()
+  const { t } = useTranslation()
 
   // All hooks called unconditionally at the top
   const roomQuery = useParticipantRoom(roomId ?? undefined)
@@ -208,7 +210,7 @@ export default function ParticipantRoom() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
-          <p className="text-muted-foreground">Loading...</p>
+          <p className="text-muted-foreground">{t('common.loading')}</p>
         </div>
       </div>
     )
@@ -217,9 +219,9 @@ export default function ParticipantRoom() {
   if (!room || !groupBalanceData) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
-        <p className="text-muted-foreground">Room not found</p>
+        <p className="text-muted-foreground">{t('participant.room.notFound')}</p>
         <Button onClick={async () => { await clearParticipant(); navigate('/') }}>
-          Back
+          {t('common.backToHome')}
         </Button>
       </div>
     )
@@ -249,7 +251,7 @@ export default function ParticipantRoom() {
               <div className="rounded-lg p-2 flex flex-col items-center">
                 <div className="flex items-center mb-1">
                   <Coins className="h-4 w-4 text-muted-foreground" />
-                  <span className="text-xs font-medium ml-1">Total Expenses</span>
+                  <span className="text-xs font-medium ml-1">{t('participant.room.totalExpenses')}</span>
                 </div>
                 <div className="text-3xl font-bold text-primary">
                   {formatCurrency(totalRoomExpenses)}
@@ -263,13 +265,12 @@ export default function ParticipantRoom() {
                 <div className="flex items-center mb-1">
                   <Users className="h-4 w-4 text-muted-foreground" />
                   <span className="text-xs font-medium ml-1">
-                    Your {myBalance.entityType === 'group' ? 'Group' : ''} Balance
+                    {t('participant.room.balance', { type: myBalance.entityType === 'group' ? t('participant.room.group') : '' })}
                   </span>
                 </div>
                 <div className={`text-3xl font-bold ${myBalance.balance >= 0 ? 'text-accent-foreground' : 'text-destructive'}`}>
                   {myBalance.balance >= 0 ? '+' : ''}{formatCurrency(myBalance.balance)}
                 </div>
-                
               </div>
             </div>
           </div>
@@ -279,7 +280,7 @@ export default function ParticipantRoom() {
         {entityExpenses.length > 1 && (
           <Card>
             <CardHeader>
-              <CardTitle className="text-center">Balance Summary</CardTitle>
+              <CardTitle className="text-center">{t('participant.room.balanceSummary')}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               {entityExpenses.map((entity) => {
@@ -305,17 +306,17 @@ export default function ParticipantRoom() {
                               : 'bg-secondary'
                           }`}>
                           {entity.entity_type === 'group' && groupBalanceData.participant_group_id && entity.entity_id === `group_${groupBalanceData.participant_group_id}`
-                            ? 'Your Group'
-                            : entity.entity_type}
+                            ? t('participant.room.yourGroup')
+                            : t(`participant.room.entityType.${entity.entity_type}`)}
                         </span>
                       </div>
                       <p className="text-sm text-muted-foreground">
-                        Spent: <strong>{formatCurrency(totalSpent)}</strong> • 
-                        Fair share: <strong>{formatCurrency(totalFairShare)}</strong>
+                        {t('participant.room.spent')}: <strong>{formatCurrency(totalSpent)}</strong> • 
+                        {t('participant.room.fairShare')}: <strong>{formatCurrency(totalFairShare)}</strong>
                       </p>
                       {entity.entity_type === 'group' && entity.member_names.length > 1 && (
                         <p className="text-[10px] text-muted-foreground">
-                          Members: {entity.member_names.join(', ')} ({entity.member_count})
+                          {t('participant.room.members')}: {entity.member_names.join(', ')} ({entity.member_count})
                         </p>
                       )}
                     </div>
@@ -324,36 +325,37 @@ export default function ParticipantRoom() {
                         {balance >= 0 ? '+' : ''}{formatCurrency(balance)}
                       </div>
                       <div className="text-xs">
-                        {balance >= 0 ? 'owed' : 'owes'}
-                              </div>
-                              
-      </div>
-    </div>
-  )
-})}
+                        {t(`participant.room.${balance >= 0 ? 'owed' : 'owes'}`)}
+                      </div>
+                    </div>
+                  </div>
+                )
+              })}
             </CardContent>
           </Card>
         )}
 
         {/* Expenses List */}
         <div className="container mx-auto px-2 pt-2">
-            <div className="text-center text-bold font-medium">Recent Expenses ({expenses.length})</div>
+            <div className="text-center text-bold font-medium">
+              {t('participant.room.recentExpenses', { count: expenses.length })}
+            </div>
           
             {expenses.length === 0 ? (
-              <p className="text-muted-foreground text-center py-4">No expenses yet</p>
+              <p className="text-muted-foreground text-center py-4">{t('participant.room.noExpenses')}</p>
             ) : (
               <div className="space-y-1">
                 {expenses.map((expense, idx) => (
                   <div key={expense.id}>
                     <div className="flex items-center justify-between py-1">
                       <div>
-                      <p className="text-xs text-muted-foreground">
+                        <p className="text-xs text-muted-foreground">
                           {new Date(expense.created_at).toLocaleDateString()}
                         </p>
                         <div className="flex items-center gap-2">
-                          <h3 className=" text-base">{expense.description}</h3>
+                          <h3 className="text-base">{expense.description}</h3>
                           <span className="text-xs px-1 py-0.5 bg-secondary text-secondary-foreground">
-                            {expense.split_type === 'by_participants' ? 'Per Person' : 'Per Group'}
+                            {t(`participant.room.splitTypes.${expense.split_type === 'by_participants' ? 'by_participants' : 'by_groups'}`)}
                           </span>
                         </div>
                         <p className="text-xs text-muted-foreground">
@@ -361,18 +363,18 @@ export default function ParticipantRoom() {
                         </p>
                       </div>
                       <div className="flex items-center gap-2">
-                      {expense.paid_by_participant_id === participantId && (
+                        {expense.paid_by_participant_id === participantId && (
                           <Button
                             variant="ghost"
                             size="sm"
                             className="h-4 w-4 p-0"
                             onClick={() => startEdit(expense)}
+                            aria-label={t('participant.room.editExpense')}
                           >
                             <Edit2 className="h-4 w-4" />
                           </Button>
                         )}
                         <span className="font-bold text-lg">{formatCurrency(expense.amount)}</span>
-                        
                       </div>
                     </div>
                     {idx < expenses.length - 1 && <hr className="border-t border-secondary" />}
@@ -380,7 +382,6 @@ export default function ParticipantRoom() {
                 ))}
               </div>
             )}
-         
         </div>
 
         {/* Edit Dialog */}
@@ -395,21 +396,21 @@ export default function ParticipantRoom() {
         >
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Edit Expense</DialogTitle>
-              <DialogDescription>Update the details of your expense.</DialogDescription>
+              <DialogTitle>{t('participant.room.editExpense')}</DialogTitle>
+              <DialogDescription>{t('participant.room.editExpenseDescription')}</DialogDescription>
             </DialogHeader>
             <div className="space-y-4">
               <div>
-                <Label htmlFor="edit-description" className="mb-2">Description</Label>
+                <Label htmlFor="edit-description" className="mb-2">{t('participant.room.description')}</Label>
                 <Input
                   id="edit-description"
                   value={editDescription}
                   onChange={(e) => setEditDescription(e.target.value)}
-                  placeholder="Enter expense description"
+                  placeholder={t('participant.room.descriptionPlaceholder')}
                 />
               </div>
               <div>
-                <Label htmlFor="edit-amount"  className="mb-2">Amount</Label>
+                <Label htmlFor="edit-amount" className="mb-2">{t('participant.room.amount')}</Label>
                 <Input
                   id="edit-amount"
                   type="number"
@@ -420,14 +421,14 @@ export default function ParticipantRoom() {
                 />
               </div>
               <div>
-                <Label>Split Method</Label>
+                <Label>{t('participant.room.splitMethod')}</Label>
                 <ToggleGroup
                   type="single"
                   value={editSplitType}
                   onValueChange={(value) => value && setEditSplitType(value as 'by_groups' | 'by_participants')}
                   className="mt-2 grid w-full grid-cols-2"
                 >
-                  <ToggleGroupItem value="by_groups" aria-label="Per Group" className="border border-muted-accent">
+                  <ToggleGroupItem value="by_groups" aria-label={t('participant.room.splitTypes.by_groups')} className="border border-muted-accent">
                     {editSplitType === 'by_groups' && (
                       <span className="inline-block mr-1 align-middle">
                         <svg width="16" height="16" fill="none" viewBox="0 0 16 16">
@@ -435,9 +436,9 @@ export default function ParticipantRoom() {
                         </svg>
                       </span>
                     )}
-                    Per Group
+                    {t('participant.room.splitTypes.by_groups')}
                   </ToggleGroupItem>
-                  <ToggleGroupItem value="by_participants" aria-label="Per Person" className="border border-muted-accent">
+                  <ToggleGroupItem value="by_participants" aria-label={t('participant.room.splitTypes.by_participants')} className="border border-muted-accent">
                     {editSplitType === 'by_participants' && (
                       <span className="inline-block mr-1 align-middle">
                         <svg width="16" height="16" fill="none" viewBox="0 0 16 16">
@@ -445,7 +446,7 @@ export default function ParticipantRoom() {
                         </svg>
                       </span>
                     )}
-                    Per Person
+                    {t('participant.room.splitTypes.by_participants')}
                   </ToggleGroupItem>
                 </ToggleGroup>
               </div>
@@ -453,13 +454,13 @@ export default function ParticipantRoom() {
                 <Button
                   variant="destructive"
                   onClick={() => {
-                    if (editingId && confirm('Are you sure you want to delete this expense?')) {
+                    if (editingId && confirm(t('participant.room.deleteConfirm'))) {
                       deleteExpense(editingId)
                       setEditDialogOpen(false)
                     }
                   }}
                 >
-                  Delete
+                  {t('common.delete')}
                 </Button>
                 <div className="flex space-x-2">
                   <Button 
@@ -469,10 +470,10 @@ export default function ParticipantRoom() {
                       setEditDialogOpen(false)
                     }}
                   >
-                    Cancel
+                    {t('common.cancel')}
                   </Button>
                   <Button onClick={editExpense} disabled={updateMutation.isPending}>
-                    {updateMutation.isPending ? 'Updating...' : 'Update'}
+                    {updateMutation.isPending ? t('participant.room.updating') : t('participant.room.update')}
                   </Button>
                 </div>
               </div>
@@ -496,26 +497,26 @@ export default function ParticipantRoom() {
             <DialogTrigger asChild>
               <Button size="lg" className="w-full">
                 <Plus className="mr-2 h-5 w-5" />
-                Add Expense
+                {t('participant.room.addExpense')}
               </Button>
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Add New Expense</DialogTitle>
-                <DialogDescription>Enter the details of your expense.</DialogDescription>
+                <DialogTitle>{t('participant.room.addExpense')}</DialogTitle>
+                <DialogDescription>{t('participant.room.addExpenseDescription')}</DialogDescription>
               </DialogHeader>
               <div className="space-y-4">
                 <div>
-                  <Label htmlFor="description" className="mb-2">Description</Label>
+                  <Label htmlFor="description" className="mb-2">{t('participant.room.description')}</Label>
                   <Input
                     id="description"
                     value={newDescription}
                     onChange={(e) => setNewDescription(e.target.value)}
-                    placeholder="Enter expense description"
+                    placeholder={t('participant.room.descriptionPlaceholder')}
                   />
                 </div>
                 <div>
-                  <Label htmlFor="amount" className="mb-2">Amount</Label>
+                  <Label htmlFor="amount" className="mb-2">{t('participant.room.amount')}</Label>
                   <Input
                     id="amount"
                     type="number"
@@ -526,33 +527,33 @@ export default function ParticipantRoom() {
                   />
                 </div>
                 <div>
-                  <Label>Split Method</Label>
+                  <Label>{t('participant.room.splitMethod')}</Label>
                   <ToggleGroup
                     type="single"
                     value={newSplitType}
                     onValueChange={(value) => value && setNewSplitType(value as 'by_groups' | 'by_participants')}
                     className="mt-2 grid w-full grid-cols-2"
                   >
-                     <ToggleGroupItem value="by_groups" aria-label="Per Group" className="border border-muted-accent">
-                    {newSplitType === 'by_groups' && (
-                      <span className="inline-block mr-1 align-middle">
-                        <svg width="16" height="16" fill="none" viewBox="0 0 16 16">
-                          <path d="M4 8.5l3 3 5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                        </svg>
-                      </span>
-                    )}
-                    Per Group
-                  </ToggleGroupItem>
-                  <ToggleGroupItem value="by_participants" aria-label="Per Person" className="border border-muted-accent">
-                    {newSplitType === 'by_participants' && (
-                      <span className="inline-block mr-1 align-middle">
-                        <svg width="16" height="16" fill="none" viewBox="0 0 16 16">
-                          <path d="M4 8.5l3 3 5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                        </svg>
-                      </span>
-                    )}
-                    Per Person
-                  </ToggleGroupItem>
+                    <ToggleGroupItem value="by_groups" aria-label={t('participant.room.splitTypes.by_groups')} className="border border-muted-accent">
+                      {newSplitType === 'by_groups' && (
+                        <span className="inline-block mr-1 align-middle">
+                          <svg width="16" height="16" fill="none" viewBox="0 0 16 16">
+                            <path d="M4 8.5l3 3 5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          </svg>
+                        </span>
+                      )}
+                      {t('participant.room.splitTypes.by_groups')}
+                    </ToggleGroupItem>
+                    <ToggleGroupItem value="by_participants" aria-label={t('participant.room.splitTypes.by_participants')} className="border border-muted-accent">
+                      {newSplitType === 'by_participants' && (
+                        <span className="inline-block mr-1 align-middle">
+                          <svg width="16" height="16" fill="none" viewBox="0 0 16 16">
+                            <path d="M4 8.5l3 3 5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                          </svg>
+                        </span>
+                      )}
+                      {t('participant.room.splitTypes.by_participants')}
+                    </ToggleGroupItem>
                   </ToggleGroup>
                 </div>
                 <div className="flex justify-end space-x-2">
@@ -563,10 +564,10 @@ export default function ParticipantRoom() {
                       setDialogOpen(false)
                     }}
                   >
-                    Cancel
+                    {t('common.cancel')}
                   </Button>
                   <Button onClick={addExpense} disabled={addMutation.isPending}>
-                    {addMutation.isPending ? 'Adding...' : 'Add Expense'}
+                    {addMutation.isPending ? t('participant.room.adding') : t('participant.room.add')}
                   </Button>
                 </div>
               </div>
@@ -574,7 +575,6 @@ export default function ParticipantRoom() {
           </Dialog>
         </div>
       </div>
-      
     </div>
   )
 } 

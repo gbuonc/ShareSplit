@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { useLanguage } from "@/hooks/useLanguage";
 import { useParticipant } from "@/contexts/ParticipantContext";
 import { useAuth } from "@/hooks/useAuth";
 import { useAdminRooms } from "@/hooks/useRoomData";
@@ -38,6 +40,7 @@ import {
   X,
   Loader2,
   ArrowRight,
+  LogOut,
 } from "lucide-react";
 import { IOSShareIcon, IOSAddToHomeIcon } from "@/components/ui/ios-icons";
 import { canInstallPWA } from "@/lib/utils";
@@ -73,6 +76,8 @@ interface ValidatedParticipant {
 }
 
 export default function HomePage() {
+  const { t } = useTranslation();
+  const { currentLanguage, setLanguage } = useLanguage();
   const navigate = useNavigate();
   const { user, signIn, signUp, signOut } = useAuth();
   const {
@@ -341,7 +346,7 @@ export default function HomePage() {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
-          <p className="text-muted-foreground">Loading...</p>
+          <p className="text-muted-foreground">{t('common.loading')}</p>
         </div>
       </div>
     );
@@ -459,24 +464,43 @@ export default function HomePage() {
           </div>
         </div>
 
+        {/* Language Selection */}
+        <div className="flex items-center justify-end gap-4 text-sm">
+          <button
+            onClick={() => setLanguage('en')}
+            className={`hover:text-primary transition-colors ${currentLanguage === 'en' ? 'text-primary font-medium' : 'text-muted-foreground'}`}
+            aria-label={t('header.switchToEnglish')}
+          >
+            EN
+          </button>
+          <span className="text-muted-foreground">|</span>
+          <button
+            onClick={() => setLanguage('it')}
+            className={`hover:text-primary transition-colors ${currentLanguage === 'it' ? 'text-primary font-medium' : 'text-muted-foreground'}`}
+            aria-label={t('header.switchToItalian')}
+          >
+            IT
+          </button>
+        </div>
+
         {validatedParticipant ? (
           // Welcome Card for validated participant
           <Card className="w-full max-w-md mx-auto">
             <CardHeader className="text-center">
-              <CardTitle>Welcome, {validatedParticipant.name}!</CardTitle>
+              <CardTitle>{t('welcome.title', { name: validatedParticipant.name })}</CardTitle>
               <CardDescription>
-                You're about to join {validatedParticipant.roomName}
+                {t('welcome.aboutToJoin', { roomName: validatedParticipant.roomName })}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <p className="text-sm text-muted-foreground">
-                Once you enter the room, you'll be able to:
+                {t('welcome.features.title')}
               </p>
               <ul className="text-sm text-muted-foreground list-disc list-inside space-y-2">
-                <li>Add your expenses</li>
-                <li>See the group's total spending</li>
-                <li>Track who owes what</li>
-                <li>Get real-time updates</li>
+                <li>{t('welcome.features.addExpenses')}</li>
+                <li>{t('welcome.features.seeSpending')}</li>
+                <li>{t('welcome.features.trackBalances')}</li>
+                <li>{t('welcome.features.realTime')}</li>
               </ul>
               <Button
                 className="w-full"
@@ -486,11 +510,11 @@ export default function HomePage() {
                 {isEntering ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Entering...
+                    {t('common.entering')}
                   </>
                 ) : (
                   <>
-                    Enter Room
+                    {t('common.enterRoom')}
                     <ArrowRight className="ml-2 h-4 w-4" />
                   </>
                 )}
@@ -506,25 +530,25 @@ export default function HomePage() {
           // Join Room Card
           <Card className="w-full max-w-xl mx-auto">
             <CardHeader>
-              <CardTitle>Join a Room</CardTitle>
+              <CardTitle>{t('joinRoom.title')}</CardTitle>
             </CardHeader>
             <CardContent>
               {isValidating ? (
                 <div className="text-center py-4">
                   <Loader2 className="h-8 w-8 animate-spin mx-auto mb-4" />
                   <p className="text-muted-foreground">
-                    Validating access code...
+                    {t('common.validating')}
                   </p>
                 </div>
               ) : (
                 <form onSubmit={handleJoinRoom} className="space-y-4">
                   <div className="space-y-2">
-                    <Label htmlFor="code">Access Code</Label>
+                    <Label htmlFor="code">{t('joinRoom.accessCode')}</Label>
                     <Input
                       id="code"
                       value={code}
                       onChange={(e) => setCode(e.target.value)}
-                      placeholder="Enter your access code"
+                      placeholder={t('joinRoom.accessCodePlaceholder')}
                     />
                   </div>
                   {(codeError || validationError) && (
@@ -533,8 +557,8 @@ export default function HomePage() {
                     </p>
                   )}
                   <div className="flex justify-center">
-                    <Button type="submit" className="">
-                      Join Room
+                    <Button type="submit">
+                      {t('joinRoom.joinButton')}
                     </Button>
                   </div>
                 </form>
@@ -553,7 +577,7 @@ export default function HomePage() {
                   data-slot="card-title"
                   className="leading-none font-semibold"
                 >
-                  Recently Joined Rooms
+                  {t('recentRooms.title')}
                 </div>
               </div>
               <div data-slot="card-content" className="grid gap-2">
@@ -562,9 +586,13 @@ export default function HomePage() {
                   <div className="flex items-center justify-between">
                     <div>
                       <div className="font-medium">{room.roomName}</div>
-                      <div className="text-muted-foreground text-xs">Joined as <strong>{room.participantName}</strong></div> 
+                      <div className="text-muted-foreground text-xs">
+                        {t('recentRooms.joinedAs', { name: room.participantName })}
+                      </div> 
                     </div>
-                  <Button variant="ghost" onClick={() => handleAccessRoom(room)}>Join</Button>
+                  <Button variant="ghost" onClick={() => handleAccessRoom(room)}>
+                    {t('common.join')}
+                  </Button>
                   </div>
                 </div>
                 ))}
@@ -578,10 +606,10 @@ export default function HomePage() {
           <footer className="fixed bottom-0 left-0 w-full bg-white border-t z-50">
             <div className="flex flex-col md:flex-row items-center justify-between px-4 py-3 max-w-2xl mx-auto gap-2">
               <span className="text-sm">
-                Signup or login to create your rooms
+                {t('createRoom.cta')}
               </span>
               <Button onClick={handleCreateRoom} variant="secondary">
-                Create a Room
+                {t('home.createRoom')}
               </Button>
             </div>
           </footer>
@@ -591,14 +619,17 @@ export default function HomePage() {
         {user && adminRooms && adminRooms.length > 0 && (
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle className="">welcome {user.email}</CardTitle>
-              <Button
-                variant="link"
+              <CardTitle className="text-lg">
+                {t('common.loggedInAs', { email: user.email })}
+              </CardTitle>
+              <Button 
+                variant="ghost" 
                 size="sm"
                 onClick={() => signOut()}
                 className="text-muted-foreground hover:text-foreground"
               >
-                Logout
+                <LogOut className="h-4 w-4 mr-2" />
+                {t('common.signOut')}
               </Button>
             </CardHeader>
             <CardContent>
@@ -633,13 +664,12 @@ export default function HomePage() {
                   </div>
                 ))}
                 {/* Create Room CTA */}
-
                 <Button
                   onClick={handleCreateRoom}
                   variant="secondary"
                   className=""
                 >
-                  Create a new Room
+                  {t('home.createRoom')}
                 </Button>
               </div>
             </CardContent>
@@ -651,35 +681,33 @@ export default function HomePage() {
           <DialogContent>
             <DialogHeader>
               <DialogTitle>
-                {isSignUp ? "Create Account" : "Sign In"}
+                {t(isSignUp ? 'auth.signUp' : 'auth.signIn')}
               </DialogTitle>
               <DialogDescription>
-                {isSignUp
-                  ? "Create an account to manage your expense sharing rooms"
-                  : "Sign in to create and manage rooms"}
+                {t(isSignUp ? 'auth.signUpDescription' : 'auth.signInDescription')}
               </DialogDescription>
             </DialogHeader>
             <form onSubmit={handleAuthSubmit} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
+                <Label htmlFor="email">{t('common.email')}</Label>
                 <Input
                   id="email"
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="your@email.com"
+                  placeholder={t('auth.emailPlaceholder')}
                   required
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="password">Password</Label>
+                <Label htmlFor="password">{t('common.password')}</Label>
                 <Input
                   id="password"
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
+                  placeholder={t('auth.passwordPlaceholder')}
                   required
                 />
               </div>
@@ -691,19 +719,15 @@ export default function HomePage() {
               <div className="flex flex-col gap-2">
                 <Button type="submit" disabled={authLoading}>
                   {authLoading
-                    ? "Loading..."
-                    : isSignUp
-                    ? "Create Account"
-                    : "Sign In"}
+                    ? t('common.loading')
+                    : t(isSignUp ? 'auth.signUp' : 'auth.signIn')}
                 </Button>
                 <Button
                   type="button"
                   variant="ghost"
                   onClick={() => setIsSignUp(!isSignUp)}
                 >
-                  {isSignUp
-                    ? "Already have an account? Sign in"
-                    : "Don't have an account? Create one"}
+                  {t(isSignUp ? 'auth.alreadyHaveAccount' : 'auth.dontHaveAccount')}
                 </Button>
               </div>
             </form>
@@ -717,19 +741,19 @@ export default function HomePage() {
         >
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Create New Room</DialogTitle>
+              <DialogTitle>{t('room.create.title')}</DialogTitle>
               <DialogDescription>
-                Create a new expense sharing room for your group.
+                {t('room.create.description')}
               </DialogDescription>
             </DialogHeader>
             <form onSubmit={handleCreateRoomSubmit} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="roomName">Room Name</Label>
+                <Label htmlFor="roomName">{t('home.roomName')}</Label>
                 <Input
                   id="roomName"
                   value={newRoomName}
                   onChange={(e) => setNewRoomName(e.target.value)}
-                  placeholder="e.g., Costa Rica Trip, Apartment Bills"
+                  placeholder={t('home.roomNamePlaceholder')}
                   required
                 />
               </div>
@@ -739,10 +763,12 @@ export default function HomePage() {
                   variant="ghost"
                   onClick={() => setCreateRoomDialogOpen(false)}
                 >
-                  Cancel
+                  {t('common.cancel')}
                 </Button>
                 <Button type="submit" disabled={createRoomMutation.isPending}>
-                  {createRoomMutation.isPending ? "Creating..." : "Create Room"}
+                  {createRoomMutation.isPending 
+                    ? t('room.create.creating')
+                    : t('common.create')}
                 </Button>
               </div>
             </form>
@@ -753,11 +779,9 @@ export default function HomePage() {
         <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Delete Room</DialogTitle>
+              <DialogTitle>{t('room.delete.title')}</DialogTitle>
               <DialogDescription>
-                Are you sure you want to delete "{roomToDelete?.name}"? This
-                action cannot be undone and will delete all participants and
-                expenses in this room.
+                {t('room.delete.description', { roomName: roomToDelete?.name })}
               </DialogDescription>
             </DialogHeader>
             <div className="flex justify-end space-x-2">
@@ -769,14 +793,16 @@ export default function HomePage() {
                   setRoomToDelete(null);
                 }}
               >
-                Cancel
+                {t('common.cancel')}
               </Button>
               <Button
                 variant="destructive"
                 onClick={deleteRoom}
                 disabled={deleteRoomMutation.isPending}
               >
-                {deleteRoomMutation.isPending ? "Deleting..." : "Delete Room"}
+                {deleteRoomMutation.isPending 
+                  ? t('room.delete.deleting')
+                  : t('common.delete')}
               </Button>
             </div>
           </DialogContent>
@@ -786,42 +812,40 @@ export default function HomePage() {
         <Drawer open={drawerOpen} onOpenChange={handleDrawerClose}>
           <DrawerContent className="">
             <DrawerHeader className="relative">
-              <DrawerTitle>Install ShareSplit</DrawerTitle>
+              <DrawerTitle>{t('pwa.install.title')}</DrawerTitle>
               <DrawerDescription>
-                {isIOS
-                  ? "Add ShareSplit to your Home Screen for quick access"
-                  : "Install ShareSplit as an app for quick access"}
+                {t(`pwa.install.description.${isIOS ? 'ios' : 'other'}`)}
               </DrawerDescription>
               <DrawerClose className="absolute right-2 top-[-18px]">
                 <X className="h-4 w-4" />
-                <span className="sr-only">Close</span>
+                <span className="sr-only">{t('common.close')}</span>
               </DrawerClose>
             </DrawerHeader>
             <div className="p-4 space-y-4">
               {isIOS ? (
                 <div className="space-y-4">
                   <p className="text-sm text-muted-foreground">
-                    To install ShareSplit on your iOS device:
+                    {t('pwa.install.iosInstructions.title')}
                   </p>
                   <ol className="text-sm text-muted-foreground list-decimal list-inside space-y-2">
                     <li className="flex items-center gap-2">
-                      Tap <IOSShareIcon className="h-5 w-5" /> in Safari's menu
-                      bar
+                      {t('pwa.install.iosInstructions.step1')}
+                      <IOSShareIcon className="h-5 w-5" />
                     </li>
                     <li className="flex items-center gap-2">
-                      Select <IOSAddToHomeIcon className="h-5 w-5" /> Add to
-                      Home Screen
+                      {t('pwa.install.iosInstructions.step2')}
+                      <IOSAddToHomeIcon className="h-5 w-5" />
                     </li>
-                    <li>Tap "Add" to confirm</li>
+                    <li>{t('pwa.install.iosInstructions.step3')}</li>
                   </ol>
                   <p className="text-xs text-muted-foreground/80">
-                    Note: Installation only works in Safari browser
+                    {t('pwa.install.iosInstructions.note')}
                   </p>
                 </div>
               ) : (
                 <Button className="w-full" onClick={handleInstall}>
                   <Download className="mr-2 h-4 w-4" />
-                  Install App
+                  {t('pwa.install.installButton')}
                 </Button>
               )}
             </div>

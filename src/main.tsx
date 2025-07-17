@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import './index.css'
 import App from './App.tsx'
 import { clearExpiredCache } from '@/lib/storage'
+import '@/i18n/config' // Import i18n configuration
 
 // Create a client
 const queryClient = new QueryClient({
