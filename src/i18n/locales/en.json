@@ -48,7 +48,8 @@
     "invalidAccess": {
       "title": "Invalid Link",
       "description": "This access link is not valid",
-      "contactAdmin": "Please contact the person who shared this link for assistance."
+      "contactAdmin": "Please contact the person who shared this link for assistance.",
+      "missingCode": "Please enter your access code"
     },
     "room": {
       "notFound": "Room not found",

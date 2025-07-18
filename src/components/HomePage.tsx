@@ -355,7 +355,7 @@ export default function HomePage() {
   const handleJoinRoom = (e: React.FormEvent) => {
     e.preventDefault();
     if (!code.trim()) {
-      setCodeError("Please enter your access code.");
+      setCodeError(t('participant.invalidAccess.missingCode'));
       return;
     }
 

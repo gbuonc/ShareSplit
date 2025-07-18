@@ -48,7 +48,8 @@
     "invalidAccess": {
       "title": "Link Non Valido",
       "description": "Questo link di accesso non è valido",
-      "contactAdmin": "Contatta la persona che ha condiviso questo link per assistenza."
+      "contactAdmin": "Contatta la persona che ha condiviso questo link per assistenza.",
+      "missingCode": "Inserisci un codice di accesso valido"
     },
     "room": {
       "notFound": "Stanza non trovata",
