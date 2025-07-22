@@ -274,4 +274,58 @@ export function useEntityExpensesWithSplitTypes(accessToken: string | undefined)
     // Removed polling - using WebSocket real-time sync instead
     notifyOnChangeProps: ['data', 'error'], // Only re-render when data or error changes
   })
+}
+
+// NEW UNIFIED HOOK - Add this at the end of the file
+export interface UnifiedParticipantData {
+  participant_id: number
+  participant_name: string
+  room_id: number
+  room_name: string
+  participant_group_id: number | null
+  group_name: string | null
+  total_expenses: number
+  total_entities: number
+  total_participants: number
+  expenses_by_groups: number
+  expenses_by_participants: number
+  fair_share_by_groups: number
+  fair_share_by_participants: number
+  entities: Array<{
+    entity_id: string
+    entity_name: string
+    entity_type: 'group' | 'individual'
+    spent_by_groups: number
+    spent_by_participants: number
+    total_spent_by_groups: number
+    total_spent_by_participants: number
+    member_names: string[]
+    member_count: number
+  }>
+}
+
+export function useUnifiedParticipantData(accessToken: string | undefined) {
+  return useQuery({
+    queryKey: ['unified-participant-data', accessToken],
+    queryFn: async (): Promise<UnifiedParticipantData | null> => {
+      if (!accessToken) {
+        throw new Error('Access token is required')
+      }
+
+      const { data, error } = await supabase.rpc('get_unified_participant_data', {
+        token_input: accessToken
+      })
+
+      if (error) throw error
+      return data && data.length > 0 ? data[0] : null
+    },
+    enabled: !!accessToken,
+    staleTime: 1000 * 15, // 15 seconds
+    gcTime: 1000 * 60 * 5, // 5 minutes
+    refetchOnWindowFocus: true,
+    refetchOnMount: true,
+    refetchOnReconnect: true,
+    refetchIntervalInBackground: false,
+    notifyOnChangeProps: ['data', 'error'],
+  })
 } 

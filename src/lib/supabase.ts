@@ -14,7 +14,7 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
     autoRefreshToken: true,
     detectSessionInUrl: true,
     flowType: 'pkce',
-    debug: true,
+    debug: false, // Disable debug mode to prevent auth loops
     storageKey: 'supabase.auth.token'
   },
   realtime: {

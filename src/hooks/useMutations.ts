@@ -122,6 +122,8 @@ export function useAddExpense() {
       queryClient.invalidateQueries({ queryKey: ['group-balance'] })
       queryClient.invalidateQueries({ queryKey: ['entity-expenses'] })
       queryClient.invalidateQueries({ queryKey: ['entityExpensesWithSplitTypes'] })
+      // Also invalidate the unified query
+      queryClient.invalidateQueries({ queryKey: ['unified-participant-data'] })
     },
   })
 }
@@ -192,6 +194,8 @@ export function useAssignParticipantToGroup() {
       queryClient.invalidateQueries({ queryKey: ['room'] })
       queryClient.invalidateQueries({ queryKey: ['group-balance'] })
       queryClient.invalidateQueries({ queryKey: ['entity-expenses'] })
+      // Also invalidate the unified query
+      queryClient.invalidateQueries({ queryKey: ['unified-participant-data'] })
     },
   })
 }
@@ -402,6 +406,8 @@ export function useUpdateExpense() {
       queryClient.invalidateQueries({ queryKey: ['group-balance'] })
       queryClient.invalidateQueries({ queryKey: ['entity-expenses'] })
       queryClient.invalidateQueries({ queryKey: ['entityExpensesWithSplitTypes'] })
+      // Also invalidate the unified query
+      queryClient.invalidateQueries({ queryKey: ['unified-participant-data'] })
     },
   })
 }
@@ -470,6 +476,8 @@ export function useDeleteExpense() {
       queryClient.invalidateQueries({ queryKey: ['group-balance'] })
       queryClient.invalidateQueries({ queryKey: ['entity-expenses'] })
       queryClient.invalidateQueries({ queryKey: ['entityExpensesWithSplitTypes'] })
+      // Also invalidate the unified query
+      queryClient.invalidateQueries({ queryKey: ['unified-participant-data'] })
     },
   })
 } 

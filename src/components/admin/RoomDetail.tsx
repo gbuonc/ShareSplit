@@ -3,7 +3,6 @@ import { useParams, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '@/hooks/useAuth'
 import { useRoomData } from '@/hooks/useRoomData'
-import { useRealtimeSync } from '@/hooks/useRealtimeSync'
 import { useCreateParticipant, useCreateGroup, useRegenerateToken, useDeleteParticipant } from '@/hooks/useMutations'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -22,11 +21,6 @@ export default function RoomDetail() {
   // React Query hooks
   const { data, isLoading, error } = useRoomData(roomId, user?.id)
   
-  // Set up real-time synchronization for this room
-  useRealtimeSync({ 
-    roomId: roomId ? parseInt(roomId) : undefined, 
-    enabled: !!roomId 
-  })
   const createParticipantMutation = useCreateParticipant()
   const createGroupMutation = useCreateGroup()
   const regenerateTokenMutation = useRegenerateToken()

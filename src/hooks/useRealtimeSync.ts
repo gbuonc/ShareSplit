@@ -8,11 +8,7 @@ interface UseRealtimeSyncOptions {
   enabled?: boolean
 }
 
-// Type for database record with room_id
-interface DatabaseRecord {
-  room_id?: number
-  [key: string]: unknown
-}
+
 
 export function useRealtimeSync({ roomId, enabled = true }: UseRealtimeSyncOptions) {
   const queryClient = useQueryClient()
@@ -24,6 +20,8 @@ export function useRealtimeSync({ roomId, enabled = true }: UseRealtimeSyncOptio
   const shouldReconnectRef = useRef(true)
   const reconnectTimeoutRef = useRef<NodeJS.Timeout | null>(null)
   const lastActivityRef = useRef(Date.now())
+  const connectionAttemptsRef = useRef(0)
+  const maxReconnectAttempts = 5
 
   // Invalidate all relevant queries when data changes
   const invalidateQueries = useCallback(() => {
@@ -44,6 +42,10 @@ export function useRealtimeSync({ roomId, enabled = true }: UseRealtimeSyncOptio
     queryClient.invalidateQueries({ 
       queryKey: ['entityExpensesWithSplitTypes'] 
     })
+    // Also invalidate the unified query
+    queryClient.invalidateQueries({ 
+      queryKey: ['unified-participant-data'] 
+    })
     
     // For admin views
     queryClient.invalidateQueries({ 
@@ -58,8 +60,8 @@ export function useRealtimeSync({ roomId, enabled = true }: UseRealtimeSyncOptio
       // This handles cases where WebSocket was disconnected in background
       invalidateQueries()
       
-      // If we lost connection, try to reconnect
-      if (!isConnected && shouldReconnectRef.current) {
+      // If we lost connection, try to reconnect (but limit attempts)
+      if (!isConnected && shouldReconnectRef.current && connectionAttemptsRef.current < maxReconnectAttempts) {
         // Small delay to avoid rapid reconnection attempts
         setTimeout(() => {
           if (channelRef.current) {
@@ -73,7 +75,7 @@ export function useRealtimeSync({ roomId, enabled = true }: UseRealtimeSyncOptio
 
   // Handle network status changes
   const handleOnline = useCallback(() => {
-    if (shouldReconnectRef.current && roomId) {
+    if (shouldReconnectRef.current && roomId && connectionAttemptsRef.current < maxReconnectAttempts) {
       // Reconnect when network comes back
       setTimeout(() => {
         if (channelRef.current) {
@@ -88,7 +90,14 @@ export function useRealtimeSync({ roomId, enabled = true }: UseRealtimeSyncOptio
   const setupChannel = useCallback(() => {
     if (!enabled || !roomId || !shouldReconnectRef.current) return
 
+    // Limit reconnection attempts
+    if (connectionAttemptsRef.current >= maxReconnectAttempts) {
+      setError('Max reconnection attempts reached. Please refresh the page.')
+      return
+    }
+
     setError(null)
+    connectionAttemptsRef.current++
 
     // Create a single channel for the room
     const channel = supabase.channel(`room_${roomId}`, {
@@ -107,7 +116,12 @@ export function useRealtimeSync({ roomId, enabled = true }: UseRealtimeSyncOptio
           table: 'expenses',
           filter: `room_id=eq.${roomId}`
         },
-        invalidateQueries
+        (payload) => {
+          // Only invalidate if we have a valid payload
+          if (payload && payload.new) {
+            invalidateQueries()
+          }
+        }
       )
       .on(
         'postgres_changes',
@@ -117,17 +131,24 @@ export function useRealtimeSync({ roomId, enabled = true }: UseRealtimeSyncOptio
           table: 'participants',
           filter: `room_id=eq.${roomId}`
         },
-        () => {
-          // Invalidate participant-related queries
-          queryClient.invalidateQueries({ 
-            queryKey: ['room', roomId.toString()] 
-          })
-          queryClient.invalidateQueries({ 
-            queryKey: ['group-balance'] 
-          })
-          queryClient.invalidateQueries({ 
-            queryKey: ['entityExpensesWithSplitTypes'] 
-          })
+        (payload) => {
+          // Only invalidate if we have a valid payload
+          if (payload && payload.new) {
+            // Invalidate participant-related queries
+            queryClient.invalidateQueries({ 
+              queryKey: ['room', roomId.toString()] 
+            })
+            queryClient.invalidateQueries({ 
+              queryKey: ['group-balance'] 
+            })
+            queryClient.invalidateQueries({ 
+              queryKey: ['entityExpensesWithSplitTypes'] 
+            })
+            // Also invalidate the unified query
+            queryClient.invalidateQueries({ 
+              queryKey: ['unified-participant-data'] 
+            })
+          }
         }
       )
       .on(
@@ -138,23 +159,31 @@ export function useRealtimeSync({ roomId, enabled = true }: UseRealtimeSyncOptio
           table: 'groups', 
           filter: `room_id=eq.${roomId}`
         },
-        () => {
-          // Invalidate group-related queries
-          queryClient.invalidateQueries({ 
-            queryKey: ['room', roomId.toString()] 
-          })
-          queryClient.invalidateQueries({ 
-            queryKey: ['group-balance'] 
-          })
-          queryClient.invalidateQueries({ 
-            queryKey: ['entityExpensesWithSplitTypes'] 
-          })
+        (payload) => {
+          // Only invalidate if we have a valid payload
+          if (payload && payload.new) {
+            // Invalidate group-related queries
+            queryClient.invalidateQueries({ 
+              queryKey: ['room', roomId.toString()] 
+            })
+            queryClient.invalidateQueries({ 
+              queryKey: ['group-balance'] 
+            })
+            queryClient.invalidateQueries({ 
+              queryKey: ['entityExpensesWithSplitTypes'] 
+            })
+            // Also invalidate the unified query
+            queryClient.invalidateQueries({ 
+              queryKey: ['unified-participant-data'] 
+            })
+          }
         }
       )
       .subscribe((status, err) => {
         if (status === 'SUBSCRIBED') {
           setIsConnected(true)
           setError(null)
+          connectionAttemptsRef.current = 0 // Reset attempts on successful connection
           // Clear any pending reconnection attempts
           if (reconnectTimeoutRef.current) {
             clearTimeout(reconnectTimeoutRef.current)
@@ -165,7 +194,7 @@ export function useRealtimeSync({ roomId, enabled = true }: UseRealtimeSyncOptio
           setError(err?.message || `Connection failed: ${status}`)
           
           // Attempt reconnection if we should and we're in foreground
-          if (shouldReconnectRef.current && document.visibilityState === 'visible') {
+          if (shouldReconnectRef.current && document.visibilityState === 'visible' && connectionAttemptsRef.current < maxReconnectAttempts) {
             if (reconnectTimeoutRef.current) {
               clearTimeout(reconnectTimeoutRef.current)
             }
@@ -192,6 +221,7 @@ export function useRealtimeSync({ roomId, enabled = true }: UseRealtimeSyncOptio
     if (!enabled || !roomId) return
 
     shouldReconnectRef.current = true
+    connectionAttemptsRef.current = 0 // Reset attempts when roomId changes
     setupChannel()
 
     // Listen for page visibility changes (app going to background/foreground)
@@ -208,6 +238,7 @@ export function useRealtimeSync({ roomId, enabled = true }: UseRealtimeSyncOptio
       shouldReconnectRef.current = false
       setIsConnected(false)
       setError(null)
+      connectionAttemptsRef.current = 0
       
       // Clear reconnection timeout
       if (reconnectTimeoutRef.current) {
@@ -245,6 +276,8 @@ export function useAdminRealtimeSync({ userId, enabled = true }: { userId?: stri
   // Track if we should attempt to reconnect
   const shouldReconnectRef = useRef(true)
   const reconnectTimeoutRef = useRef<NodeJS.Timeout | null>(null)
+  const connectionAttemptsRef = useRef(0)
+  const maxReconnectAttempts = 5
 
   // Handle manual refresh when coming back to foreground
   const handleVisibilityChange = useCallback(() => {
@@ -252,8 +285,8 @@ export function useAdminRealtimeSync({ userId, enabled = true }: { userId?: stri
       // Force refresh admin data when page becomes visible
       queryClient.invalidateQueries({ queryKey: ['admin-rooms', userId] })
       
-      // If we lost connection, try to reconnect
-      if (!isConnected && shouldReconnectRef.current) {
+      // If we lost connection, try to reconnect (but limit attempts)
+      if (!isConnected && shouldReconnectRef.current && connectionAttemptsRef.current < maxReconnectAttempts) {
         setTimeout(() => {
           if (channelRef.current) {
             supabase.removeChannel(channelRef.current)
@@ -268,7 +301,14 @@ export function useAdminRealtimeSync({ userId, enabled = true }: { userId?: stri
   const setupAdminChannel = useCallback(() => {
     if (!enabled || !userId || !shouldReconnectRef.current) return
 
+    // Limit reconnection attempts
+    if (connectionAttemptsRef.current >= maxReconnectAttempts) {
+      setError('Max reconnection attempts reached. Please refresh the page.')
+      return
+    }
+
     setError(null)
+    connectionAttemptsRef.current++
 
     // Create admin channel
     const channel = supabase.channel(`admin_${userId}`, {
@@ -287,29 +327,10 @@ export function useAdminRealtimeSync({ userId, enabled = true }: { userId?: stri
           table: 'rooms',
           filter: `admin_id=eq.${userId}`
         },
-        () => {
-          queryClient.invalidateQueries({ queryKey: ['admin-rooms', userId] })
-        }
-      )
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'participants'
-        },
         (payload) => {
-          // This will update participant counts in admin dashboard
-          queryClient.invalidateQueries({ queryKey: ['admin-rooms', userId] })
-          
-          // Also update specific room if we have the room_id
-          if (payload.new && typeof payload.new === 'object' && 'room_id' in payload.new) {
-            const roomId = (payload.new as DatabaseRecord).room_id
-            if (roomId) {
-              queryClient.invalidateQueries({ 
-                queryKey: ['room', roomId.toString()] 
-              })
-            }
+          // Only invalidate if we have a valid payload
+          if (payload && payload.new) {
+            queryClient.invalidateQueries({ queryKey: ['admin-rooms', userId] })
           }
         }
       )
@@ -318,20 +339,28 @@ export function useAdminRealtimeSync({ userId, enabled = true }: { userId?: stri
         {
           event: '*',
           schema: 'public',
-          table: 'expenses'
+          table: 'participants',
+          filter: `room_id=in.(select id from rooms where admin_id='${userId}')`
         },
         (payload) => {
-          // Update admin dashboard totals
-          queryClient.invalidateQueries({ queryKey: ['admin-rooms', userId] })
-          
-          // Also update specific room if we have the room_id
-          if (payload.new && typeof payload.new === 'object' && 'room_id' in payload.new) {
-            const roomId = (payload.new as DatabaseRecord).room_id
-            if (roomId) {
-              queryClient.invalidateQueries({ 
-                queryKey: ['room', roomId.toString()] 
-              })
-            }
+          // Only invalidate if we have a valid payload
+          if (payload && payload.new) {
+            queryClient.invalidateQueries({ queryKey: ['admin-rooms', userId] })
+          }
+        }
+      )
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table: 'expenses',
+          filter: `room_id=in.(select id from rooms where admin_id='${userId}')`
+        },
+        (payload) => {
+          // Only invalidate if we have a valid payload
+          if (payload && payload.new) {
+            queryClient.invalidateQueries({ queryKey: ['admin-rooms', userId] })
           }
         }
       )
@@ -339,26 +368,25 @@ export function useAdminRealtimeSync({ userId, enabled = true }: { userId?: stri
         if (status === 'SUBSCRIBED') {
           setIsConnected(true)
           setError(null)
-          // Clear any pending reconnection attempts
-          if (reconnectTimeoutRef.current) {
-            clearTimeout(reconnectTimeoutRef.current)
-            reconnectTimeoutRef.current = null
-          }
+          connectionAttemptsRef.current = 0 // Reset attempts on successful connection
         } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
           setIsConnected(false)
           setError(err?.message || `Connection failed: ${status}`)
           
           // Attempt reconnection if we should and we're in foreground
-          if (shouldReconnectRef.current && document.visibilityState === 'visible') {
+          if (shouldReconnectRef.current && document.visibilityState === 'visible' && connectionAttemptsRef.current < maxReconnectAttempts) {
             if (reconnectTimeoutRef.current) {
               clearTimeout(reconnectTimeoutRef.current)
             }
+            
+            // Exponential backoff: start with 3 seconds, max 30 seconds
+            const baseDelay = Math.min(3000 * Math.pow(2, connectionAttemptsRef.current - 1), 30000)
             
             reconnectTimeoutRef.current = setTimeout(() => {
               if (shouldReconnectRef.current) {
                 setupAdminChannel()
               }
-            }, 5000)
+            }, baseDelay)
           }
         } else {
           setIsConnected(false)
@@ -372,16 +400,30 @@ export function useAdminRealtimeSync({ userId, enabled = true }: { userId?: stri
     if (!enabled || !userId) return
 
     shouldReconnectRef.current = true
+    connectionAttemptsRef.current = 0 // Reset attempts when userId changes
     setupAdminChannel()
 
     // Listen for page visibility changes
     document.addEventListener('visibilitychange', handleVisibilityChange)
-    window.addEventListener('focus', handleVisibilityChange)
+    
+    // Listen for network status changes
+    window.addEventListener('online', () => {
+      if (shouldReconnectRef.current && connectionAttemptsRef.current < maxReconnectAttempts) {
+        setTimeout(() => {
+          if (channelRef.current) {
+            supabase.removeChannel(channelRef.current)
+          }
+          setupAdminChannel()
+        }, 2000)
+      }
+    })
 
+    // Cleanup function
     return () => {
       shouldReconnectRef.current = false
       setIsConnected(false)
       setError(null)
+      connectionAttemptsRef.current = 0
       
       // Clear reconnection timeout
       if (reconnectTimeoutRef.current) {
@@ -391,8 +433,8 @@ export function useAdminRealtimeSync({ userId, enabled = true }: { userId?: stri
       
       // Remove event listeners
       document.removeEventListener('visibilitychange', handleVisibilityChange)
-      window.removeEventListener('focus', handleVisibilityChange)
       
+      // Clean up channel
       if (channelRef.current) {
         supabase.removeChannel(channelRef.current)
         channelRef.current = null
@@ -400,6 +442,7 @@ export function useAdminRealtimeSync({ userId, enabled = true }: { userId?: stri
     }
   }, [userId, enabled, setupAdminChannel, handleVisibilityChange])
 
+  // Return connection status and error
   return {
     isConnected,
     error
