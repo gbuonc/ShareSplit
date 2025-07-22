@@ -616,7 +616,7 @@ export default function HomePage() {
         )}
 
         {/* Admin Rooms */}
-        {user && adminRooms && adminRooms.length > 0 && (
+        {user && adminRooms && (
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle className="text-lg">
