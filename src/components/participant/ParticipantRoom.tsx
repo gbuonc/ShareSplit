@@ -64,7 +64,7 @@ export default function ParticipantRoom() {
 
   // Update room name in localStorage when fresh room data is available
   useEffect(() => {
-    if (room && participantId && roomId && participantName && accessToken) {
+    if (room && room.name && participantId && roomId && participantName && accessToken) {
       // Update the room name in localStorage with fresh data from database
       addAccessedRoom(roomId, room.name, participantId, participantName, accessToken)
     }
