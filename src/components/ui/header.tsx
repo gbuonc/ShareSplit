@@ -32,7 +32,7 @@ export function Header({ showParticipantInfo = false }: HeaderProps) {
   }
 
   return (
-    <header className="border-b bg-white">
+    <header className="border-b bg-background">
       <div className="container mx-auto pl-4 pr-2 py-3">
         <div className="flex items-center justify-between">
           {/* Logo and App Name */}

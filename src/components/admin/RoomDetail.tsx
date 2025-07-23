@@ -506,7 +506,7 @@ export default function RoomDetail() {
             {t('admin.roomDetail.expenses.empty')}
           </div>
         ) : (
-          <div className="divide-y divide-muted border rounded-lg bg-white">
+          <div className="divide-y divide-muted border rounded-lg bg-background">
             {expenses.map((expense, idx) => (
               <div key={expense.id} className={"flex items-center justify-between px-4 py-4 " + (idx === 0 ? '' : '')}>
                 <div>

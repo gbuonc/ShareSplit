@@ -14,7 +14,8 @@
     "close": "Close",
     "language": "Language",
     "loggedInAs": "Logged in as {{email}}",
-    "backToHome": "Back to Home"
+    "backToHome": "Back to Home",
+    "manageRooms": "Manage Rooms"
   },
   "header": {
     "backToHome": "Back to Home",
@@ -23,6 +24,25 @@
     "logoutAriaLabel": "Sign out of your account",
     "switchToItalian": "Switch to Italian",
     "switchToEnglish": "Switch to English"
+  },
+  "navbar": {
+    "home": {
+      "title": "Home"
+    },
+    "admin": {
+      "title": "Admin"
+    },
+    "settings": {
+      "title": "Settings"
+    }
+  },
+  "settings": {
+    "preferences": "Preferences",
+    "language": "Language",
+    "languageDescription": "Choose your preferred language",
+    "theme": "Theme",
+    "themeDescription": "Choose between light and dark mode",
+    "about": "About"
   },
   "welcome": {
     "title": "Welcome, {{name}}!",

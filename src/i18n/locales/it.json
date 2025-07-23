@@ -14,7 +14,8 @@
     "close": "Chiudi",
     "language": "Lingua",
     "loggedInAs": "Accesso effettuato come {{email}}",
-    "backToHome": "Torna alla Home"
+    "backToHome": "Torna alla Home",
+    "manageRooms": "Gestisci Stanze"
   },
   "header": {
     "backToHome": "Torna alla Home",
@@ -23,6 +24,25 @@
     "logoutAriaLabel": "Esci dal tuo account",
     "switchToItalian": "Passa all'italiano",
     "switchToEnglish": "Passa all'inglese"
+  },
+  "navbar": {
+    "home": {
+      "title": "Home"
+    },
+    "admin": {
+      "title": "Admin"
+    },
+    "settings": {
+      "title": "Impostazioni"
+    }
+  },
+  "settings": {
+    "preferences": "Preferenze",
+    "language": "Lingua",
+    "languageDescription": "Scegli la tua lingua preferita",
+    "theme": "Tema",
+    "themeDescription": "Scegli tra modalità chiara e scura",
+    "about": "Informazioni"
   },
   "welcome": {
     "title": "Benvenuto, {{name}}!",

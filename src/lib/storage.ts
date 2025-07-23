@@ -19,7 +19,7 @@ interface ParticipantSession {
 
 interface UserPreferences {
   id: string
-  theme?: 'light' | 'dark' | 'system'
+  theme?: 'light' | 'dark'
   notifications?: boolean
   autoSave?: boolean
   language?: string
@@ -255,7 +255,7 @@ export const loadUserPreferences = async (): Promise<UserPreferences> => {
             // Return default preferences
             resolve({
               id: 'default',
-              theme: 'system',
+              theme: 'light',
               notifications: true,
               autoSave: true,
               language: 'en',
@@ -271,7 +271,7 @@ export const loadUserPreferences = async (): Promise<UserPreferences> => {
     // Return default preferences on error
     return {
       id: 'default',
-      theme: 'system',
+      theme: 'light',
       notifications: true,
       autoSave: true,
       language: 'en',

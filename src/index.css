@@ -1,6 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 @import "tailwindcss";
-
 :root {
   --background: oklch(0.9851 0 0);
   --foreground: oklch(0 0 0);
@@ -8,13 +7,13 @@
   --card-foreground: oklch(0 0 0);
   --popover: oklch(1.0000 0 0);
   --popover-foreground: oklch(0 0 0);
-  --primary: oklch(0.8915 0.2007 114.7124);
+  --primary: oklch(0.7267 0.1689 22.1774);
   --primary-foreground: oklch(0 0 0);
-  --secondary: oklch(0.7267 0.1689 22.1774);
+  --secondary: oklch(0.8924 0.0341 212.8620);
   --secondary-foreground: oklch(0 0 0);
   --muted: oklch(0.9551 0 0);
   --muted-foreground: oklch(0 0 0);
-  --accent: oklch(0.8924 0.0341 212.8620);
+  --accent: oklch(0.8915 0.2007 114.7124);
   --accent-foreground: oklch(0 0 0);
   --destructive: oklch(0.5077 0.2020 28.5665);
   --destructive-foreground: oklch(1.0000 0 0);
@@ -50,29 +49,54 @@
   --spacing: 0.26rem;
 }
 
-/* Apply gradient to html element to ensure it covers everything */
-html {
-  min-height: 100%;
-  position: relative;
-  background: linear-gradient(
-    45deg,
-    color-mix(in oklch, var(--primary) 30%, transparent),
-    color-mix(in oklch, var(--accent) 30%, transparent),
-    color-mix(in oklch, var(--secondary) 30%, transparent),
-    color-mix(in oklch, var(--chart-2) 30%, transparent)
-  );
-  background-size: 400% 400%;
-  animation: gradientAnimation 15s ease infinite;
+.dark {
+  --background: oklch(0 0 0);
+  --foreground: oklch(1.0000 0 0);
+  --card: oklch(0.3211 0 0);
+  --card-foreground: oklch(1.0000 0 0);
+  --popover: oklch(0.3211 0 0);
+  --popover-foreground: oklch(1.0000 0 0);
+  --primary: oklch(0.7044 0.1872 23.1858);
+  --primary-foreground: oklch(0 0 0);
+  --secondary: oklch(0.9691 0.2005 109.6228);
+  --secondary-foreground: oklch(0 0 0);
+  --muted: oklch(0.3211 0 0);
+  --muted-foreground: oklch(0.8452 0 0);
+  --accent: oklch(0.6755 0.1765 252.2592);
+  --accent-foreground: oklch(0 0 0);
+  --destructive: oklch(1.0000 0 0);
+  --destructive-foreground: oklch(0 0 0);
+  --border: oklch(1.0000 0 0);
+  --input: oklch(1.0000 0 0);
+  --ring: oklch(0.7044 0.1872 23.1858);
+  --chart-1: oklch(0.7044 0.1872 23.1858);
+  --chart-2: oklch(0.9691 0.2005 109.6228);
+  --chart-3: oklch(0.6755 0.1765 252.2592);
+  --chart-4: oklch(0.7395 0.2268 142.8504);
+  --chart-5: oklch(0.6131 0.2458 328.0714);
+  --sidebar: oklch(0 0 0);
+  --sidebar-foreground: oklch(1.0000 0 0);
+  --sidebar-primary: oklch(0.7044 0.1872 23.1858);
+  --sidebar-primary-foreground: oklch(0 0 0);
+  --sidebar-accent: oklch(0.6755 0.1765 252.2592);
+  --sidebar-accent-foreground: oklch(0 0 0);
+  --sidebar-border: oklch(1.0000 0 0);
+  --sidebar-ring: oklch(0.7044 0.1872 23.1858);
+  --font-sans: Roboto, sans-serif;
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-mono: Space Mono, monospace;
+  --radius: 0.35rem;
+  --shadow-2xs: 0px 10px 5px -9px hsl(0 0% 0% / 0.15);
+  --shadow-xs: 0px 10px 5px -9px hsl(0 0% 0% / 0.15);
+  --shadow-sm: 0px 10px 5px -9px hsl(0 0% 0% / 0.30), 0px 1px 2px -10px hsl(0 0% 0% / 0.30);
+  --shadow: 0px 10px 5px -9px hsl(0 0% 0% / 0.30), 0px 1px 2px -10px hsl(0 0% 0% / 0.30);
+  --shadow-md: 0px 10px 5px -9px hsl(0 0% 0% / 0.30), 0px 2px 4px -10px hsl(0 0% 0% / 0.30);
+  --shadow-lg: 0px 10px 5px -9px hsl(0 0% 0% / 0.30), 0px 4px 6px -10px hsl(0 0% 0% / 0.30);
+  --shadow-xl: 0px 10px 5px -9px hsl(0 0% 0% / 0.30), 0px 8px 10px -10px hsl(0 0% 0% / 0.30);
+  --shadow-2xl: 0px 10px 5px -9px hsl(0 0% 0% / 0.75);
 }
 
-/* Remove body::before and move styles directly to body */
-body {
-  min-height: 100vh;
-  margin: 0;
-  background: transparent;
-}
-
-@theme {
+@theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -123,30 +147,15 @@ body {
   --shadow-lg: var(--shadow-lg);
   --shadow-xl: var(--shadow-xl);
   --shadow-2xl: var(--shadow-2xl);
+
+  --tracking-tighter: calc(var(--tracking-normal) - 0.05em);
+  --tracking-tight: calc(var(--tracking-normal) - 0.025em);
+  --tracking-normal: var(--tracking-normal);
+  --tracking-wide: calc(var(--tracking-normal) + 0.025em);
+  --tracking-wider: calc(var(--tracking-normal) + 0.05em);
+  --tracking-widest: calc(var(--tracking-normal) + 0.1em);
 }
 
-@keyframes gradientAnimation {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-  
-  body {
-    @apply bg-background text-foreground;
-    font-family: 'Roboto', serif;
-    letter-spacing: var(--tracking-normal);
-    position: relative;
-    min-height: 100vh;
-  }
+body {
+  letter-spacing: var(--tracking-normal);
 }

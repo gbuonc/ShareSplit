@@ -603,7 +603,7 @@ export default function HomePage() {
 
         {/* Create Room CTA */}
         {!user && (
-          <footer className="fixed bottom-0 left-0 w-full bg-white border-t z-50">
+          <footer className="fixed bottom-0 left-0 w-full bg-background border-t border-border z-50">
             <div className="flex flex-col md:flex-row items-center justify-between px-4 py-3 max-w-2xl mx-auto gap-2">
               <span className="text-sm">
                 {t('createRoom.cta')}
@@ -638,7 +638,7 @@ export default function HomePage() {
                   <div
                     key={room.id}
                     className="w-full relative group flex items-center p-3 rounded-md hover:bg-accent cursor-pointer"
-                    onClick={() => navigate(`/room/${room.id}`)}
+                    onClick={() => navigate(`/admin/room/${room.id}`)}
                   >
                     <div className="flex-1">
                       <div className="font-medium">{room.name}</div>

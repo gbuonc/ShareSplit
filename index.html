@@ -3,6 +3,34 @@
   <head>
     <meta charset="UTF-8" />
     
+    <!-- Theme initialization script to prevent FOUC -->
+    <script>
+      (function() {
+        try {
+          // Get theme from localStorage (ShareSplitDB)
+          const themeData = localStorage.getItem('ShareSplitDB');
+          let theme = 'light'; // Default to light
+          
+          if (themeData) {
+            try {
+              const parsed = JSON.parse(themeData);
+              if (parsed.userPreferences && parsed.userPreferences.theme) {
+                theme = parsed.userPreferences.theme;
+              }
+            } catch (e) {
+              // If parsing fails, use default
+            }
+          }
+          
+          // Apply theme immediately
+          document.documentElement.classList.add(theme);
+        } catch (e) {
+          // Fallback to light theme
+          document.documentElement.classList.add('light');
+        }
+      })();
+    </script>
+    
     <!-- Basic Meta Tags -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
     <meta name="description" content="ShareSplit - Effortless shared expenses for groups with smart balance calculations" />

@@ -85,7 +85,7 @@ export default function ParticipantWelcome() {
 
       // Set participant context and navigate to room
       await setParticipant(participantId, roomId, participantName, token, roomName)
-      handleNavigation(`/room/${roomId}`, navigate)
+      handleNavigation(`/room`, navigate)
     } catch (error) {
       console.error('Error entering room:', error)
       setError(t('participant.errors.enterRoom'))
