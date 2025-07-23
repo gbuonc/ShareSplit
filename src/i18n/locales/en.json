@@ -36,6 +36,24 @@
       "title": "Settings"
     }
   },
+  "admin": {
+    "dashboard": {
+      "title": "Admin Dashboard",
+      "subtitle": "Manage your expense sharing rooms",
+      "emptyState": {
+        "title": "No rooms yet",
+        "description": "Create your first expense sharing room to get started. You'll be able to add participants, track expenses, and manage balances.",
+        "action": "Create Your First Room"
+      },
+      "notLoggedIn": {
+        "title": "Sign up to create and manage rooms",
+        "description": "Create an account to start building expense sharing rooms. You'll be able to add participants, track expenses, and manage balances.",
+        "action": "Sign Up / Sign In"
+      },
+      "participants": "participants",
+      "participant": "participant"
+    }
+  },
   "settings": {
     "preferences": "Preferences",
     "language": "Language",
@@ -187,8 +205,13 @@
       "deleting": "Deleting...",
       "noRooms": {
         "title": "No rooms yet",
-        "description": "Create your first expense sharing room to get started.",
+        "description": "Create your first expense sharing room to get started. You'll be able to add participants, track expenses, and manage balances.",
         "action": "Create Your First Room"
+      },
+      "notLoggedIn": {
+        "title": "Sign up to create and manage rooms",
+        "description": "Create an account to start building expense sharing rooms. You'll be able to add participants, track expenses, and manage balances.",
+        "action": "Sign Up / Sign In"
       },
       "loading": "Loading rooms...",
       "error": "Error loading rooms. Please try again.",

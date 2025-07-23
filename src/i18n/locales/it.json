@@ -36,6 +36,24 @@
       "title": "Impostazioni"
     }
   },
+  "admin": {
+    "dashboard": {
+      "title": "Dashboard Admin",
+      "subtitle": "Gestisci le tue stanze di condivisione spese",
+      "emptyState": {
+        "title": "Nessuna stanza ancora",
+        "description": "Crea la tua prima stanza di condivisione spese per iniziare. Potrai aggiungere partecipanti, tracciare le spese e gestire i saldi.",
+        "action": "Crea la Tua Prima Stanza"
+      },
+      "notLoggedIn": {
+        "title": "Registrati per creare e gestire stanze",
+        "description": "Crea un account per iniziare a costruire stanze di condivisione spese. Potrai aggiungere partecipanti, tracciare le spese e gestire i saldi.",
+        "action": "Registrati / Accedi"
+      },
+      "participants": "partecipanti",
+      "participant": "partecipante"
+    }
+  },
   "settings": {
     "preferences": "Preferenze",
     "language": "Lingua",
@@ -187,8 +205,13 @@
       "deleting": "Eliminazione in corso...",
       "noRooms": {
         "title": "Nessuna stanza ancora",
-        "description": "Crea la tua prima stanza di condivisione spese per iniziare.",
+        "description": "Crea la tua prima stanza di condivisione spese per iniziare. Potrai aggiungere partecipanti, tracciare le spese e gestire i saldi.",
         "action": "Crea la Tua Prima Stanza"
+      },
+      "notLoggedIn": {
+        "title": "Registrati per creare e gestire stanze",
+        "description": "Crea un account per iniziare a costruire stanze di condivisione spese. Potrai aggiungere partecipanti, tracciare le spese e gestire i saldi.",
+        "action": "Registrati / Accedi"
       },
       "loading": "Caricamento stanze...",
       "error": "Errore nel caricamento delle stanze. Riprova.",
