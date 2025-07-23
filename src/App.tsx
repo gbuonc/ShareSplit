@@ -4,7 +4,7 @@ import { ParticipantProvider } from '@/contexts/ParticipantContext'
 import { ThemeProvider } from '@/contexts/ThemeContext'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 
-import HomePage from '@/components/HomePage'
+import OldHomePage from '@/components/OldHomePage'
 import RoomDetail from '@/components/admin/RoomDetail'
 import ParticipantRoom from '@/components/participant/ParticipantRoom'
 import ParticipantAccess from '@/components/participant/ParticipantAccess'
@@ -12,10 +12,10 @@ import ParticipantWelcome from '@/components/participant/ParticipantWelcome'
 import { NotFoundPage } from '@/components/404'
 
 // New components for testing layouts
-import NewLayout from '@/components/NewLayout'
-import NewAdminPage from '@/components/NewAdminPage'
-import NewSettingsPage from '@/components/NewSettingsPage'
-import NewHomePage from './components/NewHomePage'
+import AppLayout from '@/components/AppLayout'
+import AdminPage from '@/components/AdminPage'
+import SettingsPage from '@/components/SettingsPage'
+import HomePage from './components/HomePage'
 
 const queryClient = new QueryClient()
 
@@ -27,15 +27,15 @@ export default function App() {
           <ThemeProvider>
             <Router>
               <Routes>
-                <Route path="/" element={<NewLayout />}>
-                  <Route index element={<HomePage />} />
-                  <Route path="newhome" element={<NewHomePage />} />
+                <Route path="/" element={<AppLayout />}>
+                  <Route index element={<OldHomePage />} />
+                  <Route path="newhome" element={<HomePage />} />
                   <Route path="welcome" element={<ParticipantWelcome />} />
-                  <Route path="admin" element={<NewAdminPage />} />
+                  <Route path="admin" element={<AdminPage />} />
                   <Route path="admin/room/:roomId" element={<RoomDetail />} />
                   <Route path="room" element={<ParticipantRoom />} />
                   <Route path="access/:token" element={<ParticipantAccess />} />
-                  <Route path="settings" element={<NewSettingsPage />} />
+                  <Route path="settings" element={<SettingsPage />} />
                 </Route>
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>

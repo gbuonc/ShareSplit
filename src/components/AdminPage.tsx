@@ -2,7 +2,7 @@ import { Shield } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { EmptyState } from '@/components/ui/empty-state'
 
-export default function NewAdminPage() {
+export default function AdminPage() {
   const { t } = useTranslation()
 
   const handleCreateRoom = () => {

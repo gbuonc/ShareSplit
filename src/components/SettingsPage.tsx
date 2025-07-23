@@ -8,7 +8,7 @@ import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { Separator } from '@/components/ui/separator'
 import { Globe, Sun } from 'lucide-react'
 
-export default function NewSettingsPage() {
+export default function SettingsPage() {
   const { t } = useTranslation()
   const [showLoginModal, setShowLoginModal] = useState(false)
 

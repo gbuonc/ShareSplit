@@ -1,7 +1,7 @@
 import { Outlet, useLocation } from 'react-router-dom'
 import { BottomNavigation } from '@/components/ui/bottom-navigation'
 
-export default function NewLayout() {
+export default function AppLayout() {
   const location = useLocation()
   
   // Routes that should not show bottom navigation
