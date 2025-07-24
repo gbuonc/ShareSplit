@@ -26,15 +26,29 @@ export default function RoomDetail() {
   const regenerateTokenMutation = useRegenerateToken()
   const deleteParticipantMutation = useDeleteParticipant()
   
+  // Reset form state when modal closes
+  const resetForm = () => {
+    setNewParticipantName('')
+    setSelectedGroupId('none')
+    setNewGroupName('')
+  }
+
   // Local state for forms
   const [dialogOpen, setDialogOpen] = useState(false)
   const [newParticipantName, setNewParticipantName] = useState('')
   const [newGroupName, setNewGroupName] = useState('')
   const [selectedGroupId, setSelectedGroupId] = useState('none')
-  const [copiedToken, setCopiedToken] = useState<string | null>(null)
-  const [removingId, setRemovingId] = useState<number | null>(null)
   const [editingGroupId, setEditingGroupId] = useState<number | null>(null)
+  const [removingId, setRemovingId] = useState<number | null>(null)
+  const [copiedToken, setCopiedToken] = useState<string | null>(null)
   const scrollContainerRef = useRef<HTMLDivElement>(null)
+
+  // Reset form when modal closes
+  useEffect(() => {
+    if (!dialogOpen) {
+      resetForm()
+    }
+  }, [dialogOpen])
 
   useEffect(() => {
     if (!isLoading && (error || !data)) {
@@ -65,7 +79,7 @@ export default function RoomDetail() {
 
   // Helper function to get selected group name
   const getSelectedGroupName = () => {
-    if (selectedGroupId === 'none') return t('admin.roomDetail.participant.noGroup')
+    if (selectedGroupId === 'none') return 'Individual'
     const selectedGroup = groups.find(g => g.id.toString() === selectedGroupId)
     return selectedGroup?.name || 'Unknown Group'
   }
@@ -494,21 +508,6 @@ export default function RoomDetail() {
                       <div className="relative" ref={scrollContainerRef}>
                         <div className="max-h-[200px] overflow-y-auto rounded-xl border border-border/30 bg-muted/10 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent hover:scrollbar-thumb-gray-400">
                           <div className="p-2 space-y-1">
-                            {/* No Group Option */}
-                            <div 
-                              className={cn(
-                                "flex items-center p-3 rounded-lg border-2 cursor-pointer transition-colors",
-                                selectedGroupId === 'none' 
-                                  ? "border-primary bg-primary/5" 
-                                  : "border-border hover:border-border/80"
-                              )}
-                              onClick={() => setSelectedGroupId('none')}
-                            >
-                              <span className="text-sm font-medium text-foreground">
-                                {t('admin.roomDetail.participant.noGroup')}
-                              </span>
-                            </div>
-
                             {/* Existing Groups */}
                             {groups.map((group) => (
                               <div 
@@ -519,7 +518,14 @@ export default function RoomDetail() {
                                     ? "border-primary bg-primary/5" 
                                     : "border-border hover:border-border/80"
                                 )}
-                                onClick={() => setSelectedGroupId(group.id.toString())}
+                                onClick={() => {
+                                  // If already selected, deselect it (go back to individual)
+                                  if (selectedGroupId === group.id.toString()) {
+                                    setSelectedGroupId('none')
+                                  } else {
+                                    setSelectedGroupId(group.id.toString())
+                                  }
+                                }}
                               >
                                 <span className="text-sm font-medium text-foreground">
                                   {group.name}
