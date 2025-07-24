@@ -139,11 +139,14 @@ export function useCreateParticipant() {
         group_id: data.groupId
       }
 
-      const { error } = await supabase
+      const { data: createdParticipant, error } = await supabase
         .from('participants')
         .insert([participantData])
+        .select()
+        .single()
 
       if (error) throw error
+      return createdParticipant
     },
     onSuccess: (_, variables) => {
       // Invalidate room data to refetch participants
@@ -157,7 +160,7 @@ export function useCreateGroup() {
 
   return useMutation({
     mutationFn: async (data: CreateGroupData) => {
-      const { error } = await supabase
+      const { data: createdGroup, error } = await supabase
         .from('groups')
         .insert([
           {
@@ -165,8 +168,11 @@ export function useCreateGroup() {
             room_id: data.roomId
           }
         ])
+        .select()
+        .single()
 
       if (error) throw error
+      return createdGroup
     },
     onSuccess: (_, variables) => {
       // Invalidate room data to refetch groups

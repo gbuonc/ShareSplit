@@ -252,6 +252,8 @@
         "namePlaceholder": "e.g., John Doe",
         "groupSelect": "Assign to Group (optional)",
         "noGroup": "Individual (no group)",
+        "createNewGroup": "Create New Group",
+        "joinAsParticipant": "Join as Participant",
         "adding": "Adding...",
         "cancel": "Cancel",
         "tokenStatus": {

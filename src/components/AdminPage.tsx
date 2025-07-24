@@ -1,56 +1,109 @@
 import { useState } from 'react'
-import { Plus, Users, DollarSign, Shield, LogIn } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { Plus, Users, DollarSign, Shield, LogIn, Trash2, Loader2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '@/hooks/useAuth'
+import { useAdminRooms } from '@/hooks/useRoomData'
+import { useCreateRoom, useDeleteRoom } from '@/hooks/useMutations'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import { Dialog, DialogContent } from '@/components/ui/dialog'
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
 import { cn } from '@/lib/utils'
 import AdminLogin from '@/components/admin/AdminLogin'
 
-// Mock data for static layout
-const mockRooms = [
-  {
-    id: 1,
-    name: "Costa Rica Trip",
-    participantCount: 6,
-    totalBalance: 1247.50
-  },
-  {
-    id: 2,
-    name: "Apartment Bills",
-    participantCount: 3,
-    totalBalance: 892.30
-  },
-  {
-    id: 3,
-    name: "Weekend Getaway",
-    participantCount: 4,
-    totalBalance: 567.80
-  }
-]
+interface AdminRoom {
+  id: number
+  name: string
+  created_at: string
+  participant_count: number
+  total_expenses: number
+}
 
 export default function AdminPage() {
   const { t } = useTranslation()
   const { user } = useAuth()
   const [showLoginModal, setShowLoginModal] = useState(false)
+  const navigate = useNavigate()
+  
+  // Room data and mutations
+  const { data: adminRooms, isLoading: adminRoomsLoading } = useAdminRooms(user?.id)
+  const createRoomMutation = useCreateRoom()
+  const deleteRoomMutation = useDeleteRoom()
+  
+  // Dialog states
+  const [createRoomDialogOpen, setCreateRoomDialogOpen] = useState(false)
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
+  const [roomToDelete, setRoomToDelete] = useState<AdminRoom | null>(null)
+  const [newRoomName, setNewRoomName] = useState("")
 
   const handleCreateRoom = () => {
-    console.log('Create Room clicked')
-    // Add your action here
+    if (!user) {
+      setShowLoginModal(true)
+      return
+    }
+    setCreateRoomDialogOpen(true)
   }
 
   const handleRoomPress = (roomId: number) => {
     console.log('Room pressed:', roomId)
-    // Navigate to room detail
+    navigate(`/admin/room/${roomId}`)
   }
 
   const handleLoginClick = () => {
     setShowLoginModal(true)
   }
 
-  // For demo purposes, show empty state when no rooms
-  const showEmptyState = true // Change to true to see empty state
+  const handleCreateRoomSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!user || !newRoomName.trim()) return
+
+    try {
+      await createRoomMutation.mutateAsync({
+        name: newRoomName.trim(),
+        admin_id: user.id,
+      })
+
+      setNewRoomName("")
+      setCreateRoomDialogOpen(false)
+    } catch (error) {
+      console.error("Error creating room:", error)
+    }
+  }
+
+  const handleDeleteClick = (e: React.MouseEvent, room: AdminRoom) => {
+    e.stopPropagation()
+    setRoomToDelete(room)
+    setDeleteDialogOpen(true)
+  }
+
+  const deleteRoom = async () => {
+    if (!roomToDelete) return
+
+    try {
+      await deleteRoomMutation.mutateAsync(roomToDelete.id)
+      setDeleteDialogOpen(false)
+      setRoomToDelete(null)
+    } catch (error) {
+      console.error("Error deleting room:", error)
+    }
+  }
+
+  // Show loading state while fetching data
+  if (adminRoomsLoading) {
+    return (
+      <div className="min-h-full bg-background flex items-center justify-center">
+        <div className="text-center">
+          <Loader2 className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4" />
+          <p className="text-muted-foreground">{t('common.loading')}</p>
+        </div>
+      </div>
+    )
+  }
+
+  // Determine if we should show empty state
+  const showEmptyState = !adminRooms || adminRooms.length === 0
 
   return (
     <div className="min-h-full bg-background pb-20">
@@ -122,7 +175,7 @@ export default function AdminPage() {
         ) : (
           // Room List - iOS Style
           <div className="space-y-4">
-            {mockRooms.map((room) => (
+            {adminRooms.map((room) => (
               <Card 
                 key={room.id}
                 className={cn(
@@ -143,12 +196,12 @@ export default function AdminPage() {
                         <div className="flex items-center gap-1">
                           <Users className="w-4 h-4" />
                           <span>
-                            {room.participantCount}
+                            {room.participant_count}
                           </span>
                         </div>
                         <div className="flex items-center gap-1">
                           <DollarSign className="w-4 h-4" />
-                          <span>${room.totalBalance.toFixed(2)}</span>
+                          <span>${room.total_expenses.toFixed(2)}</span>
                         </div>
                       </div>
                     </div>
@@ -167,6 +220,14 @@ export default function AdminPage() {
                         />
                       </svg>
                     </div>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      className="opacity-0 group-hover:opacity-100 transition-opacity text-destructive hover:text-destructive hover:bg-destructive/10 p-1 h-8 w-8"
+                      onClick={(e) => handleDeleteClick(e, room)}
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
                   </div>
                 </CardContent>
               </Card>
@@ -198,6 +259,77 @@ export default function AdminPage() {
       <Dialog open={showLoginModal} onOpenChange={setShowLoginModal}>
         <DialogContent className="p-0 mt-10 border-none">
           <AdminLogin onSuccess={() => setShowLoginModal(false)} />
+        </DialogContent>
+      </Dialog>
+
+      {/* Create Room Dialog */}
+      <Dialog open={createRoomDialogOpen} onOpenChange={setCreateRoomDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t('admin.dashboard.createRoomTitle')}</DialogTitle>
+            <DialogDescription>
+              {t('admin.dashboard.createRoomDescription')}
+            </DialogDescription>
+          </DialogHeader>
+          <form onSubmit={handleCreateRoomSubmit} className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="roomName">{t('admin.dashboard.roomName')}</Label>
+              <Input
+                id="roomName"
+                value={newRoomName}
+                onChange={(e) => setNewRoomName(e.target.value)}
+                placeholder={t('admin.dashboard.roomNamePlaceholder')}
+                required
+              />
+            </div>
+            <div className="flex justify-end space-x-2">
+              <Button
+                type="button"
+                variant="ghost"
+                onClick={() => setCreateRoomDialogOpen(false)}
+              >
+                {t('common.cancel')}
+              </Button>
+              <Button type="submit" disabled={createRoomMutation.isPending}>
+                {createRoomMutation.isPending 
+                  ? t('admin.dashboard.creating')
+                  : t('common.create')}
+              </Button>
+            </div>
+          </form>
+        </DialogContent>
+      </Dialog>
+
+      {/* Delete Room Dialog */}
+      <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t('admin.dashboard.deleteRoom')}</DialogTitle>
+            <DialogDescription>
+              {t('admin.dashboard.deleteRoomConfirm', { name: roomToDelete?.name })}
+            </DialogDescription>
+          </DialogHeader>
+          <div className="flex justify-end space-x-2">
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={() => {
+                setDeleteDialogOpen(false)
+                setRoomToDelete(null)
+              }}
+            >
+              {t('common.cancel')}
+            </Button>
+            <Button
+              variant="destructive"
+              onClick={deleteRoom}
+              disabled={deleteRoomMutation.isPending}
+            >
+              {deleteRoomMutation.isPending 
+                ? t('admin.dashboard.deleting')
+                : t('common.delete')}
+            </Button>
+          </div>
         </DialogContent>
       </Dialog>
     </div>

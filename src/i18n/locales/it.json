@@ -252,6 +252,8 @@
         "namePlaceholder": "es., Mario Rossi",
         "groupSelect": "Assegna a un Gruppo (opzionale)",
         "noGroup": "Individuale (nessun gruppo)",
+        "createNewGroup": "Crea Nuovo Gruppo",
+        "joinAsParticipant": "Unisciti come Partecipante",
         "adding": "Aggiunta in corso...",
         "cancel": "Annulla",
         "tokenStatus": {
