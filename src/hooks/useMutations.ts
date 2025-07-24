@@ -25,6 +25,7 @@ interface CreateParticipantData {
   name: string
   roomId: number
   groupId: number | null
+  admin_user_id?: string | null
 }
 
 interface CreateGroupData {
@@ -136,7 +137,8 @@ export function useCreateParticipant() {
       const participantData = {
         name: data.name.trim(),
         room_id: data.roomId,
-        group_id: data.groupId
+        group_id: data.groupId,
+        admin_user_id: data.admin_user_id || null
       }
 
       const { data: createdParticipant, error } = await supabase

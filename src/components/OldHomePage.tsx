@@ -4,8 +4,8 @@ import { useTranslation } from "react-i18next";
 import { useLanguage } from "@/hooks/useLanguage";
 import { useParticipant } from "@/contexts/ParticipantContext";
 import { useAuth } from "@/hooks/useAuth";
-import { useAdminRooms } from "@/hooks/useRoomData";
-import { useCreateRoom, useDeleteRoom } from "@/hooks/useMutations";
+import { useAdminParticipantRooms } from "@/hooks/useRoomData";
+import { useCreateRoom } from "@/hooks/useMutations";
 import { supabase } from "@/lib/supabase";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -25,36 +25,13 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import {
-  Drawer,
-  DrawerContent,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerDescription,
-  DrawerClose,
-} from "@/components/ui/drawer";
-import {
   Users,
   Coins,
-  Trash2,
-  Download,
-  X,
   Loader2,
   ArrowRight,
-  LogOut,
 } from "lucide-react";
-import { IOSShareIcon, IOSAddToHomeIcon } from "@/components/ui/ios-icons";
-import { canInstallPWA } from "@/lib/utils";
-import type { BeforeInstallPromptEvent } from "@/types/pwa";
 import type { AccessedRoom } from "@/types/participant";
 import { useQueryClient } from "@tanstack/react-query";
-
-interface AdminRoom {
-  id: number;
-  name: string;
-  created_at: string;
-  participant_count: number;
-  total_expenses: number;
-}
 
 interface ParticipantWithRoom {
   id: number;
@@ -79,7 +56,7 @@ export default function OldHomePage() {
   const { t } = useTranslation();
   const { currentLanguage, setLanguage } = useLanguage();
   const navigate = useNavigate();
-  const { user, signIn, signUp, signOut } = useAuth();
+  const { user, signIn, signUp } = useAuth();
   const {
     participantId,
     roomId,
@@ -87,22 +64,15 @@ export default function OldHomePage() {
     isLoading: participantLoading,
     setParticipant,
   } = useParticipant();
-  const { data: adminRooms, isLoading: adminRoomsLoading } = useAdminRooms(
+  const { data: adminParticipantRooms } = useAdminParticipantRooms(
     user?.id
   );
   const createRoomMutation = useCreateRoom();
-  const deleteRoomMutation = useDeleteRoom();
   const queryClient = useQueryClient();
-  const [deferredPrompt, setDeferredPrompt] =
-    useState<BeforeInstallPromptEvent | null>(null);
-  const [showInstallPrompt, setShowInstallPrompt] = useState(false);
-  const [drawerOpen, setDrawerOpen] = useState(false);
   const [code, setCode] = useState("");
   const [codeError, setCodeError] = useState("");
   const [newRoomName, setNewRoomName] = useState("");
   const [createRoomDialogOpen, setCreateRoomDialogOpen] = useState(false);
-  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
-  const [roomToDelete, setRoomToDelete] = useState<AdminRoom | null>(null);
 
   // Auth state
   const [email, setEmail] = useState("");
@@ -118,82 +88,6 @@ export default function OldHomePage() {
   const [validatedParticipant, setValidatedParticipant] =
     useState<ValidatedParticipant | null>(null);
   const [isEntering, setIsEntering] = useState(false);
-
-  // Detect device type
-  const isIOS =
-    /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-  const isAndroid = /Android/.test(navigator.userAgent);
-
-  const [hasDrawerBeenDismissed, setHasDrawerBeenDismissed] = useState(() => {
-    return sessionStorage.getItem("pwa_drawer_dismissed") === "true";
-  });
-
-  // Show install prompt for iOS devices
-  useEffect(() => {
-    if (isIOS && canInstallPWA() && !hasDrawerBeenDismissed) {
-      setShowInstallPrompt(true);
-    }
-  }, [isIOS, hasDrawerBeenDismissed]);
-
-  // Handle PWA installation prompt
-  useEffect(() => {
-    const handleBeforeInstallPrompt = (e: BeforeInstallPromptEvent) => {
-      e.preventDefault();
-      setDeferredPrompt(e);
-      if (canInstallPWA() && !hasDrawerBeenDismissed) {
-        setShowInstallPrompt(true);
-      }
-    };
-
-    if (isAndroid || (!isIOS && !isAndroid)) {
-      window.addEventListener(
-        "beforeinstallprompt",
-        handleBeforeInstallPrompt as EventListener
-      );
-    }
-
-    return () => {
-      if (isAndroid || (!isIOS && !isAndroid)) {
-        window.removeEventListener(
-          "beforeinstallprompt",
-          handleBeforeInstallPrompt as EventListener
-        );
-      }
-    };
-  }, [isAndroid, isIOS, hasDrawerBeenDismissed]);
-
-  // Show install drawer after delay
-  useEffect(() => {
-    if (showInstallPrompt && !hasDrawerBeenDismissed) {
-      const timer = setTimeout(() => {
-        setDrawerOpen(true);
-      }, 500);
-      return () => clearTimeout(timer);
-    } else {
-      setDrawerOpen(false);
-    }
-  }, [showInstallPrompt, hasDrawerBeenDismissed]);
-
-  // Handle drawer close
-  const handleDrawerClose = () => {
-    setDrawerOpen(false);
-    setHasDrawerBeenDismissed(true);
-    sessionStorage.setItem("pwa_drawer_dismissed", "true");
-  };
-
-  // Handle PWA installation
-  const handleInstall = async () => {
-    if (!isIOS && deferredPrompt) {
-      await deferredPrompt.prompt();
-      const choiceResult = await deferredPrompt.userChoice;
-      if (choiceResult.outcome === "accepted") {
-        setShowInstallPrompt(false);
-        setHasDrawerBeenDismissed(true);
-        sessionStorage.setItem("pwa_drawer_dismissed", "true");
-      }
-      setDeferredPrompt(null);
-    }
-  };
 
   // Pre-fill join code from hashbang (for PWA/sessionless onboarding)
   useEffect(() => {
@@ -341,7 +235,7 @@ export default function OldHomePage() {
   };
 
   // Show loading while context initializes
-  if (participantLoading || adminRoomsLoading) {
+  if (participantLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
@@ -433,24 +327,6 @@ export default function OldHomePage() {
       setCreateRoomDialogOpen(false);
     } catch (error) {
       console.error("Error creating room:", error);
-    }
-  };
-
-  const handleDeleteClick = (e: React.MouseEvent, room: AdminRoom) => {
-    e.stopPropagation();
-    setRoomToDelete(room);
-    setDeleteDialogOpen(true);
-  };
-
-  const deleteRoom = async () => {
-    if (!roomToDelete) return;
-
-    try {
-      await deleteRoomMutation.mutateAsync(roomToDelete.id);
-      setDeleteDialogOpen(false);
-      setRoomToDelete(null);
-    } catch (error) {
-      console.error("Error deleting room:", error);
     }
   };
 
@@ -615,30 +491,21 @@ export default function OldHomePage() {
           </footer>
         )}
 
-        {/* Admin Rooms */}
-        {user && adminRooms && (
+        {/* Admin Participant Rooms */}
+        {user && adminParticipantRooms && adminParticipantRooms.length > 0 && (
           <Card>
-            <CardHeader className="flex flex-row items-center justify-between">
+            <CardHeader>
               <CardTitle className="text-lg">
-                {t('common.loggedInAs', { email: user.email })}
+                {t('home.adminParticipantRooms')}
               </CardTitle>
-              <Button 
-                variant="ghost" 
-                size="sm"
-                onClick={() => signOut()}
-                className="text-muted-foreground hover:text-foreground"
-              >
-                <LogOut className="h-4 w-4 mr-2" />
-                {t('common.signOut')}
-              </Button>
             </CardHeader>
             <CardContent>
               <div className="space-y-2">
-                {adminRooms.map((room) => (
+                {adminParticipantRooms.map((room) => (
                   <div
                     key={room.id}
                     className="w-full relative group flex items-center p-3 rounded-md hover:bg-accent cursor-pointer"
-                    onClick={() => navigate(`/admin/room/${room.id}`)}
+                    onClick={() => navigate(`/room/${room.id}`)}
                   >
                     <div className="flex-1">
                       <div className="font-medium">{room.name}</div>
@@ -651,26 +518,13 @@ export default function OldHomePage() {
                           <Coins className="h-3 w-3 mr-1" />$
                           {room.total_expenses.toFixed(2)}
                         </span>
+                        <span className="text-xs text-primary">
+                          {t('home.joinedAs', { name: room.participant_name })}
+                        </span>
                       </div>
                     </div>
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      className="opacity-0 group-hover:opacity-100 transition-opacity text-destructive hover:text-destructive hover:bg-destructive/10 p-1 h-8 w-8"
-                      onClick={(e) => handleDeleteClick(e, room)}
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
                   </div>
                 ))}
-                {/* Create Room CTA */}
-                <Button
-                  onClick={handleCreateRoom}
-                  variant="secondary"
-                  className=""
-                >
-                  {t('home.createRoom')}
-                </Button>
               </div>
             </CardContent>
           </Card>
@@ -774,83 +628,6 @@ export default function OldHomePage() {
             </form>
           </DialogContent>
         </Dialog>
-
-        {/* Delete Room Dialog */}
-        <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>{t('room.delete.title')}</DialogTitle>
-              <DialogDescription>
-                {t('room.delete.description', { roomName: roomToDelete?.name })}
-              </DialogDescription>
-            </DialogHeader>
-            <div className="flex justify-end space-x-2">
-              <Button
-                type="button"
-                variant="ghost"
-                onClick={() => {
-                  setDeleteDialogOpen(false);
-                  setRoomToDelete(null);
-                }}
-              >
-                {t('common.cancel')}
-              </Button>
-              <Button
-                variant="destructive"
-                onClick={deleteRoom}
-                disabled={deleteRoomMutation.isPending}
-              >
-                {deleteRoomMutation.isPending 
-                  ? t('room.delete.deleting')
-                  : t('common.delete')}
-              </Button>
-            </div>
-          </DialogContent>
-        </Dialog>
-
-        {/* PWA Install Drawer */}
-        <Drawer open={drawerOpen} onOpenChange={handleDrawerClose}>
-          <DrawerContent className="">
-            <DrawerHeader className="relative">
-              <DrawerTitle>{t('pwa.install.title')}</DrawerTitle>
-              <DrawerDescription>
-                {t(`pwa.install.description.${isIOS ? 'ios' : 'other'}`)}
-              </DrawerDescription>
-              <DrawerClose className="absolute right-2 top-[-18px]">
-                <X className="h-4 w-4" />
-                <span className="sr-only">{t('common.close')}</span>
-              </DrawerClose>
-            </DrawerHeader>
-            <div className="p-4 space-y-4">
-              {isIOS ? (
-                <div className="space-y-4">
-                  <p className="text-sm text-muted-foreground">
-                    {t('pwa.install.iosInstructions.title')}
-                  </p>
-                  <ol className="text-sm text-muted-foreground list-decimal list-inside space-y-2">
-                    <li className="flex items-center gap-2">
-                      {t('pwa.install.iosInstructions.step1')}
-                      <IOSShareIcon className="h-5 w-5" />
-                    </li>
-                    <li className="flex items-center gap-2">
-                      {t('pwa.install.iosInstructions.step2')}
-                      <IOSAddToHomeIcon className="h-5 w-5" />
-                    </li>
-                    <li>{t('pwa.install.iosInstructions.step3')}</li>
-                  </ol>
-                  <p className="text-xs text-muted-foreground/80">
-                    {t('pwa.install.iosInstructions.note')}
-                  </p>
-                </div>
-              ) : (
-                <Button className="w-full" onClick={handleInstall}>
-                  <Download className="mr-2 h-4 w-4" />
-                  {t('pwa.install.installButton')}
-                </Button>
-              )}
-            </div>
-          </DrawerContent>
-        </Drawer>
       </div>
     </div>
   );

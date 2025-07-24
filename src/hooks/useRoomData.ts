@@ -21,6 +21,7 @@ interface Participant {
   token_used: boolean
   created_at: string
   group_id: number | null
+  admin_user_id: string | null
   groups?: { name: string } | null
 }
 
@@ -47,6 +48,14 @@ interface AdminRoom {
   created_at: string
   participant_count: number
   total_expenses: number
+  participant_name?: string // Optional for admin participant rooms
+}
+
+interface RoomWithParticipants {
+  id: number
+  name: string
+  created_at: string
+  participants: { id: number }[]
 }
 
 export function useRoomData(roomId: string | undefined, userId: string | undefined) {
@@ -126,23 +135,65 @@ export function useAdminRooms(userId: string | undefined) {
           id,
           name,
           created_at,
-          participants(id),
-          expenses(amount)
+          participants!inner(id)
         `)
         .eq('admin_id', userId)
         .order('created_at', { ascending: false })
 
       if (error) throw error
 
-      const roomsWithStats = data?.map(room => ({
-        ...room,
+      // Transform the data to match AdminRoom interface
+      return (data || []).map((room: RoomWithParticipants) => ({
+        id: room.id,
+        name: room.name,
+        created_at: room.created_at,
         participant_count: room.participants?.length || 0,
-        total_expenses: room.expenses?.reduce((sum: number, exp: { amount: number }) => sum + (exp.amount || 0), 0) || 0
-      })) || []
-
-      return roomsWithStats
+        total_expenses: 0 // We'll calculate this separately if needed
+      }))
     },
     enabled: !!userId,
-    staleTime: 1000 * 30, // 30 seconds
+    staleTime: 1000 * 60, // 1 minute
+  })
+}
+
+export function useAdminParticipantRooms(userId: string | undefined) {
+  return useQuery({
+    queryKey: ['admin-participant-rooms', userId],
+    queryFn: async (): Promise<AdminRoom[]> => {
+      if (!userId) {
+        throw new Error('User ID is required')
+      }
+
+      const { data, error } = await supabase
+        .from('participants')
+        .select(`
+          id,
+          name,
+          room_id,
+          rooms!inner(
+            id,
+            name,
+            created_at,
+            participants(id)
+          )
+        `)
+        .eq('admin_user_id', userId)
+        .order('created_at', { ascending: false })
+
+      if (error) throw error
+
+      // Transform the data to match AdminRoom interface
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      return (data || []).map((participant: any) => ({
+        id: participant.rooms.id,
+        name: participant.rooms.name,
+        created_at: participant.rooms.created_at,
+        participant_count: participant.rooms.participants?.length || 0,
+        total_expenses: 0, // We'll calculate this separately if needed
+        participant_name: participant.name // Add participant name for display
+      }))
+    },
+    enabled: !!userId,
+    staleTime: 1000 * 60, // 1 minute
   })
 } 

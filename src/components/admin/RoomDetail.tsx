@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
-import { Plus, Copy, Link as LinkIcon, Users, Coins, Check, Trash2, RotateCcw, ArrowLeft } from 'lucide-react'
+import { Plus, Copy, Link as LinkIcon, Users, Coins, Check, Trash2, RotateCcw, ArrowLeft, Crown } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 export default function RoomDetail() {
@@ -31,6 +31,7 @@ export default function RoomDetail() {
     setNewParticipantName('')
     setSelectedGroupId('none')
     setNewGroupName('')
+    setLinkAsAdminParticipant(false)
   }
 
   // Local state for forms
@@ -38,6 +39,7 @@ export default function RoomDetail() {
   const [newParticipantName, setNewParticipantName] = useState('')
   const [newGroupName, setNewGroupName] = useState('')
   const [selectedGroupId, setSelectedGroupId] = useState('none')
+  const [linkAsAdminParticipant, setLinkAsAdminParticipant] = useState(false)
   const [editingGroupId, setEditingGroupId] = useState<number | null>(null)
   const [removingId, setRemovingId] = useState<number | null>(null)
   const [copiedToken, setCopiedToken] = useState<string | null>(null)
@@ -77,6 +79,9 @@ export default function RoomDetail() {
   const groupCount = groups.length
   const totalExpenses = expenses.reduce((sum, expense) => sum + expense.amount, 0)
 
+  // Check if admin participant already exists
+  const hasAdminParticipant = participants.some(participant => participant.admin_user_id === user?.id)
+
   // Helper function to get selected group name
   const getSelectedGroupName = () => {
     if (selectedGroupId === 'none') return 'Individual'
@@ -90,13 +95,24 @@ export default function RoomDetail() {
 
     try {
       const groupId = selectedGroupId !== 'none' ? parseInt(selectedGroupId) : null
-      await createParticipantMutation.mutateAsync({
+      
+      // Create the participant
+      const createdParticipant = await createParticipantMutation.mutateAsync({
         name: newParticipantName.trim(),
         roomId: room.id,
-        groupId
+        groupId,
+        admin_user_id: linkAsAdminParticipant ? user?.id : null
       })
+
+      // Handle admin participant logic
+      if (linkAsAdminParticipant) {
+        console.log('Admin participant created:', createdParticipant)
+        // TODO: Redirect to participant view
+      }
+
       setNewParticipantName('')
       setSelectedGroupId('none')
+      setLinkAsAdminParticipant(false)
       setDialogOpen(false)
     } catch (error) {
       console.error('Error creating participant:', error)
@@ -284,7 +300,12 @@ export default function RoomDetail() {
                         {participants.map((participant) => (
                           <div key={participant.id} className="flex items-center justify-between p-3 rounded-lg hover:bg-muted/50 transition-colors group">
                             <div className="flex-1 min-w-0">
-                              <span className="font-medium text-foreground truncate block">{participant.name}</span>
+                              <div className="flex items-center gap-2">
+                                <span className="font-medium text-foreground truncate block">{participant.name}</span>
+                                {participant.admin_user_id === user?.id && (
+                                  <Crown className="h-4 w-4 text-amber-500 flex-shrink-0" />
+                                )}
+                              </div>
                               <div className="flex items-center gap-2 mt-1">
                                 <span className="font-mono text-xs bg-muted px-2 py-1 rounded-md">{participant.access_token}</span>
                                 <span className={cn(
@@ -367,7 +388,12 @@ export default function RoomDetail() {
                       {ungroupedParticipants.map((participant) => (
                         <div key={participant.id} className="flex items-center justify-between p-3 rounded-lg hover:bg-muted/50 transition-colors group">
                           <div className="flex-1 min-w-0">
-                            <span className="font-medium text-foreground truncate block">{participant.name}</span>
+                            <div className="flex items-center gap-2">
+                              <span className="font-medium text-foreground truncate block">{participant.name}</span>
+                              {participant.admin_user_id === user?.id && (
+                                <Crown className="h-4 w-4 text-amber-500 flex-shrink-0" />
+                              )}
+                            </div>
                             <div className="flex items-center gap-2 mt-1">
                               <span className="font-mono text-xs bg-muted px-2 py-1 rounded-md">{participant.access_token}</span>
                               <span className={cn(
@@ -564,6 +590,32 @@ export default function RoomDetail() {
                         </Button>
                       </div>
                     </div>
+                  </div>
+
+                  {/* Admin Participant Checkbox */}
+                  <div className="flex items-center space-x-3 p-4 rounded-lg bg-muted/30 border border-border/50">
+                    <input
+                      type="checkbox"
+                      id="linkAsAdminParticipant"
+                      checked={linkAsAdminParticipant}
+                      onChange={(e) => setLinkAsAdminParticipant(e.target.checked)}
+                      disabled={hasAdminParticipant}
+                      className="h-4 w-4 text-primary border-border rounded focus:ring-primary focus:ring-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                    />
+                    <Label 
+                      htmlFor="linkAsAdminParticipant" 
+                      className={cn(
+                        "text-sm font-medium cursor-pointer",
+                        hasAdminParticipant && "opacity-50 cursor-not-allowed"
+                      )}
+                    >
+                      Link my account to this participant
+                      {hasAdminParticipant && (
+                        <span className="block text-xs text-muted-foreground mt-1">
+                          You already have a linked participant in this room
+                        </span>
+                      )}
+                    </Label>
                   </div>
 
                   {/* Action Buttons */}
