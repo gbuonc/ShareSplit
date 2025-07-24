@@ -219,9 +219,10 @@ export function useCreateRoom() {
 
       if (error) throw error
     },
-    onSuccess: () => {
+    onSuccess: (_, variables) => {
       // Invalidate admin dashboard queries to refetch the room list
-      queryClient.invalidateQueries({ queryKey: ['admin-rooms'] })
+      // Use the specific user ID to invalidate the correct query
+      queryClient.invalidateQueries({ queryKey: ['admin-rooms', variables.admin_id] })
     },
   })
 }
@@ -239,7 +240,8 @@ export function useDeleteRoom() {
       if (error) throw error
     },
     onSuccess: () => {
-      // Invalidate admin dashboard queries
+      // Invalidate all admin dashboard queries since we don't have the user ID here
+      // This will invalidate all admin-rooms queries for all users
       queryClient.invalidateQueries({ queryKey: ['admin-rooms'] })
     },
   })

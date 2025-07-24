@@ -237,6 +237,12 @@
         "createGroup": "Crea Gruppo",
         "addParticipant": "Aggiungi Partecipante"
       },
+      "delete": {
+        "title": "Elimina Stanza",
+        "description": "Sei sicuro di voler eliminare questa stanza? Questa azione non può essere annullata e eliminerà tutti i partecipanti e le spese.",
+        "confirm": "Elimina Stanza",
+        "cancel": "Annulla"
+      },
       "group": {
         "title": "Crea Nuovo Gruppo",
         "description": "Crea un gruppo per organizzare i partecipanti per i calcoli dei saldi.",
@@ -256,7 +262,7 @@
         "noGroup": "Individuale (nessun gruppo)",
         "createNewGroup": "Crea Nuovo Gruppo",
         "joinAsParticipant": "Unisciti come Partecipante",
-        "adding": "Aggiunta in corso...",
+        "adding": "Aggiungendo...",
         "cancel": "Annulla",
         "tokenStatus": {
           "used": "Usato",
@@ -269,13 +275,18 @@
         "action": "Aggiungi Primo Partecipante"
       },
       "participants": {
-        "individual": "Partecipanti Individuali",
+        "individual": "Individuali",
         "actions": {
           "copyLink": "Copia link di accesso",
-          "copyToken": "Copia token",
+          "copyToken": "Copia token di accesso",
           "regenerateToken": "Rigenera token",
-          "remove": "Rimuovi partecipante"
+          "remove": "Rimuovi partecipante",
+          "share": "Condividi link di accesso"
         }
+      },
+      "share": {
+        "title": "Unisciti alla Stanza",
+        "text": "Unisciti a {{room}} come {{name}}"
       },
       "expenses": {
         "title": "Spese",

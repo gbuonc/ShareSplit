@@ -135,7 +135,7 @@ export function useAdminRooms(userId: string | undefined) {
           id,
           name,
           created_at,
-          participants!inner(id)
+          participants(id)
         `)
         .eq('admin_id', userId)
         .order('created_at', { ascending: false })

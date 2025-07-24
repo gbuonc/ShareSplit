@@ -237,6 +237,12 @@
         "createGroup": "Create Group",
         "addParticipant": "Add Participant"
       },
+      "delete": {
+        "title": "Delete Room",
+        "description": "Are you sure you want to delete this room? This action cannot be undone and will delete all participants and expenses.",
+        "confirm": "Delete Room",
+        "cancel": "Cancel"
+      },
       "group": {
         "title": "Create New Group",
         "description": "Create a group to organize participants for balance calculations.",
@@ -251,8 +257,8 @@
         "title": "Add New Participant",
         "description": "Add a new participant to this room.",
         "name": "Participant Name",
-        "namePlaceholder": "e.g., John Doe",
-        "groupSelect": "Assign to Group (optional)",
+        "namePlaceholder": "Enter participant name",
+        "groupSelect": "Select Group",
         "noGroup": "Individual (no group)",
         "createNewGroup": "Create New Group",
         "joinAsParticipant": "Join as Participant",
@@ -269,13 +275,18 @@
         "action": "Add First Participant"
       },
       "participants": {
-        "individual": "Individual Participants",
+        "individual": "Individual",
         "actions": {
           "copyLink": "Copy access link",
-          "copyToken": "Copy token",
+          "copyToken": "Copy access token",
           "regenerateToken": "Regenerate token",
-          "remove": "Remove participant"
+          "remove": "Remove participant",
+          "share": "Share access link"
         }
+      },
+      "share": {
+        "title": "Join Room",
+        "text": "Join {{room}} as {{name}}"
       },
       "expenses": {
         "title": "Expenses",

@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Plus, Users, DollarSign, Shield, LogIn, Trash2, Loader2 } from 'lucide-react'
+import { Plus, Users, DollarSign, Shield, LogIn, Loader2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '@/hooks/useAuth'
 import { useAdminRooms } from '@/hooks/useRoomData'
-import { useCreateRoom, useDeleteRoom } from '@/hooks/useMutations'
+import { useCreateRoom } from '@/hooks/useMutations'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
@@ -12,14 +12,6 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { cn } from '@/lib/utils'
 import AdminLogin from '@/components/admin/AdminLogin'
-
-interface AdminRoom {
-  id: number
-  name: string
-  created_at: string
-  participant_count: number
-  total_expenses: number
-}
 
 export default function AdminPage() {
   const { t } = useTranslation()
@@ -30,12 +22,9 @@ export default function AdminPage() {
   // Room data and mutations
   const { data: adminRooms, isLoading: adminRoomsLoading } = useAdminRooms(user?.id)
   const createRoomMutation = useCreateRoom()
-  const deleteRoomMutation = useDeleteRoom()
   
   // Dialog states
   const [createRoomDialogOpen, setCreateRoomDialogOpen] = useState(false)
-  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false)
-  const [roomToDelete, setRoomToDelete] = useState<AdminRoom | null>(null)
   const [newRoomName, setNewRoomName] = useState("")
 
   const handleCreateRoom = () => {
@@ -69,24 +58,6 @@ export default function AdminPage() {
       setCreateRoomDialogOpen(false)
     } catch (error) {
       console.error("Error creating room:", error)
-    }
-  }
-
-  const handleDeleteClick = (e: React.MouseEvent, room: AdminRoom) => {
-    e.stopPropagation()
-    setRoomToDelete(room)
-    setDeleteDialogOpen(true)
-  }
-
-  const deleteRoom = async () => {
-    if (!roomToDelete) return
-
-    try {
-      await deleteRoomMutation.mutateAsync(roomToDelete.id)
-      setDeleteDialogOpen(false)
-      setRoomToDelete(null)
-    } catch (error) {
-      console.error("Error deleting room:", error)
     }
   }
 
@@ -205,29 +176,26 @@ export default function AdminPage() {
                         </div>
                       </div>
                     </div>
-                    <div className="flex items-center justify-center w-8 h-8 rounded-full bg-muted/50 group-hover:bg-muted transition-colors">
-                      <svg 
-                        className="w-4 h-4 text-muted-foreground" 
-                        fill="none" 
-                        stroke="currentColor" 
-                        viewBox="0 0 24 24"
-                      >
-                        <path 
-                          strokeLinecap="round" 
-                          strokeLinejoin="round" 
-                          strokeWidth={2} 
-                          d="M9 5l7 7-7 7" 
-                        />
-                      </svg>
+                    
+                    {/* Action Buttons */}
+                    <div className="flex items-center gap-2">
+                      
+                      <div className="flex items-center justify-center w-8 h-8 rounded-full bg-muted/50 group-hover:bg-muted transition-colors">
+                        <svg 
+                          className="w-4 h-4 text-muted-foreground" 
+                          fill="none" 
+                          stroke="currentColor" 
+                          viewBox="0 0 24 24"
+                        >
+                          <path 
+                            strokeLinecap="round" 
+                            strokeLinejoin="round" 
+                            strokeWidth={2} 
+                            d="M9 5l7 7-7 7" 
+                          />
+                        </svg>
+                      </div>
                     </div>
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      className="opacity-0 group-hover:opacity-100 transition-opacity text-destructive hover:text-destructive hover:bg-destructive/10 p-1 h-8 w-8"
-                      onClick={(e) => handleDeleteClick(e, room)}
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
                   </div>
                 </CardContent>
               </Card>
@@ -297,39 +265,6 @@ export default function AdminPage() {
               </Button>
             </div>
           </form>
-        </DialogContent>
-      </Dialog>
-
-      {/* Delete Room Dialog */}
-      <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>{t('admin.dashboard.deleteRoom')}</DialogTitle>
-            <DialogDescription>
-              {t('admin.dashboard.deleteRoomConfirm', { name: roomToDelete?.name })}
-            </DialogDescription>
-          </DialogHeader>
-          <div className="flex justify-end space-x-2">
-            <Button
-              type="button"
-              variant="ghost"
-              onClick={() => {
-                setDeleteDialogOpen(false)
-                setRoomToDelete(null)
-              }}
-            >
-              {t('common.cancel')}
-            </Button>
-            <Button
-              variant="destructive"
-              onClick={deleteRoom}
-              disabled={deleteRoomMutation.isPending}
-            >
-              {deleteRoomMutation.isPending 
-                ? t('admin.dashboard.deleting')
-                : t('common.delete')}
-            </Button>
-          </div>
         </DialogContent>
       </Dialog>
     </div>
