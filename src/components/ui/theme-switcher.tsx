@@ -20,7 +20,6 @@ export function ThemeSwitcher({ className }: ThemeSwitcherProps) {
     return (
       <Button
         variant="ghost"
-        size="sm"
         disabled
         className={className}
       >
@@ -32,7 +31,6 @@ export function ThemeSwitcher({ className }: ThemeSwitcherProps) {
   return (
     <Button
       variant="ghost"
-      size="sm"
       onClick={handleThemeToggle}
       className={className}
     >

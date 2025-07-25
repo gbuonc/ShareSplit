@@ -40,24 +40,6 @@
       "title": "Impostazioni"
     }
   },
-  "admin": {
-    "dashboard": {
-      "title": "Dashboard Admin",
-      "subtitle": "Gestisci le tue stanze di condivisione spese",
-      "emptyState": {
-        "title": "Nessuna stanza ancora",
-        "description": "Crea la tua prima stanza di condivisione spese per iniziare. Potrai aggiungere partecipanti, tracciare le spese e gestire i saldi.",
-        "action": "Crea la Tua Prima Stanza"
-      },
-      "notLoggedIn": {
-        "title": "Registrati per creare e gestire stanze",
-        "description": "Crea un account per iniziare a costruire stanze di condivisione spese. Potrai aggiungere partecipanti, tracciare le spese e gestire i saldi.",
-        "action": "Registrati / Accedi"
-      },
-      "participants": "partecipanti",
-      "participant": "partecipante"
-    }
-  },
   "settings": {
     "preferences": "Preferenze",
     "language": "Lingua",
@@ -224,18 +206,25 @@
         "description": "Crea la tua prima stanza di condivisione spese per iniziare. Potrai aggiungere partecipanti, tracciare le spese e gestire i saldi.",
         "action": "Crea la Tua Prima Stanza"
       },
-      "notLoggedIn": {
-        "title": "Registrati per creare e gestire stanze",
-        "description": "Crea un account per iniziare a costruire stanze di condivisione spese. Potrai aggiungere partecipanti, tracciare le spese e gestire i saldi.",
-        "action": "Registrati / Accedi"
-      },
       "loading": "Caricamento stanze...",
       "error": "Errore nel caricamento delle stanze. Riprova.",
       "stats": {
         "participant": "partecipante",
         "participants": "partecipanti",
         "created": "Creata il {{date}}"
-      }
+      },
+      "emptyState": {
+        "title": "Nessuna stanza ancora",
+        "description": "Crea la tua prima stanza di condivisione spese per iniziare. Potrai aggiungere partecipanti, tracciare le spese e gestire i saldi.",
+        "action": "Crea la Tua Prima Stanza"
+      },
+      "notLoggedIn": {
+        "title": "Registrati per creare e gestire stanze",
+        "description": "Crea un account per iniziare a costruire stanze di condivisione spese. Potrai aggiungere partecipanti, tracciare le spese e gestire i saldi.",
+        "action": "Registrati / Accedi"
+      },
+      "participants": "partecipanti",
+      "participant": "partecipante"
     },
     "roomDetail": {
       "loading": "Caricamento dati della stanza...",
@@ -331,16 +320,6 @@
         "placeholder": "Inserisci nuovo nome...",
         "cancel": "Annulla",
         "confirm": "Rinomina"
-      },
-      "group": {
-        "title": "Crea Nuovo Gruppo",
-        "description": "Crea un gruppo per organizzare i partecipanti per i calcoli dei saldi.",
-        "name": "Nome del Gruppo",
-        "namePlaceholder": "es., Coppia A, Coinquilini",
-        "creating": "Creazione in corso...",
-        "cancel": "Annulla",
-        "edit": "Modifica",
-        "done": "Fatto"
       },
       "expenses": {
         "title": "Spese",

@@ -6,7 +6,6 @@ import { useNavigate } from 'react-router-dom'
 
 interface UserProfileProps {
   onLoginClick: () => void
-  onSignupClick: () => void
   className?: string
 }
 
