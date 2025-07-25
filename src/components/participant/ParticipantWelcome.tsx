@@ -139,10 +139,9 @@ export default function ParticipantWelcome() {
             disabled={isEntering}
           >
             {isEntering ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                {t('common.entering')}
-              </>
+              
+              <Loader2 className="mr-2 h-4 w-4 animate-spin border-primary" />
+              
             ) : (
               <>
                 {t('common.enterRoom')}

@@ -23,8 +23,7 @@ export function ThemeSwitcher({ className }: ThemeSwitcherProps) {
         disabled
         className={className}
       >
-        <Loader2 className="h-[1.2rem] w-[1.2rem] animate-spin" />
-        <span className="sr-only">Loading theme</span>
+        <Loader2 className="h-[1.2rem] w-[1.2rem] animate-spin border-primary" />
       </Button>
     )
   }

@@ -384,10 +384,9 @@ export default function OldHomePage() {
                 disabled={isEntering}
               >
                 {isEntering ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    {t('common.entering')}
-                  </>
+                  
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin border-primary" />
+                   
                 ) : (
                   <>
                     {t('common.enterRoom')}
@@ -411,7 +410,7 @@ export default function OldHomePage() {
             <CardContent>
               {isValidating ? (
                 <div className="text-center py-4">
-                  <Loader2 className="h-8 w-8 animate-spin mx-auto mb-4" />
+                  <Loader2 className="h-8 w-8 animate-spin mx-auto mb-4 border-primary" />
                   <p className="text-muted-foreground">
                     {t('common.validating')}
                   </p>

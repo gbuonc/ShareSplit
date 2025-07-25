@@ -15,7 +15,7 @@ import AdminLogin from '@/components/admin/AdminLogin'
 
 export default function AdminPage() {
   const { t } = useTranslation()
-  const { user } = useAuth()
+  const { user, loading: authLoading } = useAuth()
   const [showLoginModal, setShowLoginModal] = useState(false)
   const navigate = useNavigate()
   
@@ -61,20 +61,41 @@ export default function AdminPage() {
     }
   }
 
-  // Show loading state while fetching data
-  if (adminRoomsLoading) {
+  // Debug logging
+  console.log('AdminPage render:', {
+    authLoading,
+    adminRoomsLoading,
+    user: !!user,
+    adminRooms: adminRooms?.length || 0,
+    showEmptyState: !adminRooms || adminRooms.length === 0
+  })
+
+  // Early return with loading spinner if adminRooms is undefined (prevents flickering)
+  if (adminRooms === undefined) {
+    console.log('AdminPage: Early return - adminRooms undefined')
     return (
       <div className="min-h-full bg-background flex items-center justify-center">
         <div className="text-center">
-          <Loader2 className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4" />
-          <p className="text-muted-foreground">{t('common.loading')}</p>
+          <Loader2 className="animate-spin h-8 w-8 text-primary mx-auto mb-4" />
+        </div>
+      </div>
+    )
+  }
+
+  // Show loading state while fetching data or auth is loading
+  if (authLoading || adminRoomsLoading) {
+    console.log('AdminPage: Showing loading spinner')
+    return (
+      <div className="min-h-full bg-background flex items-center justify-center">
+        <div className="text-center">
+          <Loader2 className="animate-spin h-8 w-8 text-primary mx-auto mb-4" />
         </div>
       </div>
     )
   }
 
   // Determine if we should show empty state
-  const showEmptyState = !adminRooms || adminRooms.length === 0
+  const showEmptyState = adminRooms.length === 0
 
   return (
     <div className="min-h-full bg-background pb-20">
@@ -96,7 +117,10 @@ export default function AdminPage() {
       <div className="px-4 py-6">
         {showEmptyState ? (
           // Empty State - Different based on authentication status
-          <div className="flex flex-col items-center justify-center min-h-[60vh] text-center">
+          (() => {
+            console.log('AdminPage: Showing empty state, user:', !!user)
+            return (
+              <div className="flex flex-col items-center justify-center min-h-[60vh] text-center">
             <div className="w-20 h-20 rounded-full bg-muted/50 flex items-center justify-center mb-6">
               {user ? (
                 <Shield className="w-10 h-10 text-muted-foreground" />
@@ -143,9 +167,14 @@ export default function AdminPage() {
               </>
             )}
           </div>
+            )
+          })()
         ) : (
           // Room List - iOS Style
-          <div className="space-y-4">
+          (() => {
+            console.log('AdminPage: Showing room list, rooms count:', adminRooms?.length)
+            return (
+              <div className="space-y-4">
             {adminRooms.map((room) => (
               <Card 
                 key={room.id}
@@ -201,6 +230,8 @@ export default function AdminPage() {
               </Card>
             ))}
           </div>
+            )
+          })()
         )}
       </div>
 
