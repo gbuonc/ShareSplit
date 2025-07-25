@@ -70,9 +70,10 @@ export default function AdminPage() {
     showEmptyState: !adminRooms || adminRooms.length === 0
   })
 
-  // Early return with loading spinner if adminRooms is undefined (prevents flickering)
-  if (adminRooms === undefined) {
-    console.log('AdminPage: Early return - adminRooms undefined')
+  // Early return with loading spinner if adminRooms is undefined AND user is logged in
+  // If no user, we'll show the "not logged in" empty state instead
+  if (adminRooms === undefined && user) {
+    console.log('AdminPage: Early return - adminRooms undefined but user logged in')
     return (
       <div className="min-h-full bg-background flex items-center justify-center">
         <div className="text-center">
@@ -95,7 +96,8 @@ export default function AdminPage() {
   }
 
   // Determine if we should show empty state
-  const showEmptyState = adminRooms.length === 0
+  // If no user, show empty state. If user but no rooms, show empty state
+  const showEmptyState = !user || (adminRooms && adminRooms.length === 0)
 
   return (
     <div className="min-h-full bg-background pb-20">
@@ -175,7 +177,7 @@ export default function AdminPage() {
             console.log('AdminPage: Showing room list, rooms count:', adminRooms?.length)
             return (
               <div className="space-y-4">
-            {adminRooms.map((room) => (
+            {adminRooms?.map((room) => (
               <Card 
                 key={room.id}
                 className={cn(
