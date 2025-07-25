@@ -251,7 +251,8 @@
         "creating": "Creazione in corso...",
         "cancel": "Annulla",
         "edit": "Modifica",
-        "done": "Fatto"
+        "done": "Fatto",
+        "delete": "Elimina Gruppo"
       },
       "participant": {
         "title": "Aggiungi Nuovo Partecipante",
@@ -287,6 +288,45 @@
       "share": {
         "title": "Unisciti alla Stanza",
         "text": "Unisciti a {{room}} come {{name}}"
+      },
+      "menu": {
+        "edit": "Modifica Stanza",
+        "delete": "Elimina Stanza"
+      },
+      "deleteParticipant": {
+        "title": "Elimina Partecipante",
+        "description": "Sei sicuro di voler eliminare {{name}}? Questa azione non può essere annullata.",
+        "cancel": "Annulla",
+        "confirm": "Elimina Partecipante"
+      },
+      "deleteGroup": {
+        "title": "Elimina Gruppo",
+        "description": "Sei sicuro di voler eliminare il gruppo \"{{name}}\"? Tutti i partecipanti di questo gruppo diventeranno partecipanti individuali. Questa azione non può essere annullata.",
+        "cancel": "Annulla",
+        "confirm": "Elimina Gruppo"
+      },
+      "rename": {
+        "room": "Rinomina Stanza",
+        "group": "Rinomina Gruppo",
+        "participant": "Rinomina Partecipante",
+        "roomTitle": "Rinomina Stanza",
+        "groupTitle": "Rinomina Gruppo",
+        "participantTitle": "Rinomina Partecipante",
+        "description": "Inserisci un nuovo nome per questo elemento.",
+        "newName": "Nuovo Nome",
+        "placeholder": "Inserisci nuovo nome...",
+        "cancel": "Annulla",
+        "confirm": "Rinomina"
+      },
+      "group": {
+        "title": "Crea Nuovo Gruppo",
+        "description": "Crea un gruppo per organizzare i partecipanti per i calcoli dei saldi.",
+        "name": "Nome del Gruppo",
+        "namePlaceholder": "es., Coppia A, Coinquilini",
+        "creating": "Creazione in corso...",
+        "cancel": "Annulla",
+        "edit": "Modifica",
+        "done": "Fatto"
       },
       "expenses": {
         "title": "Spese",

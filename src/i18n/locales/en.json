@@ -243,6 +243,25 @@
         "confirm": "Delete Room",
         "cancel": "Cancel"
       },
+      "deleteGroup": {
+        "title": "Delete Group",
+        "description": "Are you sure you want to delete the group \"{{name}}\"? All participants in this group will become individual participants. This action cannot be undone.",
+        "cancel": "Cancel",
+        "confirm": "Delete Group"
+      },
+      "rename": {
+        "room": "Rename Room",
+        "group": "Rename Group",
+        "participant": "Rename Participant",
+        "roomTitle": "Rename Room",
+        "groupTitle": "Rename Group",
+        "participantTitle": "Rename Participant",
+        "description": "Enter a new name for this item.",
+        "newName": "New Name",
+        "placeholder": "Enter new name...",
+        "cancel": "Cancel",
+        "confirm": "Rename"
+      },
       "group": {
         "title": "Create New Group",
         "description": "Create a group to organize participants for balance calculations.",
@@ -251,7 +270,8 @@
         "creating": "Creating...",
         "cancel": "Cancel",
         "edit": "Edit",
-        "done": "Done"
+        "done": "Done",
+        "delete": "Delete Group"
       },
       "participant": {
         "title": "Add New Participant",
@@ -287,6 +307,10 @@
       "share": {
         "title": "Join Room",
         "text": "Join {{room}} as {{name}}"
+      },
+      "menu": {
+        "edit": "Edit Room",
+        "delete": "Delete Room"
       },
       "expenses": {
         "title": "Expenses",

@@ -197,8 +197,6 @@ export function useAssignParticipantToGroup() {
       return data
     },
     onSuccess: () => {
-      // We need to find which room this participant belongs to
-      // For now, invalidate all room queries - this could be optimized
       queryClient.invalidateQueries({ queryKey: ['room'] })
       queryClient.invalidateQueries({ queryKey: ['group-balance'] })
       queryClient.invalidateQueries({ queryKey: ['entity-expenses'] })
@@ -448,46 +446,68 @@ export function useDeleteExpense() {
       if (error) throw error
       return { roomId: expenseData.room_id }
     },
-    // Optimistic update for deleting
-    onMutate: async (deleteData) => {
-      // Get room ID first to determine cache key
-      const { data: expenseData } = await supabase
-        .from('expenses')
-        .select('room_id')
-        .eq('id', deleteData.id)
-        .single()
-      
-      if (!expenseData) return
-
-      // Cancel outgoing refetches
-      await queryClient.cancelQueries({ queryKey: ['participant-expenses', expenseData.room_id] })
-
-      // Snapshot previous value
-      const previousExpenses = queryClient.getQueryData(['participant-expenses', expenseData.room_id])
-
-      // Optimistically remove the expense
-      queryClient.setQueryData(['participant-expenses', expenseData.room_id], (old: OptimisticExpense[] | undefined) => {
-        if (!old) return []
-        return old.filter(expense => expense.id !== deleteData.id)
-      })
-
-      return { previousExpenses, roomId: expenseData.room_id }
-    },
-    // Rollback on error
-    onError: (_err, _deleteData, context) => {
-      if (context?.previousExpenses && context?.roomId) {
-        queryClient.setQueryData(['participant-expenses', context.roomId], context.previousExpenses)
-      }
-    },
-    onSuccess: (data) => {
-      // Invalidate relevant queries
-      queryClient.invalidateQueries({ queryKey: ['room', data.roomId.toString()] })
-      queryClient.invalidateQueries({ queryKey: ['participant-expenses', data.roomId] })
+    onSuccess: () => {
+      // Invalidate all queries that might contain expense information
+      queryClient.invalidateQueries({ queryKey: ['room'] })
+      queryClient.invalidateQueries({ queryKey: ['participant-expenses'] })
       queryClient.invalidateQueries({ queryKey: ['group-balance'] })
       queryClient.invalidateQueries({ queryKey: ['entity-expenses'] })
-      queryClient.invalidateQueries({ queryKey: ['entityExpensesWithSplitTypes'] })
-      // Also invalidate the unified query
       queryClient.invalidateQueries({ queryKey: ['unified-participant-data'] })
+    },
+  })
+}
+
+export function useUpdateRoomName() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: async ({ roomId, name }: { roomId: number; name: string }) => {
+      const { error } = await supabase
+        .from('rooms')
+        .update({ name: name.trim() })
+        .eq('id', roomId)
+
+      if (error) throw error
+    },
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ queryKey: ['room', variables.roomId.toString()] })
+      queryClient.invalidateQueries({ queryKey: ['admin-rooms'] })
+    },
+  })
+}
+
+export function useUpdateGroupName() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: async ({ groupId, name }: { groupId: number; name: string }) => {
+      const { error } = await supabase
+        .from('groups')
+        .update({ name: name.trim() })
+        .eq('id', groupId)
+
+      if (error) throw error
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['room'] })
+    },
+  })
+}
+
+export function useUpdateParticipantName() {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: async ({ participantId, name }: { participantId: number; name: string }) => {
+      const { error } = await supabase
+        .from('participants')
+        .update({ name: name.trim() })
+        .eq('id', participantId)
+
+      if (error) throw error
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['room'] })
     },
   })
 } 
