@@ -34,7 +34,7 @@ function getInitials(email: string): string {
   return email[0].toUpperCase()
 }
 
-export function UserProfile({ onLoginClick, onSignupClick, className }: UserProfileProps) {
+export function UserProfile({ onLoginClick, className }: UserProfileProps) {
   const { user, signOut } = useAuth()
   const { t } = useTranslation()
   const navigate = useNavigate()
@@ -57,11 +57,8 @@ export function UserProfile({ onLoginClick, onSignupClick, className }: UserProf
           {t('auth.signInDescription')}
         </p>
         <div className="flex gap-3">
-          <Button onClick={onLoginClick} variant="outline" size="sm">
+          <Button onClick={onLoginClick} size="sm">
             {t('auth.signIn')}
-          </Button>
-          <Button onClick={onSignupClick} size="sm">
-            {t('auth.signUp')}
           </Button>
         </div>
       </div>
@@ -94,15 +91,15 @@ export function UserProfile({ onLoginClick, onSignupClick, className }: UserProf
       </p>
       <div className="flex gap-3">
         <Button 
-          onClick={handleManageRooms} 
           size="sm"
+          onClick={handleManageRooms} 
         >
           {t('common.manageRooms')}
         </Button>
         <Button 
+          size="sm"
           onClick={signOut} 
           variant="outline" 
-          size="sm"
           className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
         >
           {t('common.signOut')}

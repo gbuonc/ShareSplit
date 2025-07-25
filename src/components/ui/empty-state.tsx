@@ -45,7 +45,7 @@ export function EmptyState({
       
       {/* Call to action button */}
       {actionLabel && onAction && (
-        <Button onClick={onAction} size="lg">
+        <Button onClick={onAction}>
           {actionLabel}
         </Button>
       )}

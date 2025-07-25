@@ -114,7 +114,7 @@ export default function AppLayout() {
 
   return (
     <div className="h-screen flex flex-col overflow-hidden bg-background">
-      <div className={`flex-1 overflow-y-auto`}>
+      <div className={`flex-1 overflow-y-auto pb-10`}>
         <Outlet />
       </div>
       {shouldShowBottomNav && <BottomNavigation />}

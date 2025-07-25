@@ -15,9 +15,9 @@ import {
   ArrowRight, 
   Users, 
   Coins, 
-  Home,
 } from 'lucide-react'
 import SwirlingEffectSpinner from './ui/spinner'
+import { Card, CardTitle } from './ui/card'
 
 
 interface ParticipantWithRoom {
@@ -307,205 +307,196 @@ export default function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Main Content */}
-      <div className="container mx-auto pt-12 px-4 space-y-4 outline">
-        {/* Loading state while context initializes or while fetching admin participant rooms */}
-        {isLoading ? (
-          <div className="min-h-screen flex items-center justify-center">
-            <div className="text-center">
-              <SwirlingEffectSpinner className="h-16 w-16" />
-            </div>
-          </div>
-        ) : validatedParticipant ? (
-          // Welcome Card for validated participant
-          <div className="bg-card rounded-2xl border border-border/50 shadow-sm overflow-hidden max-w-md mx-auto">
-            <div className="p-6 text-center">
-              <h3 className="text-xl font-semibold text-foreground mb-2">
-                {t('welcome.title', { name: validatedParticipant.name })}
-              </h3>
-              <p className="text-muted-foreground mb-4">
-                {t('welcome.aboutToJoin', { roomName: validatedParticipant.roomName })}
-              </p>
-              <div className="text-sm text-muted-foreground mb-6 text-left">
-                <p className="mb-2">{t('welcome.features.title')}</p>
-                <ul className="list-disc list-inside space-y-1">
-                  <li>{t('welcome.features.addExpenses')}</li>
-                  <li>{t('welcome.features.seeSpending')}</li>
-                  <li>{t('welcome.features.trackBalances')}</li>
-                  <li>{t('welcome.features.realTime')}</li>
-                </ul>
-              </div>
-              <Button
-                className="w-full h-12 text-base font-medium"
-                onClick={handleEnterRoom}
-                disabled={isEntering}
-              >
-                {isEntering ? (
-                  <>
-                    <SwirlingEffectSpinner className="h-8 w-8 mr-2" />
-                    {t('common.entering')}
-                  </>
-                ) : (
-                  <>
-                    {t('common.enterRoom')}
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </>
-                )}
-              </Button>
-              {validationError && (
-                <p className="text-sm text-destructive text-center mt-3">
-                  {validationError}
-                </p>
-              )}
-            </div>
-          </div>
-        ) : isValidating ? (
-          // Loading state while validating
-          <div className="min-h-screen flex items-center justify-center">
-            <div className="text-center">
+    <div className="container mx-auto pt-6 px-4 space-y-4">
+      {/* Loading state while context initializes or while fetching admin participant rooms */}
+      {isLoading ? (
+        <div className="min-h-screen flex items-center justify-center">
+          <div className="text-center">
             <SwirlingEffectSpinner className="h-16 w-16" />
-              <p className="text-muted-foreground">
-                {t('common.validating')}
+          </div>
+        </div>
+      ) : validatedParticipant ? (
+        // Welcome Card for validated participant
+        <Card>
+          <h3 className="">
+              {t('welcome.title', { name: validatedParticipant.name })}
+            </h3>
+            <p className="text-muted-foreground mb-4">
+              {t('welcome.aboutToJoin', { roomName: validatedParticipant.roomName })}
+            </p>
+            <div className="text-sm text-muted-foreground mb-6 text-left">
+              <p className="mb-2">{t('welcome.features.title')}</p>
+              <ul className="list-disc list-inside space-y-1">
+                <li>{t('welcome.features.addExpenses')}</li>
+                <li>{t('welcome.features.seeSpending')}</li>
+                <li>{t('welcome.features.trackBalances')}</li>
+                <li>{t('welcome.features.realTime')}</li>
+              </ul>
+            </div>
+            <Button
+              className="w-full"
+              onClick={handleEnterRoom}
+              disabled={isEntering}
+            >
+              {isEntering ? (
+                <>
+                  <SwirlingEffectSpinner className="h-8 w-8 mr-2" />
+                  {t('common.entering')}
+                </>
+              ) : (
+                <>
+                  {t('common.enterRoom')}
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </>
+              )}
+            </Button>
+            {validationError && (
+              <p className="text-sm text-destructive text-center mt-3">
+                {validationError}
+              </p>
+            )}
+        </Card>
+      ) : isValidating ? (
+        // Loading state while validating
+        <div className="min-h-screen flex items-center justify-center">
+          <div className="text-center">
+          <SwirlingEffectSpinner className="h-16 w-16" />
+            <p className="text-muted-foreground">
+              {t('common.validating')}
+            </p>
+          </div>
+        </div>
+      ) : (
+        <>
+          {/* 1. Prominent Logo and Empty State (only if no rooms at all) */}
+          {accessedRooms.length === 0 && (!user || !adminParticipantRooms || adminParticipantRooms.length === 0) && !authLoading && !participantLoading && (
+            <div className="text-center pt-4">
+              <div className="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-4">
+                ShareSplit
+              </div>
+              <h3 className="text-lg font-semibold text-foreground mb-2">
+                {t('newPages.home.title')}
+              </h3>
+              <p className="text-muted-foreground mb-6 max-w-sm mx-auto">
+                {t('newPages.home.description')}
               </p>
             </div>
-          </div>
-        ) : (
-          <>
-            {/* 1. Prominent Logo and Empty State (only if no rooms at all) */}
-            {accessedRooms.length === 0 && (!user || !adminParticipantRooms || adminParticipantRooms.length === 0) && !authLoading && !participantLoading && (
-              <div className="text-center pt-4">
-                <div className="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-4">
-                  ShareSplit
-                </div>
-                <h3 className="text-lg font-semibold text-foreground mb-2">
-                  {t('newPages.home.title')}
-                </h3>
-                <p className="text-muted-foreground mb-6 max-w-sm mx-auto">
-                  {t('newPages.home.description')}
-                </p>
-              </div>
-            )}
+          )}
 
-            {/* 2. Join Room Form - Always Visible */}
-            <div className="bg-card rounded-2xl border border-border/50 shadow-sm overflow-hidden max-w-md mx-auto">
-              <div className="p-6">
-                <h3 className="text-lg font-semibold text-foreground mb-4 text-center">
-                  {t('joinRoom.title')}
-                </h3>
-                <form onSubmit={handleJoinRoom} className="space-y-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="code" className="text-sm font-medium text-foreground">
-                      {t('joinRoom.accessCode')}
-                    </Label>
-                    <Input
-                      id="code"
-                      value={code}
-                      onChange={(e) => setCode(e.target.value)}
-                      placeholder={t('joinRoom.accessCodePlaceholder')}
-                      className="h-12 text-base"
-                      disabled={isJoining}
-                    />
-                  </div>
-                  {codeError && (
-                    <p className="text-sm text-destructive">
-                      {codeError}
-                    </p>
-                  )}
-                  <Button 
-                    type="submit" 
-                    className="w-full h-12 text-base font-medium"
+          {/* 2. Join Room Form - Always Visible */}
+          <Card className="text-center">
+            <CardTitle>{t('joinRoom.title')}</CardTitle>
+              <form onSubmit={handleJoinRoom} className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="code" className="text-sm font-medium text-foreground">
+                    {t('joinRoom.accessCode')}
+                  </Label>
+                  <Input
+                    id="code"
+                    value={code}
+                    onChange={(e) => setCode(e.target.value)}
+                    placeholder={t('joinRoom.accessCodePlaceholder')}
+                    className="h-12 text-base"
                     disabled={isJoining}
-                  >
-                    {isJoining ? (
-                      <>
-                        <SwirlingEffectSpinner className="h-8 w-8 mr-2" />
-                        {t('common.joining')}
-                      </>
-                    ) : (
-                      <>
-                        {t('joinRoom.joinButton')}
-                        <ArrowRight className="ml-2 h-4 w-4" />
-                      </>
-                    )}
-                  </Button>
-                </form>
-              </div>
-            </div>
-
-            {/* 3. Unified Room List */}
-            {unifiedRooms.length > 0 && (
-              <div className="space-y-4">
-                <div className="flex items-center gap-2">
-                  <Users className="h-5 w-5 text-muted-foreground" />
-                  <h2 className="text-lg font-semibold text-foreground">
-                    {t('home.myRooms')}
-                  </h2>
+                  />
                 </div>
-                <div className="space-y-3">
-                  {unifiedRooms.map((room) => (
-                    <div 
-                      key={`room-${room.id}`} 
-                      className="bg-card rounded-2xl border border-border/50 shadow-sm hover:bg-card/70 transition-colors cursor-pointer overflow-hidden"
-                      onClick={async () => {
-                        await setParticipant(
-                          room.participantId,
-                          room.id,
-                          room.participantName,
-                          room.accessToken,
-                          room.name
-                        )
-                        navigate('/room')
-                      }}
-                    >
-                      <div className="p-4">
-                        <div className="flex items-center justify-between">
-                          <div className="flex-1">
-                            <div className="font-semibold text-foreground mb-1">
-                              {room.name}
-                            </div>
-                            <div className="text-sm text-muted-foreground flex items-center gap-4">
-                              {room.participantCount && (
-                                <span className="flex items-center gap-1">
-                                  <Users className="h-3 w-3" />
-                                  {room.participantCount}
-                                </span>
-                              )}
-                              {room.totalExpenses !== undefined && (
-                                <span className="flex items-center gap-1">
-                                  <Coins className="h-3 w-3" />
-                                  ${room.totalExpenses.toFixed(2)}
-                                </span>
-                              )}
-                              <span className="text-xs text-primary">
-                                {t('home.joinedAs', { name: room.participantName })}
-                              </span>
-                            </div>
+                {codeError && (
+                  <p className="text-sm text-destructive">
+                    {codeError}
+                  </p>
+                )}
+                <Button 
+                  type="submit" 
+                  className="w-full"
+                  disabled={isJoining}
+                >
+                  {isJoining ? (
+                    <>
+                      <SwirlingEffectSpinner className="h-8 w-8 mr-2" />
+                      {t('common.joining')}
+                    </>
+                  ) : (
+                    <>
+                      {t('joinRoom.joinButton')}
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </>
+                  )}
+                </Button>
+              </form>
+          </Card>
+
+          {/* 3. Unified Room List */}
+          {unifiedRooms.length > 0 && (
+            <div className="space-y-4">
+              <div className="flex items-center gap-2">
+                <Users className="h-5 w-5 text-muted-foreground" />
+                <h2 className="text-lg font-semibold text-foreground">
+                  {t('home.myRooms')}
+                </h2>
+              </div>
+              <div className="space-y-3">
+                {unifiedRooms.map((room) => (
+                  <div 
+                    key={`room-${room.id}`} 
+                    className="bg-card rounded-2xl border border-border/50 shadow-sm hover:bg-card/70 transition-colors cursor-pointer overflow-hidden"
+                    onClick={async () => {
+                      await setParticipant(
+                        room.participantId,
+                        room.id,
+                        room.participantName,
+                        room.accessToken,
+                        room.name
+                      )
+                      navigate('/room')
+                    }}
+                  >
+                    <div className="p-4">
+                      <div className="flex items-center justify-between">
+                        <div className="flex-1">
+                          <div className="font-semibold text-foreground mb-1">
+                            {room.name}
                           </div>
-                          <ArrowRight className="h-4 w-4 text-muted-foreground" />
+                          <div className="text-sm text-muted-foreground flex items-center gap-4">
+                            {room.participantCount && (
+                              <span className="flex items-center gap-1">
+                                <Users className="h-3 w-3" />
+                                {room.participantCount}
+                              </span>
+                            )}
+                            {room.totalExpenses !== undefined && (
+                              <span className="flex items-center gap-1">
+                                <Coins className="h-3 w-3" />
+                                ${room.totalExpenses.toFixed(2)}
+                              </span>
+                            )}
+                            <span className="text-xs text-primary">
+                              {t('home.joinedAs', { name: room.participantName })}
+                            </span>
+                          </div>
                         </div>
+                        <ArrowRight className="h-4 w-4 text-muted-foreground" />
                       </div>
                     </div>
-                  ))}
-                </div>
+                  </div>
+                ))}
               </div>
-            )}
+            </div>
+          )}
 
-            {/* 4. Get Started Button (only if no rooms at all) */}
-            {accessedRooms.length === 0 && (!user || !adminParticipantRooms || adminParticipantRooms.length === 0) && (
-              <div className="text-center pt-4">
-                <Button 
-                  onClick={() => navigate('/admin')}
-                  variant="outline"
-                  className="h-12 px-6 text-base font-medium rounded-2xl"
-                >
-                  {t('newPages.home.action')}
-                </Button>
-              </div>
-            )}
-          </>
-        )}
-      </div>
+          {/* 4. Get Started Button (only if no rooms at all) */}
+          {accessedRooms.length === 0 && (!user || !adminParticipantRooms || adminParticipantRooms.length === 0) && (
+            <div className="text-center">
+              <Button 
+                onClick={() => navigate('/admin')}
+                variant="ghost"
+                className=""
+              >
+                {t('newPages.home.action')}
+              </Button>
+            </div>
+          )}
+        </>
+      )}
     </div>
   )
 } 

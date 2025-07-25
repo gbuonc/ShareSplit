@@ -50,10 +50,10 @@ export default function ParticipantAccess() {
   if (!token) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background px-4">
-        <Card className="w-full max-w-md">
+        <Card className="text-center">
           <CardHeader className="text-center">
             <CardTitle className="text-destructive">{t('participant.invalidAccess.title')}</CardTitle>
-            <CardDescription>{t('participant.invalidAccess.description')}</CardDescription>
+            <CardDescription className="font-bold">{t('participant.invalidAccess.description')}</CardDescription>
           </CardHeader>
           <CardContent className="text-center">
             <p className="text-sm text-muted-foreground mb-4">
@@ -74,10 +74,10 @@ export default function ParticipantAccess() {
   if (queryError) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background px-4">
-        <Card className="w-full max-w-md">
+        <Card className="text-center">
           <CardHeader className="text-center">
             <CardTitle className="text-destructive">{t('participant.errors.accessError')}</CardTitle>
-            <CardDescription>
+            <CardDescription className="font-bold">
               {queryError.message || t('participant.errors.validateAccess')}
             </CardDescription>
           </CardHeader>

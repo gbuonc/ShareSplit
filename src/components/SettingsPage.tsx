@@ -16,16 +16,11 @@ export default function SettingsPage() {
     setShowLoginModal(true)
   }
 
-  const handleSignupClick = () => {
-    setShowLoginModal(true)
-  }
-
   return (
-    <div className="min-h-full pb-6">
+    <div className="min-h-full pb-8">
       {/* User Profile Section */}
       <UserProfile 
         onLoginClick={handleLoginClick}
-        onSignupClick={handleSignupClick}
       />
 
       {/* Settings List */}
@@ -40,7 +35,7 @@ export default function SettingsPage() {
             {/* Language Setting */}
             <div className="flex items-center justify-between p-4 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-blue-100 dark:bg-blue-900 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-accent flex items-center justify-center">
                   <Globe className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                 </div>
                 <div>
