@@ -1,10 +1,14 @@
 import { useContext } from 'react'
-import { ThemeContext } from '@/contexts/theme'
+import { PreferencesContext } from '@/contexts/preferences'
 
 export function useTheme() {
-  const context = useContext(ThemeContext)
+  const context = useContext(PreferencesContext)
   if (context === undefined) {
-    throw new Error('useTheme must be used within a ThemeProvider')
+    throw new Error('useTheme must be used within a PreferencesProvider')
   }
-  return context
+  return {
+    theme: context.theme,
+    setTheme: context.setTheme,
+    loading: context.loading
+  }
 } 

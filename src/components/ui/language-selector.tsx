@@ -1,4 +1,4 @@
-import { useLanguage } from '@/hooks/useLanguage'
+import { usePreferences } from '@/hooks/usePreferences'
 import { useTranslation } from 'react-i18next'
 import {
   Select,
@@ -13,7 +13,7 @@ interface LanguageSelectorProps {
 }
 
 export function LanguageSelector({ className }: LanguageSelectorProps) {
-  const { currentLanguage, setLanguage } = useLanguage()
+  const { currentLanguage, setLanguage } = usePreferences()
   const { t } = useTranslation()
 
   const languages = [

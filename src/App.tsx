@@ -1,7 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { AuthProvider } from '@/contexts/AuthContext'
 import { ParticipantProvider } from '@/contexts/ParticipantContext'
-import { ThemeProvider } from '@/contexts/ThemeContext'
+import { PreferencesProvider } from '@/contexts/PreferencesContext'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 
 import RoomDetail from '@/components/admin/RoomDetail'
@@ -23,7 +23,7 @@ export default function App() {
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <ParticipantProvider>
-          <ThemeProvider>
+          <PreferencesProvider>
             <Router>
               <Routes>
                 <Route path="/" element={<AppLayout />}>
@@ -38,7 +38,7 @@ export default function App() {
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </Router>
-          </ThemeProvider>
+          </PreferencesProvider>
         </ParticipantProvider>
       </AuthProvider>
     </QueryClientProvider>
