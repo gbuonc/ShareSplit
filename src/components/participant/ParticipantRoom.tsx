@@ -8,10 +8,10 @@ import { SyncIndicator } from '@/components/ui/SyncIndicator'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { Header } from '@/components/ui/header'
-import { Plus, Coins, Users, Edit2 } from 'lucide-react'
+
+import { Plus, Coins, Users, Edit2, ArrowLeft } from 'lucide-react'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { useTranslation } from 'react-i18next'
 
@@ -219,160 +219,194 @@ export default function ParticipantRoom() {
   }
 
   return (
-    <div className="min-h-screen">
-      <Header showParticipantInfo={true} />
-      
-      {/* Fixed Sync Indicator */}
-      <div className="fixed top-18 left-4 z-50">
-        <SyncIndicator />
-      </div>
-      
-      {/* Room Info Section */}
-      <div className="container mx-auto px-2 pt-6">
-        <div className="text-center space-y-1">
-          <h1 className="text-2xl font-bold">{room.name}</h1>
+    <div className="min-h-screen bg-background">
+      {/* iOS-style Header */}
+      <div className="sticky top-0 z-40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border/40">
+        <div className="container mx-auto px-4 py-3">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-3">
+              <Button
+                variant="ghost"
+                size="sm"
+                className="h-8 w-8 p-0 rounded-full hover:bg-muted/50 relative z-10"
+                onClick={async () => {
+                  console.log('Back button clicked')
+                  await clearParticipant()
+                  navigate('/')
+                }}
+                aria-label="Go back"
+              >
+                <ArrowLeft className="h-4 w-4" />
+              </Button>
+              
+                              <div>
+                  <h1 className="text-lg font-semibold text-foreground">{room.name}</h1>
+                </div>
+            </div>
+            <SyncIndicator />
+          </div>
         </div>
       </div>
       
-      <main className="container mx-auto px-4 pb-24 space-y-4">
-        {/* Compact Summary Row */}
-        <div className="flex w-full items-stretch justify-between my-2">
-          <div className="flex-1 flex flex-col items-center py-3">
-            <div className="w-full">
-              <div className="rounded-lg p-2 flex flex-col items-center">
-                <div className="flex items-center mb-1">
-                  <Coins className="h-4 w-4 text-muted-foreground" />
-                  <span className="text-xs font-medium ml-1">{t('participant.room.totalExpenses')}</span>
-                </div>
-                <div className="text-3xl font-bold text-primary">
-                  {formatCurrency(totalRoomExpenses)}
-                </div>
+      <main className="container mx-auto px-4 pb-32 space-y-6">
+        {/* Welcome Message */}
+        <div className="text-center pt-4">
+          <h2 className="text-xl font-semibold text-foreground mb-1">
+            {t('participant.room.welcome', { name: participantName })}
+          </h2>
+          <p className="text-sm text-muted-foreground">
+            {t('participant.room.welcomeSubtitle')}
+          </p>
+        </div>
+        
+        {/* iOS-style Summary Cards */}
+        <div className="grid grid-cols-2 gap-3 pt-4">
+          <div className="bg-card rounded-2xl p-4 border border-border/50 shadow-sm">
+            <div className="flex items-center space-x-2 mb-2">
+              <div className="w-6 h-6 bg-primary/10 rounded-full flex items-center justify-center">
+                <Coins className="h-3 w-3 text-primary" />
               </div>
+              <span className="text-xs font-medium text-muted-foreground">{t('participant.room.totalExpenses')}</span>
+            </div>
+            <div className="text-2xl font-bold text-foreground">
+              {formatCurrency(totalRoomExpenses)}
             </div>
           </div>
-          <div className="flex-1 flex flex-col items-center py-3">
-            <div className="w-full">
-              <div className="rounded-lg bg-secondary p-2 flex flex-col items-center shadow">
-                <div className="flex items-center mb-1">
-                  <Users className="h-4 w-4 text-muted-foreground" />
-                  <span className="text-xs font-medium ml-1">
-                    {t('participant.room.balance', { type: myBalance.entityType === 'group' ? t('participant.room.group') : '' })}
-                  </span>
-                </div>
-                <div className={`text-3xl font-bold ${myBalance.balance >= 0 ? 'text-accent-foreground' : 'text-destructive'}`}>
-                  {myBalance.balance >= 0 ? '+' : ''}{formatCurrency(myBalance.balance)}
-                </div>
+          
+          <div className="bg-card rounded-2xl p-4 border border-border/50 shadow-sm">
+            <div className="flex items-center space-x-2 mb-2">
+              <div className="w-6 h-6 bg-secondary/10 rounded-full flex items-center justify-center">
+                <Users className="h-3 w-3 text-secondary-foreground" />
               </div>
+              <span className="text-xs font-medium text-muted-foreground">
+                {t('participant.room.balance', { type: myBalance.entityType === 'group' ? t('participant.room.group') : '' })}
+              </span>
+            </div>
+            <div className={`text-2xl font-bold ${myBalance.balance >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+              {myBalance.balance >= 0 ? '+' : ''}{formatCurrency(myBalance.balance)}
             </div>
           </div>
         </div>
 
-        {/* Entity Balances Summary */}
-        {entityExpenses.length > 1 && (
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-center">{t('participant.room.balanceSummary')}</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3">
-              {entityExpenses.map((entity) => {
+        {/* iOS-style Entity Balances Summary */}
+        {entityExpenses.length > 0 && (
+          <div className="bg-card rounded-2xl border border-border/50 shadow-sm overflow-hidden">
+            <div className="px-4 py-3 border-b border-border/40">
+              <h2 className="text-base font-semibold text-foreground">{t('participant.room.balanceSummary')}</h2>
+            </div>
+            <div className="divide-y divide-border/40">
+              {entityExpenses
+                .sort((a, b) => {
+                  // Sort current user's entity first
+                  const aIsCurrentUser = a.entity_id.includes(String(participantId)) || 
+                    (groupBalanceData.participant_group_id && a.entity_id === `group_${groupBalanceData.participant_group_id}`)
+                  const bIsCurrentUser = b.entity_id.includes(String(participantId)) || 
+                    (groupBalanceData.participant_group_id && b.entity_id === `group_${groupBalanceData.participant_group_id}`)
+                  
+                  if (aIsCurrentUser && !bIsCurrentUser) return -1
+                  if (!aIsCurrentUser && bIsCurrentUser) return 1
+                  return 0
+                })
+                .map((entity) => {
                 const fairShareByGroups = Number(groupBalanceData.fair_share_by_groups) || 0
                 const fairShareByParticipants = (Number(groupBalanceData.fair_share_by_participants) || 0) * entity.member_count
                 const totalFairShare = fairShareByGroups + fairShareByParticipants
                 const totalSpent = (Number(entity.total_spent_by_groups) || 0) + (Number(entity.total_spent_by_participants) || 0)
                 const balance = totalSpent - totalFairShare
+                const isCurrentUser = entity.entity_id.includes(String(participantId)) || 
+                  (groupBalanceData.participant_group_id && entity.entity_id === `group_${groupBalanceData.participant_group_id}`)
                 
                 return (
-                  <div 
-                    key={entity.entity_id} 
-                    className={`flex items-center justify-between ${entityExpenses.length - 1 !== entityExpenses.findIndex(e => e.entity_id === entity.entity_id) ? 'border-b pb-2' : ''}`}
-                  >
-                    <div className="flex-1">
-                      <div className="flex items-center">
-                        <h3 className="font-medium">{entity.entity_name}</h3>
-                        <span className={`text-xs px-1 py-0.5 mx-2 text-secondary-foreground 
-                          ${
-                            entity.entity_id.includes(String(participantId)) || 
-                            (groupBalanceData.participant_group_id && entity.entity_id === `group_${groupBalanceData.participant_group_id}`)
-                              ? 'bg-accent' 
-                              : 'bg-secondary'
+                  <div key={entity.entity_id} className="px-4 py-3">
+                    <div className="flex items-center justify-between">
+                      <div className="flex-1">
+                        <div className="flex items-center space-x-2 mb-1">
+                          <h3 className="font-medium text-foreground">{entity.entity_name}</h3>
+                          <span className={`text-xs px-2 py-1 rounded-full ${
+                            isCurrentUser 
+                              ? 'bg-primary/10 text-primary' 
+                              : 'bg-muted text-muted-foreground'
                           }`}>
-                          {entity.entity_type === 'group' && groupBalanceData.participant_group_id && entity.entity_id === `group_${groupBalanceData.participant_group_id}`
-                            ? t('participant.room.yourGroup')
-                            : t(`participant.room.entityType.${entity.entity_type}`)}
-                        </span>
+                            {entity.entity_type === 'group' && groupBalanceData.participant_group_id && entity.entity_id === `group_${groupBalanceData.participant_group_id}`
+                              ? t('participant.room.yourGroup')
+                              : t(`participant.room.entityType.${entity.entity_type}`)}
+                          </span>
+                        </div>
+                        <div className="text-xs text-muted-foreground space-y-0.5">
+                          <div>{t('participant.room.spent')}: <span className="font-medium">{formatCurrency(totalSpent)}</span></div>
+                          <div>{t('participant.room.fairShare')}: <span className="font-medium">{formatCurrency(totalFairShare)}</span></div>
+                          {entity.entity_type === 'group' && entity.member_names.length > 1 && (
+                            <div>{t('participant.room.members')}: {entity.member_names.join(', ')} ({entity.member_count})</div>
+                          )}
+                        </div>
                       </div>
-                      <p className="text-sm text-muted-foreground">
-                        {t('participant.room.spent')}: <strong>{formatCurrency(totalSpent)}</strong> • 
-                        {t('participant.room.fairShare')}: <strong>{formatCurrency(totalFairShare)}</strong>
-                      </p>
-                      {entity.entity_type === 'group' && entity.member_names.length > 1 && (
-                        <p className="text-[10px] text-muted-foreground">
-                          {t('participant.room.members')}: {entity.member_names.join(', ')} ({entity.member_count})
-                        </p>
-                      )}
-                    </div>
-                    <div className={`text-right ${balance >= 0 ? 'text-accent-foreground' : 'text-destructive'}`}>
-                      <div className="font-semibold">
-                        {balance >= 0 ? '+' : ''}{formatCurrency(balance)}
-                      </div>
-                      <div className="text-xs">
-                        {t(`participant.room.${balance >= 0 ? 'owed' : 'owes'}`)}
+                      <div className={`text-right ${balance >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                        <div className="text-lg font-semibold">
+                          {balance >= 0 ? '+' : ''}{formatCurrency(balance)}
+                        </div>
+                        <div className="text-xs text-muted-foreground">
+                          {t(`participant.room.${balance >= 0 ? 'owed' : 'owes'}`)}
+                        </div>
                       </div>
                     </div>
                   </div>
                 )
               })}
-            </CardContent>
-          </Card>
+            </div>
+          </div>
         )}
 
-        {/* Expenses List */}
-        <div className="container mx-auto px-2 pt-2">
-            <div className="text-center text-bold font-medium">
+        {/* iOS-style Expenses List */}
+        <div className="bg-card rounded-2xl border border-border/50 shadow-sm overflow-hidden">
+          <div className="px-4 py-3 border-b border-border/40">
+            <h2 className="text-base font-semibold text-foreground">
               {t('participant.room.recentExpenses', { count: expenses.length })}
-            </div>
+            </h2>
+          </div>
           
-            {expenses.length === 0 ? (
-              <p className="text-muted-foreground text-center py-4">{t('participant.room.noExpenses')}</p>
-            ) : (
-              <div className="space-y-1">
-                {expenses.map((expense, idx) => (
-                  <div key={expense.id}>
-                    <div className="flex items-center justify-between py-1">
-                      <div>
-                        <p className="text-xs text-muted-foreground">
-                          {new Date(expense.created_at).toLocaleDateString()}
-                        </p>
-                        <div className="flex items-center gap-2">
-                          <h3 className="text-base">{expense.description}</h3>
-                          <span className="text-xs px-1 py-0.5 bg-secondary text-secondary-foreground">
-                            {t(`participant.room.splitTypes.${expense.split_type === 'by_participants' ? 'by_participants' : 'by_groups'}`)}
-                          </span>
-                        </div>
-                        <p className="text-xs text-muted-foreground">
-                          {expense.participants?.name}
-                        </p>
+          {expenses.length === 0 ? (
+            <div className="px-4 py-8 text-center">
+              <div className="w-12 h-12 bg-muted/50 rounded-full flex items-center justify-center mx-auto mb-3">
+                <Coins className="h-6 w-6 text-muted-foreground" />
+              </div>
+              <p className="text-muted-foreground">{t('participant.room.noExpenses')}</p>
+            </div>
+          ) : (
+            <div className="divide-y divide-border/40">
+              {expenses.map((expense) => (
+                <div key={expense.id} className="px-4 py-3">
+                  <div className="flex items-center justify-between">
+                    <div className="flex-1">
+                      <div className="flex items-center space-x-2 mb-1">
+                        <h3 className="text-base font-medium text-foreground">{expense.description}</h3>
+                        <span className="text-xs px-2 py-1 bg-muted/50 text-muted-foreground rounded-full">
+                          {t(`participant.room.splitTypes.${expense.split_type === 'by_participants' ? 'by_participants' : 'by_groups'}`)}
+                        </span>
                       </div>
-                      <div className="flex items-center gap-2">
-                        {expense.paid_by_participant_id === participantId && (
-                          <Button
-                            variant="ghost"
-                            size="sm"
-                            className="h-4 w-4 p-0"
-                            onClick={() => startEdit(expense)}
-                            aria-label={t('participant.room.editExpense')}
-                          >
-                            <Edit2 className="h-4 w-4" />
-                          </Button>
-                        )}
-                        <span className="font-bold text-lg">{formatCurrency(expense.amount)}</span>
+                      <div className="text-xs text-muted-foreground space-y-0.5">
+                        <div>{expense.participants?.name}</div>
+                        <div>{new Date(expense.created_at).toLocaleDateString()}</div>
                       </div>
                     </div>
-                    {idx < expenses.length - 1 && <hr className="border-t border-secondary" />}
+                    <div className="flex items-center space-x-2">
+                      {expense.paid_by_participant_id === participantId && (
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="h-8 w-8 p-0 rounded-full"
+                          onClick={() => startEdit(expense)}
+                          aria-label={t('participant.room.editExpense')}
+                        >
+                          <Edit2 className="h-4 w-4" />
+                        </Button>
+                      )}
+                      <span className="text-lg font-semibold text-foreground">{formatCurrency(expense.amount)}</span>
+                    </div>
                   </div>
-                ))}
-              </div>
-            )}
+                </div>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Edit Dialog */}
@@ -517,14 +551,14 @@ export default function ParticipantRoom() {
           </DialogContent>
         </Dialog>
 
-        {/* Add Expense Button */}
-        <div className="fixed bottom-4 right-4">
+        {/* iOS-style Floating Action Button */}
+        <div className="fixed bottom-20 right-4 z-50">
           <Button
             size="lg"
-            className="rounded-full w-14 h-14 shadow-lg"
+            className="rounded-full w-16 h-16 shadow-xl bg-primary hover:bg-primary/90 border-0"
             onClick={() => setDialogOpen(true)}
           >
-            <Plus className="h-6 w-6" />
+            <Plus className="h-7 w-7" />
           </Button>
         </div>
       </main>

@@ -130,7 +130,9 @@
       "addExpense": "Aggiungi Spesa",
       "addExpenseDescription": "Inserisci i dettagli della tua spesa.",
       "adding": "Aggiunta in corso...",
-      "add": "Aggiungi Spesa"
+      "add": "Aggiungi Spesa",
+      "welcome": "Benvenuto, {{name}}!",
+      "welcomeSubtitle": "Traccia le tue spese e i tuoi saldi in questa stanza"
     }
   },
   "joinRoom": {

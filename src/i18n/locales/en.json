@@ -130,7 +130,9 @@
       "addExpense": "Add Expense",
       "addExpenseDescription": "Enter the details of your expense.",
       "adding": "Adding...",
-      "add": "Add Expense"
+      "add": "Add Expense",
+      "welcome": "Welcome, {{name}}!",
+      "welcomeSubtitle": "Track your expenses and balances in this room"
     }
   },
   "joinRoom": {
