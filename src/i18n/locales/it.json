@@ -5,6 +5,7 @@
     "join": "Unisciti",
     "enterRoom": "Entra nella Stanza",
     "entering": "Entrando...",
+    "joining": "Unendosi...",
     "email": "Email",
     "password": "Password",
     "signOut": "Esci",
@@ -15,7 +16,10 @@
     "language": "Lingua",
     "loggedInAs": "Accesso effettuato come {{email}}",
     "backToHome": "Torna alla Home",
-    "manageRooms": "Gestisci Stanze"
+    "manageRooms": "Gestisci Stanze",
+    "today": "Oggi",
+    "yesterday": "Ieri",
+    "daysAgo": "{{days}} giorni fa"
   },
   "header": {
     "backToHome": "Torna alla Home",
@@ -147,7 +151,15 @@
     "roomName": "Nome della Stanza",
     "roomNamePlaceholder": "Inserisci il nome della stanza",
     "adminParticipantRooms": "Le Mie Stanze da Partecipante",
+    "myRooms": "Le Mie Stanze",
     "joinedAs": "Unito come {{name}}"
+  },
+  "newPages": {
+    "home": {
+      "title": "Benvenuto in ShareSplit",
+      "description": "Unisciti a stanze esistenti o creane una tua per iniziare a dividere le spese con amici e famiglia.",
+      "action": "Inizia"
+    }
   },
   "auth": {
     "signIn": "Accedi",

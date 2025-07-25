@@ -28,8 +28,8 @@ export default function App() {
             <Router>
               <Routes>
                 <Route path="/" element={<AppLayout />}>
-                  <Route index element={<OldHomePage />} />
-                  <Route path="newhome" element={<HomePage />} />
+                  <Route index element={<HomePage />} />
+                  <Route path="oldhome" element={<OldHomePage />} />
                   <Route path="welcome" element={<ParticipantWelcome />} />
                   <Route path="admin" element={<AdminPage />} />
                   <Route path="admin/room/:roomId" element={<RoomDetail />} />

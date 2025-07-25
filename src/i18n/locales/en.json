@@ -5,6 +5,7 @@
     "join": "Join",
     "enterRoom": "Enter Room",
     "entering": "Entering...",
+    "joining": "Joining...",
     "email": "Email",
     "password": "Password",
     "signOut": "Sign Out",
@@ -15,7 +16,10 @@
     "language": "Language",
     "loggedInAs": "Logged in as {{email}}",
     "backToHome": "Back to Home",
-    "manageRooms": "Manage Rooms"
+    "manageRooms": "Manage Rooms",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "daysAgo": "{{days}} days ago"
   },
   "header": {
     "backToHome": "Back to Home",
@@ -147,7 +151,15 @@
     "roomName": "Room Name",
     "roomNamePlaceholder": "Enter room name",
     "adminParticipantRooms": "My Participant Rooms",
+    "myRooms": "My Rooms",
     "joinedAs": "Joined as {{name}}"
+  },
+  "newPages": {
+    "home": {
+      "title": "Welcome to ShareSplit",
+      "description": "Join existing rooms or create your own to start splitting expenses with friends and family.",
+      "action": "Get Started"
+    }
   },
   "auth": {
     "signIn": "Sign In",

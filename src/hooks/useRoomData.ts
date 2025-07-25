@@ -49,6 +49,8 @@ interface AdminRoom {
   participant_count: number
   total_expenses: number
   participant_name?: string // Optional for admin participant rooms
+  participant_id?: number // Add participant ID for admin participant rooms
+  access_token?: string // Add access token for admin participant rooms
 }
 
 interface RoomWithParticipants {
@@ -169,6 +171,7 @@ export function useAdminParticipantRooms(userId: string | undefined) {
         .select(`
           id,
           name,
+          access_token,
           room_id,
           rooms!inner(
             id,
@@ -190,7 +193,9 @@ export function useAdminParticipantRooms(userId: string | undefined) {
         created_at: participant.rooms.created_at,
         participant_count: participant.rooms.participants?.length || 0,
         total_expenses: 0, // We'll calculate this separately if needed
-        participant_name: participant.name // Add participant name for display
+        participant_name: participant.name, // Add participant name for display
+        participant_id: participant.id, // Add participant ID
+        access_token: participant.access_token // Add access token
       }))
     },
     enabled: !!userId,
