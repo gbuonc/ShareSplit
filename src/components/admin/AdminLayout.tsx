@@ -3,6 +3,7 @@ import { Outlet, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '@/hooks/useAuth'
 import { Header } from '@/components/ui/header'
+import SwirlingEffectSpinner from '../ui/spinner'
 
 export default function AdminLayout() {
   const { t } = useTranslation()
@@ -19,7 +20,7 @@ export default function AdminLayout() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
+        <SwirlingEffectSpinner className="h-16 w-16 mb-4" />
           <p className="text-muted-foreground">{t('common.loading')}</p>
         </div>
       </div>

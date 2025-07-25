@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Plus, Users, DollarSign, Shield, LogIn, Loader2 } from 'lucide-react'
+import { Plus, Users, DollarSign, Shield, LogIn } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '@/hooks/useAuth'
 import { useAdminRooms } from '@/hooks/useRoomData'
@@ -12,6 +12,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { cn } from '@/lib/utils'
 import AdminLogin from '@/components/admin/AdminLogin'
+import SwirlingEffectSpinner from './ui/spinner'
 
 export default function AdminPage() {
   const { t } = useTranslation()
@@ -77,7 +78,7 @@ export default function AdminPage() {
     return (
       <div className="min-h-full bg-background flex items-center justify-center">
         <div className="text-center">
-          <Loader2 className="animate-spin h-8 w-8 text-primary mx-auto mb-4" />
+        <SwirlingEffectSpinner className="h-16 w-16" />
         </div>
       </div>
     )
@@ -89,7 +90,7 @@ export default function AdminPage() {
     return (
       <div className="min-h-full bg-background flex items-center justify-center">
         <div className="text-center">
-          <Loader2 className="animate-spin h-8 w-8 text-primary mx-auto mb-4" />
+        <SwirlingEffectSpinner className="h-16 w-16" />
         </div>
       </div>
     )

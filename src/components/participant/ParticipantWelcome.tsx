@@ -6,8 +6,9 @@ import { handleNavigation } from '@/lib/utils'
 import { useQueryClient } from '@tanstack/react-query'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { ArrowRight, Loader2 } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import SwirlingEffectSpinner from '../ui/spinner'
 
 export default function ParticipantWelcome() {
   const navigate = useNavigate()
@@ -140,7 +141,7 @@ export default function ParticipantWelcome() {
           >
             {isEntering ? (
               
-              <Loader2 className="mr-2 h-4 w-4 animate-spin border-primary" />
+              <SwirlingEffectSpinner className="h-8 w-8 mr-2" />
               
             ) : (
               <>

@@ -4,7 +4,6 @@ import { ParticipantProvider } from '@/contexts/ParticipantContext'
 import { ThemeProvider } from '@/contexts/ThemeContext'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 
-import OldHomePage from '@/components/OldHomePage'
 import RoomDetail from '@/components/admin/RoomDetail'
 import ParticipantRoom from '@/components/participant/ParticipantRoom'
 import ParticipantAccess from '@/components/participant/ParticipantAccess'
@@ -29,7 +28,6 @@ export default function App() {
               <Routes>
                 <Route path="/" element={<AppLayout />}>
                   <Route index element={<HomePage />} />
-                  <Route path="oldhome" element={<OldHomePage />} />
                   <Route path="welcome" element={<ParticipantWelcome />} />
                   <Route path="admin" element={<AdminPage />} />
                   <Route path="admin/room/:roomId" element={<RoomDetail />} />

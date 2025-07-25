@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button'
 import { handleNavigation } from '@/lib/utils'
 import { useTranslation } from 'react-i18next'
+import SwirlingEffectSpinner from '../ui/spinner'
 
 export default function ParticipantAccess() {
   const { token } = useParams<{ token: string }>()
@@ -37,7 +38,7 @@ export default function ParticipantAccess() {
       <div className="min-h-screen flex items-center justify-center bg-background px-4">
         <Card className="w-full max-w-md">
           <CardContent className="pt-6 text-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
+          <SwirlingEffectSpinner className="h-16 w-16 mb-4" />
             <p className="text-muted-foreground">{t('common.validating')}</p>
           </CardContent>
         </Card>

@@ -1,6 +1,7 @@
-import { Moon, Sun, Loader2 } from 'lucide-react'
+import { Moon, Sun } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useTheme } from '../../hooks/useTheme'
+import SwirlingEffectSpinner from './spinner'
 
 interface ThemeSwitcherProps {
   className?: string
@@ -23,7 +24,7 @@ export function ThemeSwitcher({ className }: ThemeSwitcherProps) {
         disabled
         className={className}
       >
-        <Loader2 className="h-[1.2rem] w-[1.2rem] animate-spin border-primary" />
+        <SwirlingEffectSpinner className="h-[2.2rem] w-[2.2rem]" />
       </Button>
     )
   }

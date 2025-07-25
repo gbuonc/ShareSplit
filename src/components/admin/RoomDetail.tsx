@@ -9,9 +9,10 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { Plus, Copy, Link as LinkIcon, Users, Coins, Check, Trash2, RotateCcw, ArrowLeft, Crown, Loader2, Share, MoreHorizontal, Edit, Pencil } from 'lucide-react'
+import { Plus, Copy, Link as LinkIcon, Users, Coins, Check, Trash2, RotateCcw, ArrowLeft, Crown, Share, MoreHorizontal, Edit, Pencil } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Participant } from '@/hooks/useRoomData'
+import SwirlingEffectSpinner from '../ui/spinner'
 
 export default function RoomDetail() {
   const { t } = useTranslation()
@@ -77,7 +78,7 @@ export default function RoomDetail() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
+        <SwirlingEffectSpinner className="h-16 w-16 mb-4" />
           <p className="text-muted-foreground">{t('admin.roomDetail.loading')}</p>
         </div>
       </div>
@@ -900,7 +901,7 @@ export default function RoomDetail() {
             </Button>
             <Button variant="destructive" onClick={deleteRoom}>
               {deleteRoomMutation.isPending ? (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                <SwirlingEffectSpinner className="h-8 w-8 mr-2" />
               ) : (
                 <Trash2 className="mr-2 h-4 w-4" />
               )}
@@ -960,7 +961,7 @@ export default function RoomDetail() {
             </Button>
             <Button variant="destructive" onClick={deleteParticipant}>
               {deleteParticipantMutation.isPending ? (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                <SwirlingEffectSpinner className="h-8 w-8 mr-2" />
               ) : (
                 <Trash2 className="mr-2 h-4 w-4" />
               )}
@@ -987,7 +988,7 @@ export default function RoomDetail() {
             </Button>
             <Button variant="destructive" onClick={deleteGroup}>
               {deleteGroupMutation.isPending ? (
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                <SwirlingEffectSpinner className="h-8 w-8 mr-2" />
               ) : (
                 <Trash2 className="mr-2 h-4 w-4" />
               )}
@@ -1034,7 +1035,7 @@ export default function RoomDetail() {
                 disabled={!newName.trim() || newName.trim() === renameTarget?.currentName}
               >
                 {updateRoomNameMutation.isPending || updateGroupNameMutation.isPending || updateParticipantNameMutation.isPending ? (
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  <SwirlingEffectSpinner className="h-8 w-8 mr-2" />
                 ) : (
                   <Pencil className="mr-2 h-4 w-4" />
                 )}

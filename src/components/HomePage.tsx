@@ -15,8 +15,9 @@ import {
   ArrowRight, 
   Users, 
   Coins, 
-  Home
+  Home,
 } from 'lucide-react'
+import SwirlingEffectSpinner from './ui/spinner'
 
 
 interface ParticipantWithRoom {
@@ -300,7 +301,7 @@ export default function HomePage() {
   if (hasRooms === undefined) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+        <SwirlingEffectSpinner className="h-16 w-16" />
       </div>
     )
   }
@@ -308,13 +309,12 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-background">
       {/* Main Content */}
-      <div className="container mx-auto px-4 pb-32 space-y-6">
+      <div className="container mx-auto pt-12 px-4 space-y-4 outline">
         {/* Loading state while context initializes or while fetching admin participant rooms */}
         {isLoading ? (
           <div className="min-h-screen flex items-center justify-center">
             <div className="text-center">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
-              <p className="text-muted-foreground">{t('common.loading')}</p>
+              <SwirlingEffectSpinner className="h-16 w-16" />
             </div>
           </div>
         ) : validatedParticipant ? (
@@ -343,7 +343,7 @@ export default function HomePage() {
               >
                 {isEntering ? (
                   <>
-                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-current mr-2"></div>
+                    <SwirlingEffectSpinner className="h-8 w-8 mr-2" />
                     {t('common.entering')}
                   </>
                 ) : (
@@ -364,7 +364,7 @@ export default function HomePage() {
           // Loading state while validating
           <div className="min-h-screen flex items-center justify-center">
             <div className="text-center">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary mx-auto mb-4"></div>
+            <SwirlingEffectSpinner className="h-16 w-16" />
               <p className="text-muted-foreground">
                 {t('common.validating')}
               </p>
@@ -375,8 +375,8 @@ export default function HomePage() {
             {/* 1. Prominent Logo and Empty State (only if no rooms at all) */}
             {accessedRooms.length === 0 && (!user || !adminParticipantRooms || adminParticipantRooms.length === 0) && !authLoading && !participantLoading && (
               <div className="text-center pt-4">
-                <div className="w-16 h-16 bg-muted/50 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Home className="h-8 w-8 text-muted-foreground" />
+                <div className="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-4">
+                  ShareSplit
                 </div>
                 <h3 className="text-lg font-semibold text-foreground mb-2">
                   {t('newPages.home.title')}
@@ -419,7 +419,7 @@ export default function HomePage() {
                   >
                     {isJoining ? (
                       <>
-                        <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-current mr-2"></div>
+                        <SwirlingEffectSpinner className="h-8 w-8 mr-2" />
                         {t('common.joining')}
                       </>
                     ) : (
