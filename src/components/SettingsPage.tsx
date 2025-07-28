@@ -25,7 +25,7 @@ export default function SettingsPage() {
       />
 
       {/* Settings List */}
-      <div className="px-4 py-6 space-y-6">
+      <div className="p-4 space-y-6">
         {/* Preferences Section */}
         <div className="space-y-3">
           <h2 className="text-lg font-semibold px-1 text-foreground">

@@ -193,33 +193,28 @@
   "admin": {
     "dashboard": {
       "title": "Dashboard",
-      "subtitle": "Gestisci le tue stanze di condivisione spese",
+      "subtitle": "Gestisci le stanze per condividere le tue spese",
       "createRoom": "Crea Stanza",
       "createRoomTitle": "Crea Nuova Stanza",
-      "createRoomDescription": "Crea una nuova stanza per la condivisione delle spese per il tuo gruppo.",
+      "createRoomDescription": "Crea una nuova stanza per condividere le spese con il tuo gruppo.",
       "roomName": "Nome della Stanza",
       "roomNamePlaceholder": "es., Viaggio in Costa Rica, Bollette Appartamento",
       "creating": "Creazione in corso...",
       "cancel": "Annulla",
       "deleteRoom": "Elimina Stanza",
-      "deleteRoomConfirm": "Sei sicuro di voler eliminare \"{{name}}\"? Questa azione non può essere annullata e eliminerà tutti i partecipanti e le spese in questa stanza.",
+      "deleteRoomConfirm": "Sei sicuro di voler eliminare \"{{name}}\"? Questa azione non può essere annullata e eliminerà tutti i partecipanti e le spese già inserite.",
       "deleting": "Eliminazione in corso...",
       "noRooms": {
-        "title": "Nessuna stanza ancora",
-        "description": "Crea la tua prima stanza di condivisione spese per iniziare. Potrai aggiungere partecipanti, tracciare le spese e gestire i saldi.",
-        "action": "Crea la Tua Prima Stanza"
+        "title": "Nessuna stanza",
+        "description": "Crea la prima stanza per condividere le tue spese. Potrai aggiungere partecipanti, tracciare le spese e gestire il bilancio.",
+        "action": "Crea la tua prima stanza"
       },
       "loading": "Caricamento stanze...",
-      "error": "Errore nel caricamento delle stanze. Riprova.",
+      "error": "C'è stato un errore nel caricamento delle stanze. Riprova.",
       "stats": {
         "participant": "partecipante",
         "participants": "partecipanti",
         "created": "Creata il {{date}}"
-      },
-      "emptyState": {
-        "title": "Nessuna stanza ancora",
-        "description": "Crea la tua prima stanza di condivisione spese per iniziare. Potrai aggiungere partecipanti, tracciare le spese e gestire i saldi.",
-        "action": "Crea la Tua Prima Stanza"
       },
       "notLoggedIn": {
         "title": "Registrati per creare e gestire stanze",
@@ -277,9 +272,8 @@
         }
       },
       "empty": {
-        "title": "Nessun partecipante ancora",
-        "description": "Aggiungi il tuo primo partecipante per iniziare.",
-        "action": "Aggiungi Primo Partecipante"
+        "title": "Questa stanza è vuota!",
+        "description": "Aggiungi il tuo primo partecipante per iniziare."
       },
       "participants": {
         "individual": "Individuali",

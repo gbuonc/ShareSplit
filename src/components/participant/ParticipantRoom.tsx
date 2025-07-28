@@ -11,7 +11,7 @@ import { Label } from '@/components/ui/label'
 
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 
-import { Plus, Coins, Users, Edit2, ArrowLeft } from 'lucide-react'
+import { Plus, Banknote, Users, Edit2, ArrowLeft } from 'lucide-react'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { useTranslation } from 'react-i18next'
 import LoadingView from '../ui/loading-view'
@@ -220,14 +220,14 @@ export default function ParticipantRoom() {
   return (
     <div className="min-h-full bg-background">
       {/* iOS-style Header */}
-      <div className="sticky top-0 z-40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border/40">
+      <div className="sticky top-0 z-40 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
         <div className="container mx-auto px-4 py-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-8 w-8 p-0 rounded-full hover:bg-muted/50 relative z-10"
+                className="h-8 w-8 p-0 rounded-full bg-muted hover:bg-muted/50 relative z-10 text-foreground"
                 onClick={async () => {
                   console.log('Back button clicked')
                   await clearParticipant()
@@ -236,11 +236,8 @@ export default function ParticipantRoom() {
                 aria-label="Go back"
               >
                 <ArrowLeft className="h-4 w-4" />
-              </Button>
-              
-                              <div>
-                  <h1 className="text-lg font-semibold text-foreground">{room.name}</h1>
-                </div>
+              </Button>    
+              <h1 className="text-lg font-semibold text-foreground truncate">{room.name}</h1>
             </div>
             <SyncIndicator />
           </div>
@@ -263,7 +260,7 @@ export default function ParticipantRoom() {
           <div className="bg-card rounded-2xl p-4 border border-border/50 shadow-sm">
             <div className="flex items-center space-x-2 mb-2">
               <div className="w-6 h-6 bg-primary/10 rounded-full flex items-center justify-center">
-                <Coins className="h-3 w-3 text-primary" />
+                <Banknote className="h-3 w-3 text-primary" />
               </div>
               <span className="text-xs font-medium text-muted-foreground">{t('participant.room.totalExpenses')}</span>
             </div>
@@ -365,8 +362,8 @@ export default function ParticipantRoom() {
           
           {expenses.length === 0 ? (
             <div className="px-4 py-8 text-center">
-              <div className="w-12 h-12 bg-muted/50 rounded-full flex items-center justify-center mx-auto mb-3">
-                <Coins className="h-6 w-6 text-muted-foreground" />
+              <div className="w-12 h-12 bg-muted rounded-full flex items-center justify-center mx-auto mb-3">
+                <Banknote className="h-6 w-6 text-muted-foreground" />
               </div>
               <p className="text-muted-foreground">{t('participant.room.noExpenses')}</p>
             </div>
@@ -378,7 +375,7 @@ export default function ParticipantRoom() {
                     <div className="flex-1">
                       <div className="flex items-center space-x-2 mb-1">
                         <h3 className="text-base font-medium text-foreground">{expense.description}</h3>
-                        <span className="text-xs px-2 py-1 bg-muted/50 text-muted-foreground rounded-full">
+                        <span className="text-xs px-2 py-1 bg-muted text-muted-foreground rounded-full">
                           {t(`participant.room.splitTypes.${expense.split_type === 'by_participants' ? 'by_participants' : 'by_groups'}`)}
                         </span>
                       </div>
@@ -392,7 +389,7 @@ export default function ParticipantRoom() {
                         <Button
                           variant="ghost"
                           size="sm"
-                          className="h-8 w-8 p-0 rounded-full"
+                          className="h-8 w-8 p-0 rounded-full bg-muted "
                           onClick={() => startEdit(expense)}
                           aria-label={t('participant.room.editExpense')}
                         >

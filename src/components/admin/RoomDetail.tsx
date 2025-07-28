@@ -10,7 +10,7 @@ import { Label } from '@/components/ui/label'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { Plus, Copy, Link as LinkIcon, Users, Coins, Check, Trash2, RotateCcw, ArrowLeft, Crown, Share, MoreHorizontal,Pencil } from 'lucide-react'
+import { Plus, Copy, Link as LinkIcon, Users, Banknote, Check, Trash2, RotateCcw, ArrowLeft, Crown, Share, MoreHorizontal,Pencil, GalleryVerticalEnd } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Participant } from '@/hooks/useRoomData'
 import LoadingView from '../ui/loading-view'
@@ -303,25 +303,25 @@ export default function RoomDetail() {
   return (
     <div className="min-h-full bg-background">
       {/* iOS-Style Sticky Header */}
-      <div className="sticky top-0 z-10 bg-background/80 backdrop-blur-lg border-b border-border/50">
+      <div className="sticky top-0 z-40 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
         <div className="px-4 py-3">
           <div className="flex items-center gap-3">
             <Button
               variant="ghost"
               size="sm"
               onClick={() => navigate('/admin')}
-              className="h-10 w-10 p-0 rounded-full hover:bg-muted/50"
+              className="h-10 w-10 p-0 rounded-full  bg-muted hover:bg-muted/50 text-foreground"
             >
               <ArrowLeft className="h-5 w-5" />
             </Button>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2">
-                <h1 className="text-xl font-bold text-foreground truncate">{room.name}</h1>
+                <h1 className="text-lg font-semibold text-foreground truncate">{room.name}</h1>
                 {editMode && (
                   <Button
                     size="sm"
                     variant="ghost"
-                    className="h-6 w-6 p-0 rounded-full hover:bg-muted/50"
+                    className="h-6 w-6 p-0 rounded-full bg-muted hover:bg-muted/50 text-foreground"
                     onClick={() => openRenameDialog('room', room.id, room.name)}
                     aria-label={t('admin.roomDetail.rename.room')}
                   >
@@ -338,16 +338,16 @@ export default function RoomDetail() {
                 variant="ghost"
                 size="sm"
                 onClick={() => setEditMode(false)}
-                className="h-10 px-4 rounded-full hover:bg-muted/50"
+                className="h-10 px-4 rounded-full hover:bg-muted/50 text-foreground"
               >
-                Done
+                {t('admin.roomDetail.group.done')}
               </Button>
             ) : (
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={() => setMenuOpen(true)}
-                className="h-10 w-10 p-0 rounded-full hover:bg-muted/50"
+                className="h-10 w-10 p-0 rounded-full hover:bg-muted/50 text-foreground"
                 aria-label="More options"
               >
                 <MoreHorizontal className="h-5 w-5" />
@@ -358,31 +358,31 @@ export default function RoomDetail() {
       </div>
 
       {/* iOS-Style Content */}
-      <div className="px-4 py-6 space-y-6">
+      <div className="p-4 space-y-6">
         {/* iOS-Style Stats Cards */}
         <div className="grid grid-cols-3 gap-3">
-          <Card className="bg-card/50 backdrop-blur-sm border-border/50">
-            <CardContent className="p-4 text-center">
-              <div className="w-8 h-8 rounded-full bg-muted/70 flex items-center justify-center mx-auto mb-2">
-                <Users className="h-4 w-4 text-foreground" />
+          <Card className="">
+            <CardContent className="p-4 text-center p-0">
+              <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center mx-auto mb-2">
+                <GalleryVerticalEnd className="h-4 w-4 text-foreground" />
               </div>
               <div className="text-xs font-medium text-muted-foreground mb-1">{t('admin.roomDetail.stats.groups')}</div>
               <div className="text-lg font-bold text-foreground">{groupCount}</div>
             </CardContent>
           </Card>
-          <Card className="bg-card/50 backdrop-blur-sm border-border/50">
-            <CardContent className="p-4 text-center">
-              <div className="w-8 h-8 rounded-full bg-muted/70 flex items-center justify-center mx-auto mb-2">
+          <Card className="">
+            <CardContent className="p-4 text-center p-0">
+              <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center mx-auto mb-2">
                 <Users className="h-4 w-4 text-foreground" />
               </div>
               <div className="text-xs font-medium text-muted-foreground mb-1">{t('admin.roomDetail.stats.participants')}</div>
               <div className="text-lg font-bold text-foreground">{participants.length}</div>
             </CardContent>
           </Card>
-          <Card className="bg-card/50 backdrop-blur-sm border-border/50">
-            <CardContent className="p-4 text-center">
-              <div className="w-8 h-8 rounded-full bg-muted/70 flex items-center justify-center mx-auto mb-2">
-                <Coins className="h-4 w-4 text-foreground" />
+          <Card className="">
+            <CardContent className="p-4 text-center p-0">
+              <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center mx-auto mb-2">
+                <Banknote className="h-4 w-4 text-foreground" />
               </div>
               <div className="text-xs font-medium text-muted-foreground mb-1">{t('admin.roomDetail.stats.expenses')}</div>
               <div className="text-lg font-bold text-foreground">
@@ -395,21 +395,13 @@ export default function RoomDetail() {
         {/* iOS-Style Empty State */}
         {participants.length === 0 && groupedParticipants.length === 0 ? (
           <div className="flex flex-col items-center justify-center min-h-[40vh] text-center">
-            <div className="w-20 h-20 rounded-full bg-muted/50 flex items-center justify-center mb-6">
-              <Users className="w-10 h-10 text-muted-foreground" />
+            <div className="w-20 h-20 rounded-full bg-muted flex items-center justify-center mb-6">
+              <Users className="w-10 h-10 text-muted-foreground" strokeWidth={1}/>
             </div>
             <h3 className="text-xl font-semibold text-foreground mb-2">{t('admin.roomDetail.empty.title')}</h3>
             <p className="text-muted-foreground mb-8 max-w-sm">
               {t('admin.roomDetail.empty.description')}
             </p>
-            <Button 
-              onClick={() => setDialogOpen(true)}
-              size="lg"
-              className="rounded-full px-8"
-            >
-              
-              {t('admin.roomDetail.empty.action')}
-            </Button>
           </div>
         ) : (
           <>
@@ -425,7 +417,7 @@ export default function RoomDetail() {
                         <Button
                           size="sm"
                           variant="ghost"
-                          className="h-6 w-6 p-0 rounded-full hover:bg-muted/50"
+                          className="h-6 w-6 p-0 rounded-full bg-muted  hover:bg-muted/50"
                           onClick={() => openRenameDialog('group', group.id, group.name)}
                           aria-label={t('admin.roomDetail.rename.group')}
                         >
@@ -438,7 +430,7 @@ export default function RoomDetail() {
                         <Button
                           size="sm"
                           variant="ghost"
-                          className="h-8 w-8 rounded-full text-destructive hover:text-destructive hover:bg-destructive/10 transition-colors"
+                          className="h-8 w-8 rounded-full bg-muted text-destructive hover:text-destructive hover:bg-destructive/10 transition-colors"
                           onClick={() => {
                             setGroupToDelete(group.id.toString())
                             setDeleteGroupDialogOpen(true)
@@ -452,7 +444,7 @@ export default function RoomDetail() {
                   </CardHeader>
                   <CardContent className="py-0">
                     {participants.length === 0 ? (
-                      <div className="text-center text-sm text-muted-foreground py-6">
+                      <div className="text-center text-sm text-muted-foreground py-4">
                         {t('admin.roomDetail.empty.description')}
                       </div>
                     ) : (
@@ -469,7 +461,7 @@ export default function RoomDetail() {
                                     <Button
                                       size="sm"
                                       variant="ghost"
-                                      className="h-5 w-5 p-0 rounded-full hover:bg-muted/50"
+                                      className="h-5 w-5 p-0 rounded-full bg-muted hover:bg-muted/50"
                                       onClick={() => openRenameDialog('participant', participant.id, participant.name)}
                                       aria-label={t('admin.roomDetail.rename.participant')}
                                     >
@@ -493,7 +485,7 @@ export default function RoomDetail() {
                               {/* Status Row */}
                               <div className="flex items-center gap-2">
                                 <span className={cn(
-                                  "text-xs font-semibold px-3 py-1.5 rounded-full",
+                                  "text-xs font-semibold px-3 py-1.5 rounded-full bg-muted ",
                                   participant.token_used 
                                     ? "bg-red-50 text-red-700 border border-red-200 dark:bg-red-900/20 dark:text-red-300 dark:border-red-800" 
                                     : "bg-green-50 text-green-700 border border-green-200 dark:bg-green-900/20 dark:text-green-300 dark:border-green-800"
@@ -508,7 +500,7 @@ export default function RoomDetail() {
                               <Button
                                 size="sm"
                                 variant="ghost"
-                                className="h-9 w-9 rounded-full hover:bg-muted/50 transition-colors"
+                                className="h-9 w-9 rounded-full bg-muted hover:bg-muted/50 transition-colors"
                                 onClick={() => copyAccessLink(participant.access_token)}
                                 aria-label={t('admin.roomDetail.participants.actions.copyLink')}
                               >
@@ -521,7 +513,7 @@ export default function RoomDetail() {
                               <Button
                                 size="sm"
                                 variant="ghost"
-                                className="h-9 w-9 rounded-full hover:bg-muted/50 transition-colors"
+                                className="h-9 w-9 rounded-full bg-muted hover:bg-muted/50 transition-colors"
                                 onClick={() => shareAccessLink(participant.access_token, participant.name)}
                                 aria-label={t('admin.roomDetail.participants.actions.share')}
                               >
@@ -530,7 +522,7 @@ export default function RoomDetail() {
                               <Button
                                 size="sm"
                                 variant="ghost"
-                                className="h-9 w-9 rounded-full hover:bg-muted/50 transition-colors"
+                                className="h-9 w-9 rounded-full bg-muted hover:bg-muted/50 transition-colors"
                                 onClick={() => copyToken(participant.access_token)}
                                 aria-label={t('admin.roomDetail.participants.actions.copyToken')}
                               >
@@ -544,7 +536,7 @@ export default function RoomDetail() {
                                 <Button
                                   size="sm"
                                   variant="ghost"
-                                  className="h-9 w-9 rounded-full hover:bg-muted/50 transition-colors"
+                                  className="h-9 w-9 rounded-full bg-muted hover:bg-muted/50 transition-colors"
                                   onClick={() => regenerateToken(participant.id)}
                                   aria-label={t('admin.roomDetail.participants.actions.regenerateToken')}
                                 >
@@ -555,7 +547,7 @@ export default function RoomDetail() {
                                 <Button
                                   size="sm"
                                   variant="ghost"
-                                  className="h-9 w-9 rounded-full text-destructive hover:text-destructive hover:bg-destructive/10 transition-colors"
+                                  className="h-9 w-9 rounded-full bg-muted text-destructive hover:text-destructive hover:bg-destructive/10 transition-colors"
                                   onClick={() => {
                                     setParticipantToDelete(participant)
                                     setDeleteParticipantDialogOpen(true)
@@ -594,7 +586,7 @@ export default function RoomDetail() {
                                   <Button
                                     size="sm"
                                     variant="ghost"
-                                    className="h-5 w-5 p-0 rounded-full hover:bg-muted/50"
+                                    className="h-5 w-5 p-0 rounded-full bg-muted hover:bg-muted/50"
                                     onClick={() => openRenameDialog('participant', participant.id, participant.name)}
                                     aria-label={t('admin.roomDetail.rename.participant')}
                                   >
@@ -618,7 +610,7 @@ export default function RoomDetail() {
                             {/* Status Row */}
                             <div className="flex items-center gap-2">
                               <span className={cn(
-                                "text-xs font-semibold px-3 py-1.5 rounded-full",
+                                "text-xs font-semibold px-3 py-1.5 rounded-full bg-muted ",
                                 participant.token_used 
                                   ? "bg-red-50 text-red-700 border border-red-200 dark:bg-red-900/20 dark:text-red-300 dark:border-red-800" 
                                   : "bg-green-50 text-green-700 border border-green-200 dark:bg-green-900/20 dark:text-green-300 dark:border-green-800"
@@ -633,7 +625,7 @@ export default function RoomDetail() {
                             <Button
                               size="sm"
                               variant="ghost"
-                              className="h-9 w-9 rounded-full hover:bg-muted/50 transition-colors"
+                              className="h-9 w-9 rounded-full bg-muted hover:bg-muted/50 transition-colors"
                               onClick={() => copyAccessLink(participant.access_token)}
                               aria-label={t('admin.roomDetail.participants.actions.copyLink')}
                             >
@@ -646,7 +638,7 @@ export default function RoomDetail() {
                             <Button
                               size="sm"
                               variant="ghost"
-                              className="h-9 w-9 rounded-full hover:bg-muted/50 transition-colors"
+                              className="h-9 w-9 rounded-full bg-muted hover:bg-muted/50 transition-colors"
                               onClick={() => shareAccessLink(participant.access_token, participant.name)}
                               aria-label={t('admin.roomDetail.participants.actions.share')}
                             >
@@ -655,7 +647,7 @@ export default function RoomDetail() {
                             <Button
                               size="sm"
                               variant="ghost"
-                              className="h-9 w-9 rounded-full hover:bg-muted/50 transition-colors"
+                              className="h-9 w-9 rounded-full bg-muted hover:bg-muted/50 transition-colors"
                               onClick={() => copyToken(participant.access_token)}
                               aria-label={t('admin.roomDetail.participants.actions.copyToken')}
                             >
@@ -669,7 +661,7 @@ export default function RoomDetail() {
                               <Button
                                 size="sm"
                                 variant="ghost"
-                                className="h-9 w-9 rounded-full hover:bg-muted/50 transition-colors"
+                                className="h-9 w-9 rounded-full bg-muted hover:bg-muted/50 transition-colors"
                                 onClick={() => regenerateToken(participant.id)}
                                 aria-label={t('admin.roomDetail.participants.actions.regenerateToken')}
                               >
@@ -680,7 +672,7 @@ export default function RoomDetail() {
                               <Button
                                 size="sm"
                                 variant="ghost"
-                                className="h-9 w-9 rounded-full text-destructive hover:text-destructive hover:bg-destructive/10 transition-colors"
+                                className="h-9 w-9 rounded-full bg-muted text-destructive hover:text-destructive hover:bg-destructive/10 transition-colors"
                                 onClick={() => {
                                   setParticipantToDelete(participant)
                                   setDeleteParticipantDialogOpen(true)
@@ -719,14 +711,16 @@ export default function RoomDetail() {
             </Button>
             <DialogContent className="p-0 max-w-md mx-auto">
               {/* iOS-Style Modal Header */}
-              <div className="sticky top-0 z-10 bg-background/80 backdrop-blur-lg border-b border-border/50 px-6 py-4">
+              <div className="sticky top-0 z-40 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
                 <div className="flex items-center justify-between">
-                  <h2 className="text-xl font-semibold text-foreground">Add Participant</h2>
+                  <h2 className="text-lg font-semibold text-foreground">
+                    {t('admin.roomDetail.participant.add')}
+                  </h2>
                   <Button
                     variant="ghost"
                     size="sm"
                     onClick={() => setDialogOpen(false)}
-                    className="h-8 w-8 p-0 rounded-full hover:bg-muted/50"
+                    className="h-8 w-8 p-0 rounded-full bg-muted hover:bg-muted/50"
                   >
                     <ArrowLeft className="h-4 w-4" />
                   </Button>
@@ -820,7 +814,7 @@ export default function RoomDetail() {
                           size="sm"
                           onClick={handleAddNewGroup}
                           disabled={!newGroupName.trim() || createGroupMutation.isPending}
-                          className="h-8 w-8 p-0 rounded-full"
+                          className="h-8 w-8 p-0 rounded-full bg-muted "
                         >
                           <Plus className="w-4 h-4" />
                         </Button>

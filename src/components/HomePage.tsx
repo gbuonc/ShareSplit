@@ -14,7 +14,7 @@ import { Label } from '@/components/ui/label'
 import { 
   ArrowRight, 
   Users, 
-  Coins, 
+  Banknote, 
 } from 'lucide-react'
 import { Card, CardTitle } from './ui/card'
 import LoadingView from './ui/loading-view'
@@ -453,7 +453,7 @@ export default function HomePage() {
                             )}
                             {room.totalExpenses !== undefined && (
                               <span className="flex items-center gap-1">
-                                <Coins className="h-3 w-3" />
+                                <Banknote className="h-3 w-3" />
                                 ${room.totalExpenses.toFixed(2)}
                               </span>
                             )}

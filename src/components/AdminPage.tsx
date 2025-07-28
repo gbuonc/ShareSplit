@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Plus, Users, DollarSign, Shield, LogIn } from 'lucide-react'
+import { Plus, Users, Banknote, Shield, LogIn } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '@/hooks/useAuth'
 import { useAdminRooms } from '@/hooks/useRoomData'
@@ -96,9 +96,9 @@ export default function AdminPage() {
     <div className="min-h-full bg-background pb-20">
       {/* Header */}
       {!showEmptyState && 
-        <div className="sticky top-0 z-10 bg-background/80 backdrop-blur-lg border-b border-border/50">
+        <div className="sticky top-0 z-40 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
           <div className="px-4 py-3">
-            <h1 className="text-2xl font-bold text-foreground">
+            <h1 className="text-lg font-semibold text-foreground truncate">
               {t('admin.dashboard.title')}
             </h1>
             <p className="text-sm text-muted-foreground mt-1">
@@ -109,14 +109,13 @@ export default function AdminPage() {
       }
 
       {/* Content */}
-      <div className="px-4 py-6">
+      <div className="p-4">
         {showEmptyState ? (
           // Empty State - Different based on authentication status
           (() => {
-            console.log('AdminPage: Showing empty state, user:', !!user)
             return (
               <div className="flex flex-col items-center justify-center min-h-[60vh] text-center">
-            <div className="w-20 h-20 rounded-full bg-muted/70 flex items-center justify-center mb-6">
+            <div className="w-20 h-20 rounded-full bg-muted flex items-center justify-center mb-6">
               {user ? (
                 <Shield className="w-10 h-10 text-muted-foreground" strokeWidth={1} />
               ) : (
@@ -162,58 +161,50 @@ export default function AdminPage() {
         ) : (
           // Room List - iOS Style
           (() => {
-            console.log('AdminPage: Showing room list, rooms count:', adminRooms?.length)
             return (
               <div className="space-y-4">
             {adminRooms?.map((room) => (
               <Card 
                 key={room.id}
                 className={cn(
-                  "group cursor-pointer transition-all duration-200",
-                  "hover:shadow-lg hover:scale-[1.02] active:scale-[0.98]",
-                  "border-border/50 hover:border-border",
-                  "bg-card/50 backdrop-blur-sm"
+                  " cursor-pointer"
                 )}
                 onClick={() => handleRoomPress(room.id)}
               >
-                <CardContent className="px-4">
-                  <div className="flex items-center justify-between">
-                    <div className="flex-1 min-w-0">
-                      <h3 className="font-semibold text-foreground text-lg truncate">
-                        {room.name}
-                      </h3>
-                      <div className="flex items-center gap-4 mt-2 text-sm text-muted-foreground">
-                        <div className="flex items-center gap-1">
-                          <Users className="w-4 h-4" />
-                          <span>
-                            {room.participant_count}
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <DollarSign className="w-4 h-4" />
-                          <span>${room.total_expenses.toFixed(2)}</span>
-                        </div>
+                <CardContent className="flex items-center justify-between px-0">
+                  <div className="flex-1 min-w-0">
+                    <h3 className="font-semibold text-foreground text-md truncate">
+                      {room.name}
+                    </h3>
+                    <div className="flex items-center gap-4 mt-2 text-sm text-muted-foreground">
+                      <div className="flex items-center gap-1">
+                        <Users className="w-4 h-4" />
+                        <span>
+                          {room.participant_count}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <Banknote className="w-4 h-4" />
+                        <span>{room.total_expenses.toFixed(2)}</span>
                       </div>
                     </div>
-                    
-                    {/* Action Buttons */}
-                    <div className="flex items-center gap-2">
-                      
-                      <div className="flex items-center justify-center w-8 h-8 rounded-full bg-muted/50 group-hover:bg-muted transition-colors">
-                        <svg 
-                          className="w-4 h-4 text-muted-foreground" 
-                          fill="none" 
-                          stroke="currentColor" 
-                          viewBox="0 0 24 24"
-                        >
-                          <path 
-                            strokeLinecap="round" 
-                            strokeLinejoin="round" 
-                            strokeWidth={2} 
-                            d="M9 5l7 7-7 7" 
-                          />
-                        </svg>
-                      </div>
+                  </div>
+                  {/* Action Buttons */}
+                  <div className="flex items-center gap-2">
+                    <div className="flex items-center justify-center w-8 h-8 rounded-full bg-muted transition-colors">
+                      <svg 
+                        className="w-4 h-4 text-muted-foreground" 
+                        fill="none" 
+                        stroke="currentColor" 
+                        viewBox="0 0 24 24"
+                      >
+                        <path 
+                          strokeLinecap="round" 
+                          strokeLinejoin="round" 
+                          strokeWidth={2} 
+                          d="M9 5l7 7-7 7" 
+                        />
+                      </svg>
                     </div>
                   </div>
                 </CardContent>

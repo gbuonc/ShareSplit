@@ -192,12 +192,6 @@
   },
   "admin": {
     "dashboard": {
-      "emptyState": {
-        "title": "No rooms yet",
-        "description": "Create your first expense sharing room to get started. You'll be able to add participants, track expenses, and manage balances.",
-        "action": "Create Your First Room"
-      },
-
       "participants": "participants",
       "participant": "participant",
       "title": "Dashboard",
@@ -297,9 +291,8 @@
         }
       },
       "empty": {
-        "title": "No participants yet",
-        "description": "Add your first participant to get started.",
-        "action": "Add First Participant"
+        "title": "This room is empty!",
+        "description": "Add your first participant to get started."
       },
       "participants": {
         "individual": "Individual",

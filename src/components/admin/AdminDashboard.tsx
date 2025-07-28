@@ -10,7 +10,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
-import { Users, Coins, Trash2 } from 'lucide-react'
+import { Users, Banknote, Trash2 } from 'lucide-react'
 import { handleNavigation } from '@/lib/utils'
 import LoadingView from '../ui/loading-view'
 
@@ -237,7 +237,7 @@ export default function AdminDashboard() {
                     </span>
                   </div>
                   <div className="flex items-center">
-                    <Coins className="mr-1 h-4 w-4 text-muted-foreground" />
+                    <Banknote className="mr-1 h-4 w-4 text-muted-foreground" />
                     <span>{room.total_expenses.toFixed(2)}</span>
                   </div>
                 </div>
