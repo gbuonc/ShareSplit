@@ -9,8 +9,8 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { Plus, Copy, Link as LinkIcon, Users, Banknote, Check, Trash2, RotateCcw, ArrowLeft, Crown, Share, MoreHorizontal,Pencil, GalleryVerticalEnd } from 'lucide-react'
+import { Dialog, DialogContent } from '@/components/ui/dialog'
+import { Plus, Copy, Link as LinkIcon, Users, Banknote, Check, Trash2, RotateCcw, ArrowLeft, Share, MoreHorizontal,Pencil, GalleryVerticalEnd, ShieldUser } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Participant } from '@/hooks/useRoomData'
 import LoadingView from '../ui/loading-view'
@@ -310,7 +310,7 @@ export default function RoomDetail() {
               variant="ghost"
               size="sm"
               onClick={() => navigate('/admin')}
-              className="h-10 w-10 p-0 rounded-full  bg-muted hover:bg-muted/50 text-foreground"
+              className="h-10 w-10 p-0 rounded-full  hover:bg-muted/50 text-foreground"
             >
               <ArrowLeft className="h-5 w-5" />
             </Button>
@@ -321,7 +321,7 @@ export default function RoomDetail() {
                   <Button
                     size="sm"
                     variant="ghost"
-                    className="h-6 w-6 p-0 rounded-full bg-muted hover:bg-muted/50 text-foreground"
+                    className="h-6 w-6 p-0 rounded-full hover:bg-muted/50 text-foreground"
                     onClick={() => openRenameDialog('room', room.id, room.name)}
                     aria-label={t('admin.roomDetail.rename.room')}
                   >
@@ -409,15 +409,15 @@ export default function RoomDetail() {
             <div className="space-y-4">
               {/* Grouped participants */}
               {groupedParticipants.map(({ group, participants }) => (
-                <Card key={group.id} className="bg-card/50 backdrop-blur-sm border-border/50">
-                  <CardHeader className="pb-3 flex flex-row items-center justify-between">
+                <Card key={group.id} className="">
+                  <CardHeader className="flex flex-row items-center justify-between p-0 gap-0 pb-0 h-auto">
                     <div className="flex items-center gap-2">
-                      <CardTitle className="text-lg font-semibold text-foreground">{group.name}</CardTitle>
+                      <CardTitle className="text-lg font-semibold text-foreground p-0 mb-0">{group.name}</CardTitle>
                       {editMode && (
                         <Button
                           size="sm"
                           variant="ghost"
-                          className="h-6 w-6 p-0 rounded-full bg-muted  hover:bg-muted/50"
+                          className="h-6 w-6 p-0 rounded-full  hover:bg-muted/50"
                           onClick={() => openRenameDialog('group', group.id, group.name)}
                           aria-label={t('admin.roomDetail.rename.group')}
                         >
@@ -425,12 +425,12 @@ export default function RoomDetail() {
                         </Button>
                       )}
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center">
                       {editMode ? (
                         <Button
                           size="sm"
                           variant="ghost"
-                          className="h-8 w-8 rounded-full bg-muted text-destructive hover:text-destructive hover:bg-destructive/10 transition-colors"
+                          className="h-8 w-8 rounded-full text-destructive hover:text-destructive hover:bg-destructive/10 transition-colors"
                           onClick={() => {
                             setGroupToDelete(group.id.toString())
                             setDeleteGroupDialogOpen(true)
@@ -442,49 +442,64 @@ export default function RoomDetail() {
                       ) : null}
                     </div>
                   </CardHeader>
-                  <CardContent className="py-0">
+                  <CardContent className="p-0">
                     {participants.length === 0 ? (
-                      <div className="text-center text-sm text-muted-foreground py-4">
+                      <div className="text-sm text-muted-foreground py-4">
                         {t('admin.roomDetail.empty.description')}
                       </div>
                     ) : (
-                      <div className="space-y-1">
+                      <div className="space-y-5">
                         {participants.map((participant) => (
-                          <div key={participant.id} className="p-4 rounded-xl hover:bg-muted/30 transition-all duration-200 group border border-transparent hover:border-border/50">
+                          <div key={participant.id} className="">
                             {/* Content Section */}
                             <div className="mb-3">
                               {/* Name and Admin Badge Row */}
                               <div className="flex items-center gap-2 mb-3">
                                 <div className="flex items-center gap-2">
                                   <span className="font-semibold text-foreground truncate">{participant.name}</span>
+                                  {participant.admin_user_id === user?.id && (
+                                  <ShieldUser className="h-4 w-4 text-accent flex-shrink-0" />
+                                )}
                                   {editMode && (
                                     <Button
                                       size="sm"
                                       variant="ghost"
-                                      className="h-5 w-5 p-0 rounded-full bg-muted hover:bg-muted/50"
+                                      className="h-5 w-5 p-0 rounded-full  hover:bg-muted/50"
                                       onClick={() => openRenameDialog('participant', participant.id, participant.name)}
                                       aria-label={t('admin.roomDetail.rename.participant')}
                                     >
                                       <Pencil className="h-3 w-3" />
                                     </Button>
                                   )}
+                                  {editMode ? (
+                                <Button
+                                  size="sm"
+                                  variant="ghost"
+                                  className="h-9 w-9 rounded-full text-destructive hover:text-destructive hover:bg-destructive/10 transition-colors"
+                                  onClick={() => {
+                                    setParticipantToDelete(participant)
+                                    setDeleteParticipantDialogOpen(true)
+                                  }}
+                                  aria-label={t('admin.roomDetail.participants.actions.delete')}
+                                >
+                                  <Trash2 className="h-4 w-4" />
+                                </Button>
+                              ) : null}
                                 </div>
-                                {participant.admin_user_id === user?.id && (
-                                  <Crown className="h-4 w-4 text-amber-500 flex-shrink-0" />
-                                )}
+                                
                               </div>
                               
                               {/* Token Row */}
                               <div className="mb-2">
-                                <div className="flex items-center gap-2">
-                                  <span className="text-xs text-muted-foreground font-medium">Token:</span>
+                                <div className="flex flex-col gap-1">
                                   <span className="font-mono text-xs bg-muted/50 px-3 py-1.5 rounded-lg border border-border/30 break-all">{participant.access_token}</span>
                                 </div>
                               </div>
-                              
-                              {/* Status Row */}
-                              <div className="flex items-center gap-2">
-                                <span className={cn(
+                            </div>
+                            
+                            {/* Action Buttons Row */}
+                            <div className="flex items-center gap-2">
+                            <span className={cn(
                                   "text-xs font-semibold px-3 py-1.5 rounded-full bg-muted ",
                                   participant.token_used 
                                     ? "bg-red-50 text-red-700 border border-red-200 dark:bg-red-900/20 dark:text-red-300 dark:border-red-800" 
@@ -492,11 +507,6 @@ export default function RoomDetail() {
                                 )}>
                                   {participant.token_used ? t('admin.roomDetail.participant.tokenStatus.used') : t('admin.roomDetail.participant.tokenStatus.available')}
                                 </span>
-                              </div>
-                            </div>
-                            
-                            {/* Action Buttons Row */}
-                            <div className="flex items-center gap-2 pt-2 border-t border-border/30">
                               <Button
                                 size="sm"
                                 variant="ghost"
@@ -543,20 +553,7 @@ export default function RoomDetail() {
                                   <RotateCcw className="h-4 w-4" />
                                 </Button>
                               )}
-                              {editMode ? (
-                                <Button
-                                  size="sm"
-                                  variant="ghost"
-                                  className="h-9 w-9 rounded-full bg-muted text-destructive hover:text-destructive hover:bg-destructive/10 transition-colors"
-                                  onClick={() => {
-                                    setParticipantToDelete(participant)
-                                    setDeleteParticipantDialogOpen(true)
-                                  }}
-                                  aria-label={t('admin.roomDetail.participants.actions.delete')}
-                                >
-                                  <Trash2 className="h-4 w-4" />
-                                </Button>
-                              ) : null}
+                              
                             </div>
                           </div>
                         ))}
@@ -568,122 +565,132 @@ export default function RoomDetail() {
 
               {/* Ungrouped participants */}
               {ungroupedParticipants.length > 0 && (
-                <Card className="bg-card/50 backdrop-blur-sm border-border/50">
-                  <CardHeader>
-                    <CardTitle className="text-lg font-semibold text-foreground">{t('admin.roomDetail.participants.individual')}</CardTitle>
+                <Card className="">
+                  <CardHeader className="flex flex-row items-center justify-between p-0 gap-0 pb-0 h-auto">
+                    <CardTitle className="text-lg font-semibold text-foreground p-0 mb-0">{t('admin.roomDetail.participants.individual')}</CardTitle>
                   </CardHeader>
-                  <CardContent className="py-0">
-                    <div className="space-y-1">
+                  <CardContent className="p-0">
+                    <div className="">
                       {ungroupedParticipants.map((participant) => (
-                        <div key={participant.id} className="p-4 rounded-xl hover:bg-muted/30 transition-all duration-200 group border border-transparent hover:border-border/50">
-                          {/* Content Section */}
-                          <div className="mb-3">
-                            {/* Name and Admin Badge Row */}
-                            <div className="flex items-center gap-2 mb-3">
-                              <div className="flex items-center gap-2">
-                                <span className="font-semibold text-foreground truncate">{participant.name}</span>
-                                {editMode && (
-                                  <Button
-                                    size="sm"
-                                    variant="ghost"
-                                    className="h-5 w-5 p-0 rounded-full bg-muted hover:bg-muted/50"
-                                    onClick={() => openRenameDialog('participant', participant.id, participant.name)}
-                                    aria-label={t('admin.roomDetail.rename.participant')}
-                                  >
-                                    <Pencil className="h-3 w-3" />
-                                  </Button>
+                        <div key={participant.id} className="">
+                        {/* Content Section */}
+                        <div className="mb-3">
+                          {/* Name and Admin Badge Row */}
+                          <div className="flex items-center gap-2 mb-3">
+                                <div className="flex items-center gap-2">
+                                  <span className="font-semibold text-foreground truncate">{participant.name}</span>
+                                  {participant.admin_user_id === user?.id && (
+                                  <ShieldUser className="h-4 w-4 text-accent flex-shrink-0" />
                                 )}
+                                  {editMode && (
+                                    <Button
+                                      size="sm"
+                                      variant="ghost"
+                                      className="h-5 w-5 p-0 rounded-full  hover:bg-muted/50"
+                                      onClick={() => openRenameDialog('participant', participant.id, participant.name)}
+                                      aria-label={t('admin.roomDetail.rename.participant')}
+                                    >
+                                      <Pencil className="h-3 w-3" />
+                                    </Button>
+                                  )}
+                                  {editMode ? (
+                                <Button
+                                  size="sm"
+                                  variant="ghost"
+                                  className="h-9 w-9 rounded-full text-destructive hover:text-destructive hover:bg-destructive/10 transition-colors"
+                                  onClick={() => {
+                                    setParticipantToDelete(participant)
+                                    setDeleteParticipantDialogOpen(true)
+                                  }}
+                                  aria-label={t('admin.roomDetail.participants.actions.delete')}
+                                >
+                                  <Trash2 className="h-4 w-4" />
+                                </Button>
+                              ) : null}
+                                </div>
+                                
                               </div>
-                              {participant.admin_user_id === user?.id && (
-                                <Crown className="h-4 w-4 text-amber-500 flex-shrink-0" />
-                              )}
-                            </div>
-                            
-                            {/* Token Row */}
-                            <div className="mb-2">
-                              <div className="flex items-center gap-2">
-                                <span className="text-xs text-muted-foreground font-medium">Token:</span>
-                                <span className="font-mono text-xs bg-muted/50 px-3 py-1.5 rounded-lg border border-border/30 break-all">{participant.access_token}</span>
-                              </div>
-                            </div>
-                            
-                            {/* Status Row */}
-                            <div className="flex items-center gap-2">
-                              <span className={cn(
-                                "text-xs font-semibold px-3 py-1.5 rounded-full bg-muted ",
-                                participant.token_used 
-                                  ? "bg-red-50 text-red-700 border border-red-200 dark:bg-red-900/20 dark:text-red-300 dark:border-red-800" 
-                                  : "bg-green-50 text-green-700 border border-green-200 dark:bg-green-900/20 dark:text-green-300 dark:border-green-800"
-                              )}>
-                                {participant.token_used ? t('admin.roomDetail.participant.tokenStatus.used') : t('admin.roomDetail.participant.tokenStatus.available')}
-                              </span>
-                            </div>
-                          </div>
                           
-                          {/* Action Buttons Row */}
-                          <div className="flex items-center gap-2 pt-2 border-t border-border/30">
-                            <Button
-                              size="sm"
-                              variant="ghost"
-                              className="h-9 w-9 rounded-full bg-muted hover:bg-muted/50 transition-colors"
-                              onClick={() => copyAccessLink(participant.access_token)}
-                              aria-label={t('admin.roomDetail.participants.actions.copyLink')}
-                            >
-                              {copiedToken === 'link-' + participant.access_token ? (
-                                <Check className="h-4 w-4 text-green-500" />
-                              ) : (
-                                <LinkIcon className="h-4 w-4" />
-                              )}
-                            </Button>
-                            <Button
-                              size="sm"
-                              variant="ghost"
-                              className="h-9 w-9 rounded-full bg-muted hover:bg-muted/50 transition-colors"
-                              onClick={() => shareAccessLink(participant.access_token, participant.name)}
-                              aria-label={t('admin.roomDetail.participants.actions.share')}
-                            >
-                              <Share className="h-4 w-4" />
-                            </Button>
-                            <Button
-                              size="sm"
-                              variant="ghost"
-                              className="h-9 w-9 rounded-full bg-muted hover:bg-muted/50 transition-colors"
-                              onClick={() => copyToken(participant.access_token)}
-                              aria-label={t('admin.roomDetail.participants.actions.copyToken')}
-                            >
-                              {copiedToken === 'token-' + participant.access_token ? (
-                                <Check className="h-4 w-4 text-green-500" />
-                              ) : (
-                                <Copy className="h-4 w-4" />
-                              )}
-                            </Button>
-                            {participant.token_used && (
-                              <Button
-                                size="sm"
-                                variant="ghost"
-                                className="h-9 w-9 rounded-full bg-muted hover:bg-muted/50 transition-colors"
-                                onClick={() => regenerateToken(participant.id)}
-                                aria-label={t('admin.roomDetail.participants.actions.regenerateToken')}
-                              >
-                                <RotateCcw className="h-4 w-4" />
-                              </Button>
-                            )}
-                            {editMode ? (
-                              <Button
-                                size="sm"
-                                variant="ghost"
-                                className="h-9 w-9 rounded-full bg-muted text-destructive hover:text-destructive hover:bg-destructive/10 transition-colors"
-                                onClick={() => {
-                                  setParticipantToDelete(participant)
-                                  setDeleteParticipantDialogOpen(true)
-                                }}
-                                aria-label={t('admin.roomDetail.participants.actions.delete')}
-                              >
-                                <Trash2 className="h-4 w-4" />
-                              </Button>
-                            ) : null}
+                          {/* Token Row */}
+                          <div className="mb-2">
+                            <div className="flex flex-col gap-1">
+                              <span className="font-mono text-xs bg-muted/50 px-3 py-1.5 rounded-lg border border-border/30 break-all">{participant.access_token}</span>
+                            </div>
                           </div>
                         </div>
+                        
+                        {/* Action Buttons Row */}
+                        <div className="flex items-center gap-2">
+                        <span className={cn(
+                              "text-xs font-semibold px-3 py-1.5 rounded-full bg-muted ",
+                              participant.token_used 
+                                ? "bg-red-50 text-red-700 border border-red-200 dark:bg-red-900/20 dark:text-red-300 dark:border-red-800" 
+                                : "bg-green-50 text-green-700 border border-green-200 dark:bg-green-900/20 dark:text-green-300 dark:border-green-800"
+                            )}>
+                              {participant.token_used ? t('admin.roomDetail.participant.tokenStatus.used') : t('admin.roomDetail.participant.tokenStatus.available')}
+                            </span>
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            className="h-9 w-9 rounded-full bg-muted hover:bg-muted/50 transition-colors"
+                            onClick={() => copyAccessLink(participant.access_token)}
+                            aria-label={t('admin.roomDetail.participants.actions.copyLink')}
+                          >
+                            {copiedToken === 'link-' + participant.access_token ? (
+                              <Check className="h-4 w-4 text-green-500" />
+                            ) : (
+                              <LinkIcon className="h-4 w-4" />
+                            )}
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            className="h-9 w-9 rounded-full bg-muted hover:bg-muted/50 transition-colors"
+                            onClick={() => shareAccessLink(participant.access_token, participant.name)}
+                            aria-label={t('admin.roomDetail.participants.actions.share')}
+                          >
+                            <Share className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            className="h-9 w-9 rounded-full bg-muted hover:bg-muted/50 transition-colors"
+                            onClick={() => copyToken(participant.access_token)}
+                            aria-label={t('admin.roomDetail.participants.actions.copyToken')}
+                          >
+                            {copiedToken === 'token-' + participant.access_token ? (
+                              <Check className="h-4 w-4 text-green-500" />
+                            ) : (
+                              <Copy className="h-4 w-4" />
+                            )}
+                          </Button>
+                          {participant.token_used && (
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              className="h-9 w-9 rounded-full bg-muted hover:bg-muted/50 transition-colors"
+                              onClick={() => regenerateToken(participant.id)}
+                              aria-label={t('admin.roomDetail.participants.actions.regenerateToken')}
+                            >
+                              <RotateCcw className="h-4 w-4" />
+                            </Button>
+                          )}
+                          {editMode ? (
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              className="h-9 w-9 rounded-full text-destructive hover:text-destructive hover:bg-destructive/10 transition-colors"
+                              onClick={() => {
+                                setParticipantToDelete(participant)
+                                setDeleteParticipantDialogOpen(true)
+                              }}
+                              aria-label={t('admin.roomDetail.participants.actions.delete')}
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          ) : null}
+                        </div>
+                      </div>
                       ))}
                     </div>
                   </CardContent>
@@ -712,15 +719,15 @@ export default function RoomDetail() {
             <DialogContent className="p-0 max-w-md mx-auto">
               {/* iOS-Style Modal Header */}
               <div className="sticky top-0 z-40 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between p-4">
                   <h2 className="text-lg font-semibold text-foreground">
-                    {t('admin.roomDetail.participant.add')}
+                    {t('admin.roomDetail.participant.title')}
                   </h2>
                   <Button
                     variant="ghost"
                     size="sm"
                     onClick={() => setDialogOpen(false)}
-                    className="h-8 w-8 p-0 rounded-full bg-muted hover:bg-muted/50"
+                    className="h-8 w-8 p-0 rounded-full hover:bg-muted/50"
                   >
                     <ArrowLeft className="h-4 w-4" />
                   </Button>
@@ -728,7 +735,7 @@ export default function RoomDetail() {
               </div>
               
               {/* iOS-Style Modal Content */}
-              <div className="p-6 space-y-6">
+              <div className="p-4 space-y-6">
                 <form onSubmit={createParticipant} className="space-y-6">
                   {/* Participant Name */}
                   <div className="space-y-2">
@@ -759,6 +766,7 @@ export default function RoomDetail() {
                     </div>
                     
                     {/* Groups List with Inline Creation */}
+                    {groups.length > 0 && (
                     <div className="space-y-2">
                       {/* Scrollable Groups Area */}
                       <div className="relative" ref={scrollContainerRef}>
@@ -797,7 +805,10 @@ export default function RoomDetail() {
                       </div>
 
                       {/* Inline Add New Group */}
-                      <div className="flex items-center gap-2 p-3 rounded-lg border-2 border-border">
+                      
+                    </div>
+                    )}
+                    <div className="flex items-center gap-2 px-4">
                         <Input
                           value={newGroupName}
                           onChange={(e) => setNewGroupName(e.target.value)}
@@ -814,16 +825,15 @@ export default function RoomDetail() {
                           size="sm"
                           onClick={handleAddNewGroup}
                           disabled={!newGroupName.trim() || createGroupMutation.isPending}
-                          className="h-8 w-8 p-0 rounded-full bg-muted "
+                          className="h-8 w-8 p-0 rounded-full bg-primary "
                         >
                           <Plus className="w-4 h-4" />
                         </Button>
                       </div>
-                    </div>
                   </div>
 
                   {/* Admin Participant Checkbox */}
-                  <div className="flex items-center space-x-3 p-4 rounded-lg bg-muted/30 border border-border/50">
+                  <div className="flex items-start space-x-3 p-4 rounded-lg bg-muted/30 border border-border/50">
                     <Checkbox
     
                       id="linkAsAdminParticipant"
@@ -831,17 +841,18 @@ export default function RoomDetail() {
                       onCheckedChange={(checked) => setLinkAsAdminParticipant(checked === 'indeterminate' ? false : checked)}
                       disabled={hasAdminParticipant}
                     />
+                    
                     <Label 
                       htmlFor="linkAsAdminParticipant" 
                       className={cn(
-                        "text-sm font-medium cursor-pointer",
+                        "text-sm font-medium cursor-pointer flex flex-col",
                         hasAdminParticipant && "opacity-50 cursor-not-allowed"
                       )}
                     >
-                      Link my account to this participant
+                      {t('admin.roomDetail.participant.linkAccount.title')}
                       {hasAdminParticipant && (
                         <span className="block text-xs text-muted-foreground mt-1">
-                          You already have a linked participant in this room
+                          {t('admin.roomDetail.participant.linkAccount.alreadyLinked')}
                         </span>
                       )}
                     </Label>
@@ -851,7 +862,7 @@ export default function RoomDetail() {
                   <div className="flex gap-3 pt-4">
                     <Button 
                       type="button" 
-                      variant="outline" 
+                      variant="ghost" 
                       onClick={() => setDialogOpen(false)}
                       className="flex-1 h-12"
                       disabled={createParticipantMutation.isPending}
@@ -875,29 +886,64 @@ export default function RoomDetail() {
         </div>
       </div>
 
-      {/* Delete Confirmation Dialog */}
+      {/* iOS-Style Delete Confirmation Dialog */}
       <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
-        <DialogContent className="p-0 max-w-md mx-auto">
-          <DialogHeader>
-            <DialogTitle className="text-lg font-semibold text-foreground">
-              {t('admin.roomDetail.delete.title')}
-            </DialogTitle>
-            <DialogDescription className="text-sm text-muted-foreground">
-              {t('admin.roomDetail.delete.description')}
-            </DialogDescription>
-          </DialogHeader>
-          <div className="flex justify-end gap-2 p-6">
-            <Button variant="outline" onClick={() => setDeleteDialogOpen(false)}>
-              {t('admin.roomDetail.delete.cancel')}
-            </Button>
-            <Button variant="destructive" onClick={deleteRoom}>
-              {deleteRoomMutation.isPending ? (
-                <SwirlingEffectSpinner className="h-8 w-8 mr-2" />
-              ) : (
-                <Trash2 className="mr-2 h-4 w-4" />
-              )}
-              {t('admin.roomDetail.delete.confirm')}
-            </Button>
+        <DialogContent className="p-0 max-w-sm mx-auto">
+          {/* iOS-Style Modal Header */}
+          <div className="sticky top-0 z-40 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
+            <div className="flex items-center justify-between p-4">
+              <h2 className="text-lg font-semibold text-foreground">
+                {t('admin.roomDetail.delete.title')}
+              </h2>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setDeleteDialogOpen(false)}
+                className="h-8 w-8 p-0 rounded-full hover:bg-muted/50"
+              >
+                <ArrowLeft className="h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+          
+          {/* iOS-Style Modal Content */}
+          <div className="p-4 space-y-6">
+            <div className="text-center">
+              <div className="w-16 h-16 rounded-full bg-destructive/10 flex items-center justify-center mx-auto mb-4">
+                <Trash2 className="h-8 w-8 text-destructive" strokeWidth={1}/>
+              </div>
+              <h3 className="text-lg font-semibold text-foreground mb-2">
+                {t('admin.roomDetail.delete.title')}
+              </h3>
+              <p className="text-sm text-muted-foreground">
+                {t('admin.roomDetail.delete.description')}
+              </p>
+            </div>
+            
+            {/* iOS-Style Action Buttons */}
+            <div className="space-y-3">
+              <Button 
+                variant="destructive" 
+                onClick={deleteRoom}
+                className="w-full h-12 rounded-xl"
+                disabled={deleteRoomMutation.isPending}
+              >
+                {deleteRoomMutation.isPending ? (
+                  <SwirlingEffectSpinner className="h-5 w-5 mr-2" />
+                ) : (
+                  <span></span>
+                )}
+                {t('admin.roomDetail.delete.confirm')}
+              </Button>
+              <Button 
+                variant="link" 
+                onClick={() => setDeleteDialogOpen(false)}
+                className="w-full h-12 rounded-xl"
+                disabled={deleteRoomMutation.isPending}
+              >
+                {t('admin.roomDetail.delete.cancel')}
+              </Button>
+            </div>
           </div>
         </DialogContent>
       </Dialog>
@@ -905,6 +951,24 @@ export default function RoomDetail() {
       {/* iOS-Style Menu */}
       <Dialog open={menuOpen} onOpenChange={setMenuOpen}>
         <DialogContent className="p-0 max-w-sm mx-auto">
+          {/* iOS-Style Modal Header */}
+          <div className="sticky top-0 z-40 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
+            <div className="flex items-center justify-between p-4">
+              <h2 className="text-lg font-semibold text-foreground">
+                Room Options
+              </h2>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setMenuOpen(false)}
+                className="h-8 w-8 p-0 rounded-full hover:bg-muted/50"
+              >
+                <ArrowLeft className="h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+          
+          {/* iOS-Style Menu Content */}
           <div className="p-2">
             {/* Edit Option */}
             <Button
@@ -913,9 +977,9 @@ export default function RoomDetail() {
                 setMenuOpen(false)
                 setEditMode(true)
               }}
-              className="w-full justify-start h-12 px-4 rounded-xl text-left"
+              className="w-full justify-start h-12 px-4 rounded-xl text-left hover:bg-muted/50"
             >
-              
+              <Pencil className="mr-3 h-4 w-4" />
               <span className="font-medium">{t('admin.roomDetail.menu.edit')}</span>
             </Button>
             
@@ -928,109 +992,216 @@ export default function RoomDetail() {
               }}
               className="w-full justify-start h-12 px-4 rounded-xl text-left text-destructive hover:text-destructive hover:bg-destructive/10"
             >
-              
+              <Trash2 className="mr-3 h-4 w-4" />
               <span className="font-medium">{t('admin.roomDetail.menu.delete')}</span>
             </Button>
           </div>
         </DialogContent>
       </Dialog>
 
-      {/* Delete Participant Confirmation Dialog */}
+      {/* iOS-Style Delete Participant Confirmation Dialog */}
       <Dialog open={deleteParticipantDialogOpen} onOpenChange={setDeleteParticipantDialogOpen}>
-        <DialogContent className="p-0 max-w-md mx-auto">
-          <DialogHeader>
-            <DialogTitle className="text-lg font-semibold text-foreground">
-              {t('admin.roomDetail.deleteParticipant.title')}
-            </DialogTitle>
-            <DialogDescription className="text-sm text-muted-foreground">
-              {participantToDelete && t('admin.roomDetail.deleteParticipant.description', { name: participantToDelete.name })}
-            </DialogDescription>
-          </DialogHeader>
-          <div className="flex justify-end gap-2 p-6">
-            <Button variant="outline" onClick={() => setDeleteParticipantDialogOpen(false)}>
-              {t('admin.roomDetail.deleteParticipant.cancel')}
-            </Button>
-            <Button variant="destructive" onClick={deleteParticipant}>
-              {deleteParticipantMutation.isPending ? (
-                <SwirlingEffectSpinner className="h-8 w-8 mr-2" />
-              ) : (
-                <Trash2 className="mr-2 h-4 w-4" />
-              )}
-              {t('admin.roomDetail.deleteParticipant.confirm')}
-            </Button>
-          </div>
-        </DialogContent>
-      </Dialog>
-
-      {/* Delete Group Confirmation Dialog */}
-      <Dialog open={deleteGroupDialogOpen} onOpenChange={setDeleteGroupDialogOpen}>
-        <DialogContent className="p-0 max-w-md mx-auto">
-          <DialogHeader>
-            <DialogTitle className="text-lg font-semibold text-foreground">
-              {t('admin.roomDetail.deleteGroup.title')}
-            </DialogTitle>
-            <DialogDescription className="text-sm text-muted-foreground">
-              {groupToDelete && t('admin.roomDetail.deleteGroup.description', { name: data?.groups.find(g => g.id.toString() === groupToDelete)?.name || '' })}
-            </DialogDescription>
-          </DialogHeader>
-          <div className="flex justify-end gap-2 p-6">
-            <Button variant="outline" onClick={() => setDeleteGroupDialogOpen(false)}>
-              {t('admin.roomDetail.deleteGroup.cancel')}
-            </Button>
-            <Button variant="destructive" onClick={deleteGroup}>
-              {deleteGroupMutation.isPending ? (
-                <SwirlingEffectSpinner className="h-8 w-8 mr-2" />
-              ) : (
-                <Trash2 className="mr-2 h-4 w-4" />
-              )}
-              {t('admin.roomDetail.deleteGroup.confirm')}
-            </Button>
-          </div>
-        </DialogContent>
-      </Dialog>
-
-      {/* Rename Dialog */}
-      <Dialog open={renameDialogOpen} onOpenChange={setRenameDialogOpen}>
-        <DialogContent className="p-0 max-w-md mx-auto">
-          <DialogHeader>
-            <DialogTitle className="text-lg font-semibold text-foreground">
-              {renameType === 'room' && t('admin.roomDetail.rename.roomTitle')}
-              {renameType === 'group' && t('admin.roomDetail.rename.groupTitle')}
-              {renameType === 'participant' && t('admin.roomDetail.rename.participantTitle')}
-            </DialogTitle>
-            <DialogDescription className="text-sm text-muted-foreground">
-              {t('admin.roomDetail.rename.description')}
-            </DialogDescription>
-          </DialogHeader>
-          <div className="p-6 space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="newName">{t('admin.roomDetail.rename.newName')}</Label>
-              <Input
-                id="newName"
-                value={newName}
-                onChange={(e) => setNewName(e.target.value)}
-                placeholder={t('admin.roomDetail.rename.placeholder')}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') {
-                    handleRename()
-                  }
-                }}
-              />
-            </div>
-            <div className="flex justify-end gap-2">
-              <Button variant="outline" onClick={() => setRenameDialogOpen(false)}>
-                {t('admin.roomDetail.rename.cancel')}
+        <DialogContent className="p-0 max-w-sm mx-auto">
+          {/* iOS-Style Modal Header */}
+          <div className="sticky top-0 z-40 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
+            <div className="flex items-center justify-between p-4">
+              <h2 className="text-lg font-semibold text-foreground">
+                {t('admin.roomDetail.deleteParticipant.title')}
+              </h2>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setDeleteParticipantDialogOpen(false)}
+                className="h-8 w-8 p-0 rounded-full hover:bg-muted/50"
+              >
+                <ArrowLeft className="h-4 w-4" />
               </Button>
+            </div>
+          </div>
+          
+          {/* iOS-Style Modal Content */}
+          <div className="p-4 space-y-6">
+            <div className="text-center">
+              <div className="w-16 h-16 rounded-full bg-destructive/10 flex items-center justify-center mx-auto mb-4">
+                <Users className="h-8 w-8 text-destructive" />
+              </div>
+              <h3 className="text-lg font-semibold text-foreground mb-2">
+                {t('admin.roomDetail.deleteParticipant.title')}
+              </h3>
+              <p className="text-sm text-muted-foreground">
+                {participantToDelete && t('admin.roomDetail.deleteParticipant.description', { name: participantToDelete.name })}
+              </p>
+            </div>
+            
+            {/* iOS-Style Action Buttons */}
+            <div className="space-y-3">
+              <Button 
+                variant="destructive" 
+                onClick={deleteParticipant}
+                className="w-full h-12 rounded-xl"
+                disabled={deleteParticipantMutation.isPending}
+              >
+                {deleteParticipantMutation.isPending ? (
+                  <SwirlingEffectSpinner className="h-5 w-5 mr-2" />
+                ) : (
+                  <span></span>
+                )}
+                {t('admin.roomDetail.deleteParticipant.confirm')}
+              </Button>
+              <Button 
+                variant="outline" 
+                onClick={() => setDeleteParticipantDialogOpen(false)}
+                className="w-full h-12 rounded-xl"
+                disabled={deleteParticipantMutation.isPending}
+              >
+                {t('admin.roomDetail.deleteParticipant.cancel')}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* iOS-Style Delete Group Confirmation Dialog */}
+      <Dialog open={deleteGroupDialogOpen} onOpenChange={setDeleteGroupDialogOpen}>
+        <DialogContent className="p-0 max-w-sm mx-auto">
+          {/* iOS-Style Modal Header */}
+          <div className="sticky top-0 z-40 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
+            <div className="flex items-center justify-between p-4">
+              <h2 className="text-lg font-semibold text-foreground">
+                {t('admin.roomDetail.deleteGroup.title')}
+              </h2>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setDeleteGroupDialogOpen(false)}
+                className="h-8 w-8 p-0 rounded-full hover:bg-muted/50"
+              >
+                <ArrowLeft className="h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+          
+          {/* iOS-Style Modal Content */}
+          <div className="p-4 space-y-6">
+            <div className="text-center">
+              <div className="w-16 h-16 rounded-full bg-destructive/10 flex items-center justify-center mx-auto mb-4">
+                <GalleryVerticalEnd className="h-8 w-8 text-destructive" />
+              </div>
+              <h3 className="text-lg font-semibold text-foreground mb-2">
+                {t('admin.roomDetail.deleteGroup.title')}
+              </h3>
+              <p className="text-sm text-muted-foreground">
+                {groupToDelete && t('admin.roomDetail.deleteGroup.description', { name: data?.groups.find(g => g.id.toString() === groupToDelete)?.name || '' })}
+              </p>
+            </div>
+            
+            {/* iOS-Style Action Buttons */}
+            <div className="space-y-3">
+              <Button 
+                variant="destructive" 
+                onClick={deleteGroup}
+                className="w-full h-12 rounded-xl"
+                disabled={deleteGroupMutation.isPending}
+              >
+                {deleteGroupMutation.isPending ? (
+                  <SwirlingEffectSpinner className="h-5 w-5 mr-2" />
+                ) : (
+                  <span></span>
+                )}
+                {t('admin.roomDetail.deleteGroup.confirm')}
+              </Button>
+              <Button 
+                variant="outline" 
+                onClick={() => setDeleteGroupDialogOpen(false)}
+                className="w-full h-12 rounded-xl"
+                disabled={deleteGroupMutation.isPending}
+              >
+                {t('admin.roomDetail.deleteGroup.cancel')}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* iOS-Style Rename Dialog */}
+      <Dialog open={renameDialogOpen} onOpenChange={setRenameDialogOpen}>
+        <DialogContent className="p-0 max-w-sm mx-auto">
+          {/* iOS-Style Modal Header */}
+          <div className="sticky top-0 z-40 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
+            <div className="flex items-center justify-between p-4">
+              <h2 className="text-lg font-semibold text-foreground">
+                {renameType === 'room' && t('admin.roomDetail.rename.roomTitle')}
+                {renameType === 'group' && t('admin.roomDetail.rename.groupTitle')}
+                {renameType === 'participant' && t('admin.roomDetail.rename.participantTitle')}
+              </h2>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setRenameDialogOpen(false)}
+                className="h-8 w-8 p-0 rounded-full hover:bg-muted/50"
+              >
+                <ArrowLeft className="h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+          
+          {/* iOS-Style Modal Content */}
+          <div className="p-4 space-y-6">
+            <div className="text-center">
+              <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                <Pencil className="h-8 w-8 text-primary" strokeWidth={1}/>
+              </div>
+              <h3 className="text-lg font-semibold text-foreground mb-2">
+                {renameType === 'room' && t('admin.roomDetail.rename.roomTitle')}
+                {renameType === 'group' && t('admin.roomDetail.rename.groupTitle')}
+                {renameType === 'participant' && t('admin.roomDetail.rename.participantTitle')}
+              </h3>
+              <p className="text-sm text-muted-foreground">
+                {t('admin.roomDetail.rename.description')}
+              </p>
+            </div>
+            
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="newName" className="text-sm font-medium text-foreground">
+                  {t('admin.roomDetail.rename.newName')}
+                </Label>
+                <Input
+                  id="newName"
+                  value={newName}
+                  onChange={(e) => setNewName(e.target.value)}
+                  placeholder={t('admin.roomDetail.rename.placeholder')}
+                  className="h-12 rounded-xl"
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      handleRename()
+                    }
+                  }}
+                />
+              </div>
+            </div>
+            
+            {/* iOS-Style Action Buttons */}
+            <div className="space-y-3">
               <Button 
                 onClick={handleRename}
                 disabled={!newName.trim() || newName.trim() === renameTarget?.currentName}
+                className="w-full h-12 rounded-xl"
               >
                 {updateRoomNameMutation.isPending || updateGroupNameMutation.isPending || updateParticipantNameMutation.isPending ? (
-                  <SwirlingEffectSpinner className="h-8 w-8 mr-2" />
+                  <SwirlingEffectSpinner className="h-5 w-5 mr-2" />
                 ) : (
-                  <Pencil className="mr-2 h-4 w-4" />
+                  <span></span>
                 )}
                 {t('admin.roomDetail.rename.confirm')}
+              </Button>
+              <Button 
+                variant="outline" 
+                onClick={() => setRenameDialogOpen(false)}
+                className="w-full h-12 rounded-xl"
+                disabled={updateRoomNameMutation.isPending || updateGroupNameMutation.isPending || updateParticipantNameMutation.isPending}
+              >
+                {t('admin.roomDetail.rename.cancel')}
               </Button>
             </div>
           </div>

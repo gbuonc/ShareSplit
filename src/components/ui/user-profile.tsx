@@ -70,17 +70,14 @@ export function UserProfile({ onLoginClick }: UserProfileProps) {
   return (
     <Card className="flex flex-col items-center justify-center p-6">
       <div 
-        className="w-16 h-16 rounded-full flex items-center justify-center text-white font-semibold text-xl mb-4"
+        className="w-16 h-16 rounded-full flex items-center justify-center text-white font-semibold text-xl mb-4 text-center"
         style={{ backgroundColor: avatarColor }}
       >
         {initials}
       </div>
-      <h2 className="text-lg font-semibold mb-2 text-foreground">
+      <h2 className="text-lg font-semibold mb-2 text-foreground text-center">
         {t('common.loggedInAs', { email: user.email })}
       </h2>
-      <p className="text-sm text-foreground mb-4 text-center">
-        {user.email}
-      </p>
       <div className="flex gap-3">
         <Button 
           size="sm"

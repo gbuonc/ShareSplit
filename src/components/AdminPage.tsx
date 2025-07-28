@@ -88,7 +88,6 @@ export default function AdminPage() {
     )
   }
 
-  // Determine if we should show empty state
   // If no user, show empty state. If user but no rooms, show empty state
   const showEmptyState = !user || (adminRooms && adminRooms.length === 0)
 

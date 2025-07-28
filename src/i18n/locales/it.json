@@ -257,6 +257,7 @@
       },
       "participant": {
         "title": "Aggiungi Nuovo Partecipante",
+        "add": "Aggiungi Partecipante",
         "description": "Aggiungi un nuovo partecipante a questa stanza.",
         "name": "Nome del Partecipante",
         "namePlaceholder": "es., Mario Rossi",
@@ -268,7 +269,11 @@
         "cancel": "Annulla",
         "tokenStatus": {
           "used": "Usato",
-          "available": "Disponibile"
+          "available": "Codice attivo"
+        },
+        "linkAccount": {
+          "title": "Collega il mio account a questo partecipante",
+          "alreadyLinked": "Hai già un partecipante collegato in questa stanza"
         }
       },
       "empty": {
@@ -290,6 +295,7 @@
         "text": "Unisciti a {{room}} come {{name}}"
       },
       "menu": {
+        "title": "Opzioni della Stanza",
         "edit": "Modifica Stanza",
         "delete": "Elimina Stanza"
       },

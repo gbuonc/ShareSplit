@@ -244,6 +244,12 @@
         "confirm": "Delete Room",
         "cancel": "Cancel"
       },
+      "deleteParticipant": {
+        "title": "Delete Participant",
+        "description": "Are you sure you want to delete {{name}}? This action cannot be undone.",
+        "cancel": "Cancel",
+        "confirm": "Delete Participant"
+      },
       "deleteGroup": {
         "title": "Delete Group",
         "description": "Are you sure you want to delete the group \"{{name}}\"? All participants in this group will become individual participants. This action cannot be undone.",
@@ -276,6 +282,7 @@
       },
       "participant": {
         "title": "Add New Participant",
+        "add": "Add Participant",
         "description": "Add a new participant to this room.",
         "name": "Participant Name",
         "namePlaceholder": "Enter participant name",
@@ -287,7 +294,11 @@
         "cancel": "Cancel",
         "tokenStatus": {
           "used": "Used",
-          "available": "Available"
+          "available": "Code available"
+        },
+        "linkAccount": {
+          "title": "Link my account to this participant",
+          "alreadyLinked": "You already have a linked participant in this room"
         }
       },
       "empty": {
@@ -309,6 +320,7 @@
         "text": "Join {{room}} as {{name}}"
       },
       "menu": {
+        "title": "Room Options",
         "edit": "Edit Room",
         "delete": "Delete Room"
       },
