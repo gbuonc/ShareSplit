@@ -1,7 +1,6 @@
 import { useAuth } from '@/hooks/useAuth'
 import { Button } from '@/components/ui/button'
 import { useTranslation } from 'react-i18next'
-import { cn } from '@/lib/utils'
 import { useNavigate } from 'react-router-dom'
 import { User } from 'lucide-react'
 import { Card } from './card'
@@ -35,7 +34,7 @@ function getInitials(email: string): string {
   return email[0].toUpperCase()
 }
 
-export function UserProfile({ onLoginClick, className }: UserProfileProps) {
+export function UserProfile({ onLoginClick }: UserProfileProps) {
   const { user, signOut } = useAuth()
   const { t } = useTranslation()
   const navigate = useNavigate()
