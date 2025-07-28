@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 
 export function NotFoundPage() {
   return (
-    <div className="flex flex-col items-center justify-center h-dvh bg-background text-foreground p-4">
+    <div className="flex flex-col items-center justify-center h-vh bg-background text-foreground p-4">
       <h1 className="text-4xl font-bold mb-4">404 - Not Found</h1>
       <p className="text-lg text-center mb-8 text-muted-foreground">
         The page you are looking for does not exist.

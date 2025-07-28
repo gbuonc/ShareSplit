@@ -113,7 +113,7 @@ export default function AppLayout() {
   };
 
   return (
-    <div className="h-dvh flex flex-col overflow-hidden bg-background">
+    <div className="h-vh flex flex-col overflow-hidden bg-background">
       <div className={`flex-1 overflow-y-auto pb-10`}>
         <Outlet />
       </div>

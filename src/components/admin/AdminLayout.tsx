@@ -18,7 +18,7 @@ export default function AdminLayout() {
 
   if (loading) {
     return (
-      <div className="min-h-dvh flex items-center justify-center">
+      <div className="min-h-vh flex items-center justify-center">
         <div className="text-center">
         <SwirlingEffectSpinner className="h-16 w-16 mb-4" />
           <p className="text-muted-foreground">{t('common.loading')}</p>
@@ -32,7 +32,7 @@ export default function AdminLayout() {
   }
 
   return (
-    <div className="min-h-dvh">
+    <div className="min-h-vh">
       <Header showAdminActions={true} />
       
       <main className="container mx-auto px-4 py-8">
