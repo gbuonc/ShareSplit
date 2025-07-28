@@ -299,7 +299,7 @@ export default function HomePage() {
 
 
   // Early return with loading spinner if hasRooms is still undefined
-  if (hasRooms === false) {
+  if (hasRooms === undefined) {
     return (
       <LoadingView />
     )

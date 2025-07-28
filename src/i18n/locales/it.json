@@ -31,10 +31,10 @@
   },
   "navbar": {
     "home": {
-      "title": "Home"
+      "title": "Stanze"
     },
     "admin": {
-      "title": "Admin"
+      "title": "Gestisci"
     },
     "settings": {
       "title": "Impostazioni"
@@ -177,15 +177,15 @@
     "install": {
       "title": "Installa ShareSplit",
       "description": {
-        "ios": "Installa ShareSplit sul tuo iPhone per la migliore esperienza",
-        "other": "Installa ShareSplit sul tuo dispositivo per la migliore esperienza"
+        "ios": "Installa ShareSplit sul tuo iPhone per una esperienza di navigazione migliore",
+        "other": "Installa ShareSplit sul tuo dispositivo per una esperienza di navigazione migliore"
       },
       "iosInstructions": {
-        "title": "Segui questi passaggi per installare:",
+        "title": "Segui questi passaggi per installare l'app:",
         "step1": "Tocca il pulsante Condividi",
         "step2": "Tocca 'Aggiungi a Home'",
         "step3": "Tocca 'Aggiungi' per confermare",
-        "note": "Troverai ShareSplit sulla tua schermata Home dopo l'installazione"
+        "note": "Troverai ShareSplit sulla schermata Home"
       },
       "installButton": "Installa App"
     }

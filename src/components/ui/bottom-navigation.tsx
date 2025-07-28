@@ -1,6 +1,6 @@
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Home, Settings, Shield } from 'lucide-react'
+import { SlidersVertical, Blocks, Library } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 interface BottomNavigationProps {
@@ -16,17 +16,17 @@ export function BottomNavigation({ className }: BottomNavigationProps) {
     {
       path: '/',
       label: t('navbar.home.title'),
-      icon: Home,
+      icon: Library,
     },
     {
       path: '/admin',
       label: t('navbar.admin.title'),
-      icon: Shield,
+      icon: Blocks,
     },
     {
       path: '/settings',
       label: t('navbar.settings.title'),
-      icon: Settings,
+      icon: SlidersVertical,
     },
   ]
 
@@ -46,7 +46,7 @@ export function BottomNavigation({ className }: BottomNavigationProps) {
               key={item.path}
               onClick={() => navigate(item.path)}
               className={cn(
-                "flex flex-col items-center justify-center py-2 px-4 rounded-lg transition-colors",
+                "flex flex-col items-center justify-center py-2 px-4 rounded-lg transition-colors w-[30%]",
                 isActive
                   ? "text-primary"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted"
