@@ -35,7 +35,7 @@ export default function ParticipantAccess() {
   // Loading state
   if (isLoading) {
     return (
-      <div className="min-h-vh flex items-center justify-center bg-background px-4">
+      <div className="h-vh flex items-center justify-center bg-background px-4">
         <Card className="w-full max-w-md">
           <CardContent className="pt-6 text-center">
           <SwirlingEffectSpinner className="h-16 w-16 mb-4" />
@@ -49,7 +49,7 @@ export default function ParticipantAccess() {
   // Error states
   if (!token) {
     return (
-      <div className="min-h-vh flex items-center justify-center bg-background px-4">
+      <div className="h-vh flex items-center justify-center bg-background px-4">
         <Card className="text-center">
           <CardHeader className="text-center">
             <CardTitle className="text-destructive">{t('participant.invalidAccess.title')}</CardTitle>
@@ -73,7 +73,7 @@ export default function ParticipantAccess() {
 
   if (queryError) {
     return (
-      <div className="min-h-vh flex items-center justify-center bg-background px-4">
+      <div className="h-vh flex items-center justify-center bg-background px-4">
         <Card className="text-center">
           <CardHeader className="text-center">
             <CardTitle className="text-destructive">{t('participant.errors.accessError')}</CardTitle>
@@ -99,7 +99,7 @@ export default function ParticipantAccess() {
 
   if (tokenData?.token_used) {
     return (
-      <div className="min-h-vh flex items-center justify-center bg-background px-4">
+      <div className="h-vh flex items-center justify-center bg-background px-4">
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
             <CardTitle className="text-destructive">{t('participant.errors.tokenUsedTitle')}</CardTitle>

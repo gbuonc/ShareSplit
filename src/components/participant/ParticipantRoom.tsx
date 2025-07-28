@@ -202,7 +202,7 @@ export default function ParticipantRoom() {
 
   if (isLoading) {
     return (
-      <div className="min-h-vh flex items-center justify-center">
+      <div className="h-vh flex items-center justify-center">
         <div className="text-center">
         <SwirlingEffectSpinner className="h-16 w-16 mb-4" />
           <p className="text-muted-foreground">{t('common.loading')}</p>
@@ -213,7 +213,7 @@ export default function ParticipantRoom() {
 
   if (!room || !groupBalanceData) {
     return (
-      <div className="min-h-vh flex flex-col items-center justify-center gap-4">
+      <div className="h-vh flex flex-col items-center justify-center gap-4">
         <p className="text-muted-foreground">{t('participant.room.notFound')}</p>
         <Button onClick={async () => { await clearParticipant(); navigate('/') }}>
           {t('common.backToHome')}
@@ -223,7 +223,7 @@ export default function ParticipantRoom() {
   }
 
   return (
-    <div className="min-h-vh bg-background">
+    <div className="h-vh bg-background">
       {/* iOS-style Header */}
       <div className="sticky top-0 z-40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border/40">
         <div className="container mx-auto px-4 py-3">

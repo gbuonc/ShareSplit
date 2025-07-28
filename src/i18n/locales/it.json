@@ -45,6 +45,8 @@
     "language": "Lingua",
     "languageDescription": "Scegli la tua lingua preferita",
     "theme": "Tema",
+    "light": "Chiaro",
+    "dark": "Scuro",
     "themeDescription": "Scegli tra modalità chiara e scura",
     "about": "Informazioni"
   },

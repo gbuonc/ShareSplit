@@ -63,6 +63,8 @@
     "language": "Language",
     "languageDescription": "Choose your preferred language",
     "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
     "themeDescription": "Choose between light and dark mode",
     "about": "About"
   },
