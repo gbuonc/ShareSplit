@@ -300,7 +300,7 @@ export default function HomePage() {
   // Early return with loading spinner if hasRooms is still undefined
   if (hasRooms === undefined) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="min-h-dvh bg-background flex items-center justify-center">
         <SwirlingEffectSpinner className="h-16 w-16" />
       </div>
     )
@@ -310,7 +310,7 @@ export default function HomePage() {
     <div className="container mx-auto pt-6 px-4 space-y-4">
       {/* Loading state while context initializes or while fetching admin participant rooms */}
       {isLoading ? (
-        <div className="min-h-screen flex items-center justify-center">
+        <div className="min-h-dvh flex items-center justify-center">
           <div className="text-center">
             <SwirlingEffectSpinner className="h-16 w-16" />
           </div>
@@ -358,7 +358,7 @@ export default function HomePage() {
         </Card>
       ) : isValidating ? (
         // Loading state while validating
-        <div className="min-h-screen flex items-center justify-center">
+        <div className="min-h-dvh flex items-center justify-center">
           <div className="text-center">
           <SwirlingEffectSpinner className="h-16 w-16" />
             <p className="text-muted-foreground">

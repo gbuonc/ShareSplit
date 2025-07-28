@@ -76,7 +76,7 @@ export default function RoomDetail() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-dvh flex items-center justify-center">
         <div className="text-center">
         <SwirlingEffectSpinner className="h-16 w-16 mb-4" />
           <p className="text-muted-foreground">{t('admin.roomDetail.loading')}</p>
