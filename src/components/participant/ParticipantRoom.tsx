@@ -14,7 +14,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Plus, Coins, Users, Edit2, ArrowLeft } from 'lucide-react'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { useTranslation } from 'react-i18next'
-import SwirlingEffectSpinner from '../ui/spinner'
+import LoadingView from '../ui/loading-view'
 
 export default function ParticipantRoom() {
   // Get participant context
@@ -202,12 +202,7 @@ export default function ParticipantRoom() {
 
   if (isLoading) {
     return (
-      <div className="min-h-full flex items-center justify-center">
-        <div className="text-center">
-        <SwirlingEffectSpinner className="h-16 w-16 mb-4" />
-          <p className="text-muted-foreground">{t('common.loading')}</p>
-        </div>
-      </div>
+      <LoadingView />
     )
   }
 

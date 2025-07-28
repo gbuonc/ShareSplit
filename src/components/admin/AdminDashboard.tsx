@@ -12,7 +12,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Plus, Users, Coins, Trash2 } from 'lucide-react'
 import { handleNavigation } from '@/lib/utils'
-import SwirlingEffectSpinner from '../ui/spinner'
+import LoadingView from '../ui/loading-view'
 
 interface Room {
   id: number
@@ -87,10 +87,7 @@ export default function AdminDashboard() {
 
   if (loading) {
     return (
-      <div className="text-center py-8">
-        <SwirlingEffectSpinner className="h-16 w-16 mb-4" />
-        <p className="text-muted-foreground">{t('admin.dashboard.loading')}</p>
-      </div>
+      <LoadingView />
     )
   }
 

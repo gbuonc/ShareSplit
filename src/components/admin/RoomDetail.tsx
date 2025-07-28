@@ -13,6 +13,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Plus, Copy, Link as LinkIcon, Users, Coins, Check, Trash2, RotateCcw, ArrowLeft, Crown, Share, MoreHorizontal, Edit, Pencil } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Participant } from '@/hooks/useRoomData'
+import LoadingView from '../ui/loading-view'
 import SwirlingEffectSpinner from '../ui/spinner'
 
 
@@ -78,12 +79,7 @@ export default function RoomDetail() {
 
   if (isLoading) {
     return (
-      <div className="min-h-full flex items-center justify-center">
-        <div className="text-center">
-        <SwirlingEffectSpinner className="h-16 w-16 mb-4" />
-          <p className="text-muted-foreground">{t('admin.roomDetail.loading')}</p>
-        </div>
-      </div>
+      <LoadingView />
     )
   }
 

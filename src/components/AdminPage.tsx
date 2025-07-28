@@ -12,7 +12,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { cn } from '@/lib/utils'
 import AdminLogin from '@/components/admin/AdminLogin'
-import SwirlingEffectSpinner from './ui/spinner'
+import LoadingView from './ui/loading-view'
 
 export default function AdminPage() {
   const { t } = useTranslation()
@@ -76,11 +76,7 @@ export default function AdminPage() {
   if (adminRooms === undefined && user) {
     console.log('AdminPage: Early return - adminRooms undefined but user logged in')
     return (
-      <div className="min-h-full bg-background flex items-center justify-center">
-        <div className="text-center">
-        <SwirlingEffectSpinner className="h-16 w-16" />
-        </div>
-      </div>
+      <LoadingView />
     )
   }
 
@@ -88,11 +84,7 @@ export default function AdminPage() {
   if (authLoading || adminRoomsLoading) {
     console.log('AdminPage: Showing loading spinner')
     return (
-      <div className="min-h-full bg-background flex items-center justify-center">
-        <div className="text-center">
-        <SwirlingEffectSpinner className="h-16 w-16" />
-        </div>
-      </div>
+      <LoadingView />
     )
   }
 

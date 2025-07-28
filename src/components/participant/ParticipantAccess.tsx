@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button'
 import { handleNavigation } from '@/lib/utils'
 import { useTranslation } from 'react-i18next'
-import SwirlingEffectSpinner from '../ui/spinner'
+import LoadingView from '../ui/loading-view'
 
 export default function ParticipantAccess() {
   const { token } = useParams<{ token: string }>()
@@ -35,14 +35,7 @@ export default function ParticipantAccess() {
   // Loading state
   if (isLoading) {
     return (
-      <div className="min-h-full flex items-center justify-center bg-background px-4">
-        <Card className="w-full max-w-md">
-          <CardContent className="pt-6 text-center">
-          <SwirlingEffectSpinner className="h-16 w-16 mb-4" />
-            <p className="text-muted-foreground">{t('common.validating')}</p>
-          </CardContent>
-        </Card>
-      </div>
+      <LoadingView />
     )
   }
 

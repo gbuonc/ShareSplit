@@ -16,8 +16,9 @@ import {
   Users, 
   Coins, 
 } from 'lucide-react'
-import SwirlingEffectSpinner from './ui/spinner'
 import { Card, CardTitle } from './ui/card'
+import LoadingView from './ui/loading-view'
+import SwirlingEffectSpinner from './ui/spinner'
 
 
 interface ParticipantWithRoom {
@@ -298,11 +299,9 @@ export default function HomePage() {
 
 
   // Early return with loading spinner if hasRooms is still undefined
-  if (hasRooms === undefined) {
+  if (hasRooms === false) {
     return (
-      <div className="min-h-full bg-background flex items-center justify-center">
-        <SwirlingEffectSpinner className="h-16 w-16" />
-      </div>
+      <LoadingView />
     )
   }
 
@@ -310,11 +309,7 @@ export default function HomePage() {
     <div className="min-h-full container mx-auto pt-6 px-4 space-y-4 pb-12">
       {/* Loading state while context initializes or while fetching admin participant rooms */}
       {isLoading ? (
-        <div className="min-h-full flex items-center justify-center">
-          <div className="text-center">
-            <SwirlingEffectSpinner className="h-16 w-16" />
-          </div>
-        </div>
+        <LoadingView />
       ) : validatedParticipant ? (
         // Welcome Card for validated participant
         <Card>
@@ -358,14 +353,7 @@ export default function HomePage() {
         </Card>
       ) : isValidating ? (
         // Loading state while validating
-        <div className="min-h-full flex items-center justify-center">
-          <div className="text-center">
-          <SwirlingEffectSpinner className="h-16 w-16" />
-            <p className="text-muted-foreground">
-              {t('common.validating')}
-            </p>
-          </div>
-        </div>
+        <LoadingView />
       ) : (
         <>
           {/* 1. Prominent Logo and Empty State (only if no rooms at all) */}
