@@ -48,7 +48,7 @@ export function BottomNavigation({ className }: BottomNavigationProps) {
               className={cn(
                 "flex flex-col items-center justify-center py-2 px-4 rounded-lg transition-colors",
                 isActive
-                  ? "text-secondary"
+                  ? "text-primary"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted"
               )}
             >

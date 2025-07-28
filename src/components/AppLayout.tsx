@@ -11,10 +11,10 @@ import {
   DrawerClose,
 } from '@/components/ui/drawer'
 import { Button } from '@/components/ui/button'
-import { Download, X } from 'lucide-react'
-import { IOSShareIcon, IOSAddToHomeIcon } from '@/components/ui/ios-icons'
+import { Pointer, Share, SquarePlus,Download, X  } from 'lucide-react'
 import { canInstallPWA } from '@/lib/utils'
 import type { BeforeInstallPromptEvent } from '@/types/pwa'
+import { Card } from './ui/card'
 
 export default function AppLayout() {
   const { t } = useTranslation()
@@ -138,20 +138,32 @@ export default function AppLayout() {
                 <p className="text-sm text-muted-foreground">
                   {t('pwa.install.iosInstructions.title')}
                 </p>
-                <ol className="text-sm text-muted-foreground list-decimal list-inside space-y-2">
-                  <li className="flex items-center gap-2">
+                <div className="flex flex-row gap-4 text-sm text-muted-foreground text-center text-xs">
+                  <div className="flex-1 flex flex-col items-center gap-2">
+                    <Card className="flex items-center justify-center w-full bg-background">
+                      <Share className="h-5 w-5" />
+                    </Card>
                     {t('pwa.install.iosInstructions.step1')}
-                    <IOSShareIcon className="h-5 w-5" />
-                  </li>
-                  <li className="flex items-center gap-2">
+                  </div>
+                  <div className="flex-1 flex flex-col items-center gap-2">
+                    
+                    <Card className="flex items-center justify-center w-full bg-background">
+                      <SquarePlus className="h-5 w-5" />
+                    </Card>
                     {t('pwa.install.iosInstructions.step2')}
-                    <IOSAddToHomeIcon className="h-5 w-5" />
-                  </li>
-                  <li>{t('pwa.install.iosInstructions.step3')}</li>
-                </ol>
-                <p className="text-xs text-muted-foreground/80">
+                  </div>
+                  <div className="flex-1 flex flex-col items-center gap-2">
+                  <Card className="flex items-center justify-center w-full bg-background">
+                      <Pointer className="h-5 w-5" />
+                    </Card>
+                    {t('pwa.install.iosInstructions.step3')}
+                  </div>
+                </div>
+                <p className="text-sm text-muted-foreground/80">
                   {t('pwa.install.iosInstructions.note')}
                 </p>
+  
+                
               </div>
             ) : (
               <Button className="w-full" onClick={handleInstall}>

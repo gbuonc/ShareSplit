@@ -365,7 +365,7 @@ export default function RoomDetail() {
         <div className="grid grid-cols-3 gap-3">
           <Card className="bg-card/50 backdrop-blur-sm border-border/50">
             <CardContent className="p-4 text-center">
-              <div className="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center mx-auto mb-2">
+              <div className="w-8 h-8 rounded-full bg-muted/70 flex items-center justify-center mx-auto mb-2">
                 <Users className="h-4 w-4 text-gray-600 dark:text-gray-400" />
               </div>
               <div className="text-xs font-medium text-muted-foreground mb-1">{t('admin.roomDetail.stats.groups')}</div>
@@ -374,7 +374,7 @@ export default function RoomDetail() {
           </Card>
           <Card className="bg-card/50 backdrop-blur-sm border-border/50">
             <CardContent className="p-4 text-center">
-              <div className="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center mx-auto mb-2">
+              <div className="w-8 h-8 rounded-full bg-muted/70 flex items-center justify-center mx-auto mb-2">
                 <Users className="h-4 w-4 text-gray-600 dark:text-gray-400" />
               </div>
               <div className="text-xs font-medium text-muted-foreground mb-1">{t('admin.roomDetail.stats.participants')}</div>
@@ -383,7 +383,7 @@ export default function RoomDetail() {
           </Card>
           <Card className="bg-card/50 backdrop-blur-sm border-border/50">
             <CardContent className="p-4 text-center">
-              <div className="w-8 h-8 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center mx-auto mb-2">
+              <div className="w-8 h-8 rounded-full bg-muted/70 flex items-center justify-center mx-auto mb-2">
                 <Coins className="h-4 w-4 text-gray-600 dark:text-gray-400" />
               </div>
               <div className="text-xs font-medium text-muted-foreground mb-1">{t('admin.roomDetail.stats.expenses')}</div>

@@ -124,11 +124,11 @@ export default function AdminPage() {
             console.log('AdminPage: Showing empty state, user:', !!user)
             return (
               <div className="flex flex-col items-center justify-center min-h-[60vh] text-center">
-            <div className="w-20 h-20 rounded-full bg-muted/50 flex items-center justify-center mb-6">
+            <div className="w-20 h-20 rounded-full bg-muted/70 flex items-center justify-center mb-6">
               {user ? (
-                <Shield className="w-10 h-10 text-muted-foreground" />
+                <Shield className="w-10 h-10 text-muted-foreground" strokeWidth={1} />
               ) : (
-                <LogIn className="w-10 h-10 text-muted-foreground" />
+                <LogIn className="w-10 h-10 text-muted-foreground" strokeWidth={1}/>
               )}
             </div>
             

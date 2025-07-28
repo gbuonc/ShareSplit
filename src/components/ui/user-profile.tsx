@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button'
 import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/utils'
 import { useNavigate } from 'react-router-dom'
+import { User } from 'lucide-react'
 
 interface UserProfileProps {
   onLoginClick: () => void
@@ -44,10 +45,8 @@ export function UserProfile({ onLoginClick, className }: UserProfileProps) {
         "flex flex-col items-center justify-center p-6 bg-card  border-b border-gray-200 dark:border-gray-800",
         className
       )}>
-        <div className="w-16 h-16 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center mb-4">
-          <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-          </svg>
+        <div className="w-16 h-16 rounded-full bg-muted/70  flex items-center justify-center mb-4">
+          <User className="w-10 h-10 text-muted-foreground" strokeWidth={1} />
         </div>
         <h2 className="text-lg font-semibold mb-2 text-gray-900 dark:text-gray-100">
           {t('auth.signIn')}

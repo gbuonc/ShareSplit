@@ -31,9 +31,9 @@ export default function SettingsPage() {
             {t('settings.preferences')}
           </h2>
           
-          <div className="bg-card dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+          <div className="bg-card rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
             {/* Language Setting */}
-            <div className="flex items-center justify-between p-4 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+            <div className="flex items-center justify-between p-4  transition-colors">
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 rounded-lg bg-accent flex items-center justify-center">
                   <Globe className="w-4 h-4 text-blue-600 dark:text-blue-400" />
@@ -53,7 +53,7 @@ export default function SettingsPage() {
             <Separator className="mx-4" />
 
             {/* Theme Setting */}
-            <div className="flex items-center justify-between p-4 hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+            <div className="flex items-center justify-between p-4  transition-colors">
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 rounded-lg bg-purple-100 dark:bg-purple-900 flex items-center justify-center">
                   <Sun className="w-4 h-4 text-purple-600 dark:text-purple-400" />
@@ -82,7 +82,7 @@ export default function SettingsPage() {
             {/* App Version */}
             <div className="flex items-center justify-between p-4">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-gray-100 dark:bg-gray-700 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg flex items-center justify-center">
                   <span className="text-sm font-medium text-gray-600 dark:text-gray-400">S</span>
                 </div>
                 <div>
