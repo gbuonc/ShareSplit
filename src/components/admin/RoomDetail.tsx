@@ -10,7 +10,7 @@ import { Label } from '@/components/ui/label'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { Plus, Copy, Link as LinkIcon, Users, Coins, Check, Trash2, RotateCcw, ArrowLeft, Crown, Share, MoreHorizontal, Edit, Pencil } from 'lucide-react'
+import { Plus, Copy, Link as LinkIcon, Users, Coins, Check, Trash2, RotateCcw, ArrowLeft, Crown, Share, MoreHorizontal,Pencil } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Participant } from '@/hooks/useRoomData'
 import LoadingView from '../ui/loading-view'
@@ -407,7 +407,7 @@ export default function RoomDetail() {
               size="lg"
               className="rounded-full px-8"
             >
-              <Plus className="w-5 h-5 mr-2" />
+              
               {t('admin.roomDetail.empty.action')}
             </Button>
           </div>
@@ -921,7 +921,7 @@ export default function RoomDetail() {
               }}
               className="w-full justify-start h-12 px-4 rounded-xl text-left"
             >
-              <Edit className="h-5 w-5 mr-3 text-muted-foreground" />
+              
               <span className="font-medium">{t('admin.roomDetail.menu.edit')}</span>
             </Button>
             
@@ -934,7 +934,7 @@ export default function RoomDetail() {
               }}
               className="w-full justify-start h-12 px-4 rounded-xl text-left text-destructive hover:text-destructive hover:bg-destructive/10"
             >
-              <Trash2 className="h-5 w-5 mr-3" />
+              
               <span className="font-medium">{t('admin.roomDetail.menu.delete')}</span>
             </Button>
           </div>

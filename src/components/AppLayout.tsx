@@ -11,7 +11,7 @@ import {
   DrawerClose,
 } from '@/components/ui/drawer'
 import { Button } from '@/components/ui/button'
-import { Pointer, Share, SquarePlus,Download, X  } from 'lucide-react'
+import { Pointer, Share, SquarePlus, X  } from 'lucide-react'
 import { canInstallPWA } from '@/lib/utils'
 import type { BeforeInstallPromptEvent } from '@/types/pwa'
 import { Card } from './ui/card'
@@ -167,7 +167,6 @@ export default function AppLayout() {
               </div>
             ) : (
               <Button className="w-full" onClick={handleInstall}>
-                <Download className="mr-2 h-4 w-4" />
                 {t('pwa.install.installButton')}
               </Button>
             )}

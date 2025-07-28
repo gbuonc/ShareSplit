@@ -137,7 +137,6 @@ export default function AdminPage() {
                   onClick={handleCreateRoom}
                   className=""
                 >
-                  <Plus className="w-5 h-5 mr-2" />
                   {t('admin.dashboard.noRooms.action')}
                 </Button>
               </>
@@ -153,7 +152,6 @@ export default function AdminPage() {
                 <Button 
                   onClick={handleLoginClick}
                 >
-                  <LogIn className="w-5 h-5 mr-2" />
                   {t('admin.dashboard.notLoggedIn.action')}
                 </Button>
               </>

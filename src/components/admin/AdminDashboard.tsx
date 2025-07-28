@@ -10,7 +10,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
-import { Plus, Users, Coins, Trash2 } from 'lucide-react'
+import { Users, Coins, Trash2 } from 'lucide-react'
 import { handleNavigation } from '@/lib/utils'
 import LoadingView from '../ui/loading-view'
 
@@ -114,7 +114,7 @@ export default function AdminDashboard() {
         <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
           <DialogTrigger asChild>
             <Button>
-              <Plus className="mr-2 h-4 w-4" />
+              
               {t('admin.dashboard.createRoom')}
             </Button>
           </DialogTrigger>
@@ -193,7 +193,7 @@ export default function AdminDashboard() {
               {t('admin.dashboard.noRooms.description')}
             </p>
             <Button onClick={() => setDialogOpen(true)}>
-              <Plus className="mr-2 h-4 w-4" />
+              
               {t('admin.dashboard.noRooms.action')}
             </Button>
           </CardContent>
