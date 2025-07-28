@@ -138,7 +138,8 @@
     "roomNamePlaceholder": "Inserisci il nome della stanza",
     "adminParticipantRooms": "Le Mie Stanze da Partecipante",
     "myRooms": "Le Mie Stanze",
-    "joinedAs": "Unito come {{name}}"
+    "joinedAs": "Unito come {{name}}",
+    "or": "Oppure"
   },
   "newPages": {
     "home": {

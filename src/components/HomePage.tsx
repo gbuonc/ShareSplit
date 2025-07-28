@@ -300,17 +300,17 @@ export default function HomePage() {
   // Early return with loading spinner if hasRooms is still undefined
   if (hasRooms === undefined) {
     return (
-      <div className="h-vh bg-background flex items-center justify-center">
+      <div className="min-h-full bg-background flex items-center justify-center">
         <SwirlingEffectSpinner className="h-16 w-16" />
       </div>
     )
   }
 
   return (
-    <div className="container mx-auto pt-6 px-4 space-y-4">
+    <div className="min-h-full container mx-auto pt-6 px-4 space-y-4 pb-12">
       {/* Loading state while context initializes or while fetching admin participant rooms */}
       {isLoading ? (
-        <div className="h-vh flex items-center justify-center">
+        <div className="min-h-full flex items-center justify-center">
           <div className="text-center">
             <SwirlingEffectSpinner className="h-16 w-16" />
           </div>
@@ -358,7 +358,7 @@ export default function HomePage() {
         </Card>
       ) : isValidating ? (
         // Loading state while validating
-        <div className="h-vh flex items-center justify-center">
+        <div className="min-h-full flex items-center justify-center">
           <div className="text-center">
           <SwirlingEffectSpinner className="h-16 w-16" />
             <p className="text-muted-foreground">
@@ -485,15 +485,25 @@ export default function HomePage() {
 
           {/* 4. Get Started Button (only if no rooms at all) */}
           {accessedRooms.length === 0 && (!user || !adminParticipantRooms || adminParticipantRooms.length === 0) && (
+            <>
+            <div className="relative my-10">
+              <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t border-border"></span>
+              </div>
+              <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-background text-muted-foreground px-2">{t('home.or')}</span>
+              </div>
+            </div>
             <div className="text-center">
               <Button 
                 onClick={() => navigate('/admin')}
-                variant="ghost"
-                className="text-foreground"
+                variant="outline"
+                className="text-foreground px-20 h-10"
               >
                 {t('newPages.home.action')}
               </Button>
             </div>
+            </>
           )}
         </>
       )}

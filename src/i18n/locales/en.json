@@ -156,7 +156,8 @@
     "roomNamePlaceholder": "Enter room name",
     "adminParticipantRooms": "My Participant Rooms",
     "myRooms": "My Rooms",
-    "joinedAs": "Joined as {{name}}"
+    "joinedAs": "Joined as {{name}}",
+    "or": "Or"
   },
   "newPages": {
     "home": {

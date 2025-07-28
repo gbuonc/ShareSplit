@@ -96,7 +96,7 @@ export default function ParticipantWelcome() {
 
   if (!token || !participantId || !roomId || !participantName || !roomName) {
     return (
-      <div className="h-vh flex items-center justify-center p-4">
+      <div className="min-h-full flex items-center justify-center p-4">
         <Card className="w-full max-w-md">
           <CardHeader>
             <CardTitle>{t('participant.invalidAccess.title')}</CardTitle>
@@ -118,7 +118,7 @@ export default function ParticipantWelcome() {
   }
 
   return (
-    <div className="h-vh flex items-center justify-center bg-background px-4">
+    <div className="min-h-full flex items-center justify-center bg-background px-4">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <CardTitle>{t('welcome.title', { name: participantName })}</CardTitle>
