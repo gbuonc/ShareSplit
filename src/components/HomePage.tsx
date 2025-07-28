@@ -396,7 +396,7 @@ export default function HomePage() {
                     value={code}
                     onChange={(e) => setCode(e.target.value)}
                     placeholder={t('joinRoom.accessCodePlaceholder')}
-                    className="h-12 text-base"
+                    className=""
                     disabled={isJoining}
                   />
                 </div>
@@ -489,7 +489,7 @@ export default function HomePage() {
               <Button 
                 onClick={() => navigate('/admin')}
                 variant="ghost"
-                className=""
+                className="text-foreground"
               >
                 {t('newPages.home.action')}
               </Button>

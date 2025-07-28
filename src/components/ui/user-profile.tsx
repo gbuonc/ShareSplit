@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { cn } from '@/lib/utils'
 import { useNavigate } from 'react-router-dom'
 import { User } from 'lucide-react'
+import { Card } from './card'
 
 interface UserProfileProps {
   onLoginClick: () => void
@@ -41,17 +42,14 @@ export function UserProfile({ onLoginClick, className }: UserProfileProps) {
 
   if (!user) {
     return (
-      <div className={cn(
-        "flex flex-col items-center justify-center p-6 bg-card  border-b border-gray-200 dark:border-gray-800",
-        className
-      )}>
-        <div className="w-16 h-16 rounded-full bg-muted/70  flex items-center justify-center mb-4">
+      <Card className="flex flex-col items-center justify-center p-6">
+        <div className="w-16 h-16 rounded-full bg-muted  flex items-center justify-center mb-4">
           <User className="w-10 h-10 text-muted-foreground" strokeWidth={1} />
         </div>
-        <h2 className="text-lg font-semibold mb-2 text-gray-900 dark:text-gray-100">
+        <h2 className="text-lg font-semibold mb-2 text-foreground">
           {t('auth.signIn')}
         </h2>
-        <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 text-center">
+        <p className="text-sm text-foreground mb-4 text-center">
           {t('auth.signInDescription')}
         </p>
         <div className="flex gap-3">
@@ -59,7 +57,7 @@ export function UserProfile({ onLoginClick, className }: UserProfileProps) {
             {t('auth.signIn')}
           </Button>
         </div>
-      </div>
+      </Card>
     )
   }
 
@@ -71,20 +69,17 @@ export function UserProfile({ onLoginClick, className }: UserProfileProps) {
   }
 
   return (
-    <div className={cn(
-      "flex flex-col items-center justify-center p-6 bg-card border-b border-gray-200 dark:border-gray-800",
-      className
-    )}>
+    <Card className="flex flex-col items-center justify-center p-6">
       <div 
         className="w-16 h-16 rounded-full flex items-center justify-center text-white font-semibold text-xl mb-4"
         style={{ backgroundColor: avatarColor }}
       >
         {initials}
       </div>
-      <h2 className="text-lg font-semibold mb-2 text-gray-900 dark:text-gray-100">
+      <h2 className="text-lg font-semibold mb-2 text-foreground">
         {t('common.loggedInAs', { email: user.email })}
       </h2>
-      <p className="text-sm text-gray-600 dark:text-gray-400 mb-4 text-center">
+      <p className="text-sm text-foreground mb-4 text-center">
         {user.email}
       </p>
       <div className="flex gap-3">
@@ -98,11 +93,11 @@ export function UserProfile({ onLoginClick, className }: UserProfileProps) {
           size="sm"
           onClick={signOut} 
           variant="outline" 
-          className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200"
+          className="text-foreground"
         >
           {t('common.signOut')}
         </Button>
       </div>
-    </div>
+    </Card>
   )
 } 

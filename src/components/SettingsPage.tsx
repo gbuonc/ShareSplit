@@ -7,6 +7,7 @@ import AdminLogin from '@/components/admin/AdminLogin'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { Separator } from '@/components/ui/separator'
 import { Globe, Sun } from 'lucide-react'
+import { Card } from './ui/card'
 
 export default function SettingsPage() {
   const { t } = useTranslation()
@@ -27,11 +28,11 @@ export default function SettingsPage() {
       <div className="px-4 py-6 space-y-6">
         {/* Preferences Section */}
         <div className="space-y-3">
-          <h2 className="text-lg font-semibold px-1">
+          <h2 className="text-lg font-semibold px-1 text-foreground">
             {t('settings.preferences')}
           </h2>
           
-          <div className="bg-card rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+          <Card className="">
             {/* Language Setting */}
             <div className="flex items-center justify-between p-4  transition-colors">
               <div className="flex items-center gap-3">
@@ -39,10 +40,10 @@ export default function SettingsPage() {
                   <Globe className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                 </div>
                 <div>
-                  <p className="font-medium text-gray-900 dark:text-gray-100">
+                  <p className="font-medium text-foreground">
                     {t('settings.language')}
                   </p>
-                  <p className="text-sm text-gray-500 dark:text-gray-400">
+                  <p className="text-sm text-foreground">
                     {t('settings.languageDescription')}
                   </p>
                 </div>
@@ -59,43 +60,43 @@ export default function SettingsPage() {
                   <Sun className="w-4 h-4 text-purple-600 dark:text-purple-400" />
                 </div>
                 <div>
-                  <p className="font-medium text-gray-900 dark:text-gray-100">
+                  <p className="font-medium text-foreground">
                     {t('settings.theme')}
                   </p>
-                  <p className="text-sm text-gray-500 dark:text-gray-400">
+                  <p className="text-sm text-foreground">
                     {t('settings.themeDescription')}
                   </p>
                 </div>
               </div>
               <ThemeSwitcher />
             </div>
-          </div>
+          </Card>
         </div>
 
         {/* About Section */}
         <div className="space-y-3">
-          <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100 px-1">
+          <h2 className="text-lg font-semibold text-foreground px-1">
             {t('settings.about')}
           </h2>
           
-          <div className="bg-card rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden">
+          <Card className="">
             {/* App Version */}
             <div className="flex items-center justify-between p-4">
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 rounded-lg flex items-center justify-center">
-                  <span className="text-sm font-medium text-gray-600 dark:text-gray-400">S</span>
+                  <span className="text-sm font-medium text-foreground">S</span>
                 </div>
                 <div>
-                  <p className="font-medium text-gray-900 dark:text-gray-100">
+                  <p className="font-medium text-foreground">
                     ShareSplit
                   </p>
-                  <p className="text-sm text-gray-500 dark:text-gray-400">
+                  <p className="text-sm text-foreground">
                     Version 1.0.0
                   </p>
                 </div>
               </div>
             </div>
-          </div>
+          </Card>
         </div>
       </div>
 

@@ -52,7 +52,7 @@
 .dark {
   --background: oklch(0.2677 0.0045 17.4367);
   --foreground: oklch(1.0000 0 0);
-  --card: oklch(0.2341 0.0046 17.4892);
+  --card: oklch(0.3192 0.0028 17.3055);
   --card-foreground: oklch(1.0000 0 0);
   --popover: oklch(0.3211 0 0);
   --popover-foreground: oklch(1.0000 0 0);

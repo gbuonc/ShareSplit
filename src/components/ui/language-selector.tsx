@@ -22,13 +22,13 @@ export function LanguageSelector({ className }: LanguageSelectorProps) {
   ]
 
   return (
-    <Select value={currentLanguage} onValueChange={setLanguage}>
-      <SelectTrigger className={className}>
-        <SelectValue placeholder={t('common.language')} />
+    <Select value={currentLanguage} onValueChange={setLanguage} >
+      <SelectTrigger className={className + " text-foreground"}>
+        <SelectValue placeholder={t('common.language')} className="text-foreground" />
       </SelectTrigger>
-      <SelectContent>
+      <SelectContent className="bg-background text-foreground">
         {languages.map((lang) => (
-          <SelectItem key={lang.code} value={lang.code}>
+          <SelectItem key={lang.code} value={lang.code} className="text-foreground">
             {lang.name}
           </SelectItem>
         ))}

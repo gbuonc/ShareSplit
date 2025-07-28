@@ -7,12 +7,14 @@ import { useCreateParticipant, useCreateGroup, useRegenerateToken, useDeletePart
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { Checkbox } from '@/components/ui/checkbox'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Plus, Copy, Link as LinkIcon, Users, Coins, Check, Trash2, RotateCcw, ArrowLeft, Crown, Share, MoreHorizontal, Edit, Pencil } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Participant } from '@/hooks/useRoomData'
 import SwirlingEffectSpinner from '../ui/spinner'
+
 
 export default function RoomDetail() {
   const { t } = useTranslation()
@@ -366,7 +368,7 @@ export default function RoomDetail() {
           <Card className="bg-card/50 backdrop-blur-sm border-border/50">
             <CardContent className="p-4 text-center">
               <div className="w-8 h-8 rounded-full bg-muted/70 flex items-center justify-center mx-auto mb-2">
-                <Users className="h-4 w-4 text-gray-600 dark:text-gray-400" />
+                <Users className="h-4 w-4 text-foreground" />
               </div>
               <div className="text-xs font-medium text-muted-foreground mb-1">{t('admin.roomDetail.stats.groups')}</div>
               <div className="text-lg font-bold text-foreground">{groupCount}</div>
@@ -375,7 +377,7 @@ export default function RoomDetail() {
           <Card className="bg-card/50 backdrop-blur-sm border-border/50">
             <CardContent className="p-4 text-center">
               <div className="w-8 h-8 rounded-full bg-muted/70 flex items-center justify-center mx-auto mb-2">
-                <Users className="h-4 w-4 text-gray-600 dark:text-gray-400" />
+                <Users className="h-4 w-4 text-foreground" />
               </div>
               <div className="text-xs font-medium text-muted-foreground mb-1">{t('admin.roomDetail.stats.participants')}</div>
               <div className="text-lg font-bold text-foreground">{participants.length}</div>
@@ -384,7 +386,7 @@ export default function RoomDetail() {
           <Card className="bg-card/50 backdrop-blur-sm border-border/50">
             <CardContent className="p-4 text-center">
               <div className="w-8 h-8 rounded-full bg-muted/70 flex items-center justify-center mx-auto mb-2">
-                <Coins className="h-4 w-4 text-gray-600 dark:text-gray-400" />
+                <Coins className="h-4 w-4 text-foreground" />
               </div>
               <div className="text-xs font-medium text-muted-foreground mb-1">{t('admin.roomDetail.stats.expenses')}</div>
               <div className="text-lg font-bold text-foreground">
@@ -749,7 +751,7 @@ export default function RoomDetail() {
                       onChange={(e) => setNewParticipantName(e.target.value)}
                       placeholder={t('admin.roomDetail.participant.namePlaceholder')}
                       required
-                      className="h-12 text-base"
+                      
                     />
                   </div>
 
@@ -810,7 +812,7 @@ export default function RoomDetail() {
                           value={newGroupName}
                           onChange={(e) => setNewGroupName(e.target.value)}
                           placeholder="Add a new group"
-                          className="flex-1 h-8 text-sm border-0 p-0 focus-visible:ring-0 focus-visible:ring-offset-0"
+                          className="flex-1"
                           onKeyDown={(e) => {
                             if (e.key === 'Enter' && newGroupName.trim()) {
                               handleAddNewGroup()
@@ -832,13 +834,12 @@ export default function RoomDetail() {
 
                   {/* Admin Participant Checkbox */}
                   <div className="flex items-center space-x-3 p-4 rounded-lg bg-muted/30 border border-border/50">
-                    <input
-                      type="checkbox"
+                    <Checkbox
+    
                       id="linkAsAdminParticipant"
                       checked={linkAsAdminParticipant}
-                      onChange={(e) => setLinkAsAdminParticipant(e.target.checked)}
+                      onCheckedChange={(checked) => setLinkAsAdminParticipant(checked === 'indeterminate' ? false : checked)}
                       disabled={hasAdminParticipant}
-                      className="h-4 w-4 text-primary border-border rounded focus:ring-primary focus:ring-2 disabled:opacity-50 disabled:cursor-not-allowed"
                     />
                     <Label 
                       htmlFor="linkAsAdminParticipant" 
