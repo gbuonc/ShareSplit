@@ -245,14 +245,14 @@ export default function AdminPage() {
       <Dialog open={createRoomDialogOpen} onOpenChange={setCreateRoomDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>{t('admin.dashboard.createRoomTitle')}</DialogTitle>
+            <DialogTitle className="text-foreground">{t('admin.dashboard.createRoomTitle')}</DialogTitle>
             <DialogDescription>
               {t('admin.dashboard.createRoomDescription')}
             </DialogDescription>
           </DialogHeader>
           <form onSubmit={handleCreateRoomSubmit} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="roomName">{t('admin.dashboard.roomName')}</Label>
+              <Label htmlFor="roomName" className="text-foreground">{t('admin.dashboard.roomName')}</Label>
               <Input
                 id="roomName"
                 value={newRoomName}

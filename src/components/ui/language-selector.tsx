@@ -26,7 +26,7 @@ export function LanguageSelector({ className }: LanguageSelectorProps) {
       <SelectTrigger className={className + " text-foreground"}>
         <SelectValue placeholder={t('common.language')} className="text-foreground" />
       </SelectTrigger>
-      <SelectContent className="bg-background text-foreground">
+      <SelectContent className="text-foreground">
         {languages.map((lang) => (
           <SelectItem key={lang.code} value={lang.code} className="text-foreground">
             {lang.name}

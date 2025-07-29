@@ -437,8 +437,8 @@ export default function ParticipantRoom() {
                         <div className="flex-1">
                           <div className="flex items-center space-x-1 mb-1">
                             <div className={`w-6 h-6 rounded-full flex items-center justify-center ${ isCurrentUser
-                              ? "bg-secondary text-muted-foreground "
-                              : "bg-muted text-muted-foreground"}`}>
+                              ? "bg-secondary text-muted-foreground dark:text-background"
+                              : "bg-muted text-muted-foreground dark:bg-background dark:text-foreground"}`}>
                               { entity.entity_type === 'group' 
                                 ? <Users className="w-4 h-4" strokeWidth={1} />
                                 : <User className="w-4 h-4" strokeWidth={1} />

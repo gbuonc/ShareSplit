@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --background: oklch(0.9851 0 0);
@@ -65,10 +66,10 @@
   --muted-foreground: oklch(0.8452 0 0);
   --accent: oklch(0.8924 0.0341 212.8620);
   --accent-foreground: oklch(0 0 0);
-  --destructive: oklch(1.0000 0 0);
-  --destructive-foreground: oklch(0 0 0);
+  --destructive: oklch(0.6882 0.1753 22.8426);
+  --destructive-foreground: oklch(1.0000 0 0);
   --border: oklch(0.4090 0.0150 17.7796);
-  --input: oklch(1.0000 0 0);
+  --input: oklch(0.5020 0.0128 17.5876);
   --ring: oklch(0.5020 0.0128 17.5876);
   --chart-1: oklch(0.7116 0.1581 114.3102);
   --chart-2: oklch(0.5035 0.1497 24.2478);

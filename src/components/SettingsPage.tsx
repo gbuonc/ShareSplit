@@ -37,7 +37,7 @@ export default function SettingsPage() {
             <div className="flex items-center justify-between  transition-colors">
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 rounded-lg bg-accent flex items-center justify-center">
-                  <Globe className="w-4 h-4 text-blue-600 dark:text-blue-400" />
+                  <Globe className="w-4 h-4 text-foreground dark:text-background" />
                 </div>
                 <div>
                   <p className="font-medium text-foreground">
@@ -53,8 +53,8 @@ export default function SettingsPage() {
             {/* Theme Setting */}
             <div className="flex items-center justify-between  transition-colors">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-lg bg-purple-100 dark:bg-purple-900 flex items-center justify-center">
-                  <Sun className="w-4 h-4 text-purple-600 dark:text-purple-400" />
+                <div className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center">
+                  <Sun className="w-4 h-4 text-foreground dark:text-background" />
                 </div>
                 <div>
                   <p className="font-medium text-foreground">

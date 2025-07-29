@@ -330,7 +330,9 @@ export default function RoomDetail() {
                 )}
               </div>
               <p className="text-sm text-muted-foreground">
-                Created {new Date(room.created_at).toLocaleDateString()}
+              {t('admin.dashboard.stats.created', { 
+                        date: new Date(room.created_at).toLocaleDateString() 
+                      })}
               </p>
             </div>
             {editMode ? (
@@ -727,7 +729,7 @@ export default function RoomDetail() {
                     variant="ghost"
                     size="sm"
                     onClick={() => setDialogOpen(false)}
-                    className="h-8 w-8 p-0 rounded-full hover:bg-muted/50"
+                    className="h-8 w-8 p-0 rounded-full hover:bg-muted/50 text-foreground"
                   >
                     <ArrowLeft className="h-4 w-4" />
                   </Button>
@@ -845,7 +847,7 @@ export default function RoomDetail() {
                     <Label 
                       htmlFor="linkAsAdminParticipant" 
                       className={cn(
-                        "text-sm font-medium cursor-pointer flex flex-col",
+                        "text-sm font-medium cursor-pointer flex flex-col text-foreground",
                         hasAdminParticipant && "opacity-50 cursor-not-allowed"
                       )}
                     >
@@ -864,7 +866,7 @@ export default function RoomDetail() {
                       type="button" 
                       variant="ghost" 
                       onClick={() => setDialogOpen(false)}
-                      className="flex-1 h-12"
+                      className="flex-1 h-12 text-foreground"
                       disabled={createParticipantMutation.isPending}
                     >
                       {t('admin.roomDetail.participant.cancel')}
@@ -899,7 +901,7 @@ export default function RoomDetail() {
                 variant="ghost"
                 size="sm"
                 onClick={() => setDeleteDialogOpen(false)}
-                className="h-8 w-8 p-0 rounded-full hover:bg-muted/50"
+                className="h-8 w-8 p-0 rounded-full hover:bg-muted/50 text-foreground"
               >
                 <ArrowLeft className="h-4 w-4" />
               </Button>
@@ -925,7 +927,7 @@ export default function RoomDetail() {
               <Button 
                 variant="destructive" 
                 onClick={deleteRoom}
-                className="w-full h-12 rounded-xl"
+                className="w-full h-12 rounded-xl text-foreground"
                 disabled={deleteRoomMutation.isPending}
               >
                 {deleteRoomMutation.isPending ? (
@@ -938,7 +940,7 @@ export default function RoomDetail() {
               <Button 
                 variant="link" 
                 onClick={() => setDeleteDialogOpen(false)}
-                className="w-full h-12 rounded-xl"
+                className="w-full h-12 rounded-xl text-foreground"
                 disabled={deleteRoomMutation.isPending}
               >
                 {t('admin.roomDetail.delete.cancel')}
@@ -961,7 +963,7 @@ export default function RoomDetail() {
                 variant="ghost"
                 size="sm"
                 onClick={() => setMenuOpen(false)}
-                className="h-8 w-8 p-0 rounded-full hover:bg-muted/50"
+                className="h-8 w-8 p-0 rounded-full hover:bg-muted/50 text-foreground"
               >
                 <ArrowLeft className="h-4 w-4" />
               </Button>
@@ -977,10 +979,10 @@ export default function RoomDetail() {
                 setMenuOpen(false)
                 setEditMode(true)
               }}
-              className="w-full justify-start h-12 px-4 rounded-xl text-left hover:bg-muted/50"
+              className="w-full justify-start h-12 px-4 rounded-xl text-left hover:bg-muted/50 text-foreground"
             >
               <Pencil className="mr-3 h-4 w-4" />
-              <span className="font-medium">{t('admin.roomDetail.menu.edit')}</span>
+              <span className="font-medium text-foreground">{t('admin.roomDetail.menu.edit')}</span>
             </Button>
             
             {/* Delete Option */}
@@ -1012,7 +1014,7 @@ export default function RoomDetail() {
                 variant="ghost"
                 size="sm"
                 onClick={() => setDeleteParticipantDialogOpen(false)}
-                className="h-8 w-8 p-0 rounded-full hover:bg-muted/50"
+                className="h-8 w-8 p-0 rounded-full hover:bg-muted/50 text-foreground"
               >
                 <ArrowLeft className="h-4 w-4" />
               </Button>
@@ -1074,7 +1076,7 @@ export default function RoomDetail() {
                 variant="ghost"
                 size="sm"
                 onClick={() => setDeleteGroupDialogOpen(false)}
-                className="h-8 w-8 p-0 rounded-full hover:bg-muted/50"
+                className="h-8 w-8 p-0 rounded-full hover:bg-muted/50 text-foreground"
               >
                 <ArrowLeft className="h-4 w-4" />
               </Button>
@@ -1138,7 +1140,7 @@ export default function RoomDetail() {
                 variant="ghost"
                 size="sm"
                 onClick={() => setRenameDialogOpen(false)}
-                className="h-8 w-8 p-0 rounded-full hover:bg-muted/50"
+                className="h-8 w-8 p-0 rounded-full hover:bg-muted/50 text-foreground"
               >
                 <ArrowLeft className="h-4 w-4" />
               </Button>

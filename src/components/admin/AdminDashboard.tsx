@@ -120,8 +120,8 @@ export default function AdminDashboard() {
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>{t('admin.dashboard.createRoomTitle')}</DialogTitle>
-              <DialogDescription>
+              <DialogTitle className="text-foreground">{t('admin.dashboard.createRoomTitle')}</DialogTitle>
+              <DialogDescription className="text-foreground">
                 {t('admin.dashboard.createRoomDescription')}
               </DialogDescription>
             </DialogHeader>
@@ -140,6 +140,7 @@ export default function AdminDashboard() {
                 <Button 
                   type="button" 
                   variant="ghost" 
+                  className="text-foreground"
                   onClick={() => setDialogOpen(false)}
                 >
                   {t('admin.dashboard.cancel')}
@@ -157,8 +158,8 @@ export default function AdminDashboard() {
       <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>{t('admin.dashboard.deleteRoom')}</DialogTitle>
-            <DialogDescription>
+            <DialogTitle className="text-foreground">{t('admin.dashboard.deleteRoom')}</DialogTitle>
+            <DialogDescription className="text-foreground">
               {t('admin.dashboard.deleteRoomConfirm', { name: roomToDelete?.name })}
             </DialogDescription>
           </DialogHeader>

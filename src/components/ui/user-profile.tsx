@@ -81,6 +81,7 @@ export function UserProfile({ onLoginClick }: UserProfileProps) {
       <div className="flex gap-3">
         <Button 
           size="sm"
+          variant="default"
           onClick={handleManageRooms} 
         >
           {t('common.manageRooms')}
@@ -89,7 +90,6 @@ export function UserProfile({ onLoginClick }: UserProfileProps) {
           size="sm"
           onClick={signOut} 
           variant="outline" 
-          className="text-foreground"
         >
           {t('common.signOut')}
         </Button>
