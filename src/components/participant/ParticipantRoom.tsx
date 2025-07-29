@@ -20,10 +20,12 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-import { Plus, Banknote, Edit2, ArrowLeft, Check, User, Users} from "lucide-react";
+import { Plus, Banknote, Edit2, ArrowLeft, Check, User, Users, ChevronDown } from "lucide-react";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { useTranslation } from "react-i18next";
 import LoadingView from "../ui/loading-view";
+import { useCollapsibleState } from "@/hooks/useCollapsibleState";
 
 export default function ParticipantRoom() {
   // Get participant context
@@ -57,6 +59,9 @@ export default function ParticipantRoom() {
   const [editDescription, setEditDescription] = useState("");
   const [editAmount, setEditAmount] = useState("");
   const [editSplitType, setEditSplitType] = useState("by_participants");
+  
+  // Persistent collapsible states
+  const { states: collapsibleStates, setBalancesOpen, setExpensesOpen } = useCollapsibleState();
 
   // Unified data extraction
   const unifiedData = unifiedQuery.data;
@@ -379,11 +384,16 @@ export default function ParticipantRoom() {
         {/* iOS-style Entity Balances Summary */}
         {entityExpenses.length > 0 && (
           <div className="bg-card rounded-2xl border border-border/50 shadow-sm overflow-hidden">
-            <div className="px-4 py-3 border-b border-border/40">
-              <h2 className="text-base font-semibold text-foreground">
-                {t("participant.room.balanceSummary")}
-              </h2>
-            </div>
+            <Collapsible open={collapsibleStates.balancesOpen} onOpenChange={setBalancesOpen}>
+              <CollapsibleTrigger asChild>
+                <div className="px-4 py-3 border-b border-border/40 flex items-center justify-between cursor-pointer hover:bg-muted/50 transition-colors">
+                  <h2 className="text-base font-semibold text-foreground">
+                    {t("participant.room.balanceSummary")}
+                  </h2>
+                  <ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform ${collapsibleStates.balancesOpen ? 'rotate-180' : ''}`} />
+                </div>
+              </CollapsibleTrigger>
+              <CollapsibleContent>
             <div className="divide-y divide-border/40">
               {entityExpenses
                 .sort((a, b) => {
@@ -427,7 +437,7 @@ export default function ParticipantRoom() {
                         <div className="flex-1">
                           <div className="flex items-center space-x-1 mb-1">
                             <div className={`w-6 h-6 rounded-full flex items-center justify-center ${ isCurrentUser
-                              ? "bg-secondary text-muted-foreground"
+                              ? "bg-secondary text-muted-foreground "
                               : "bg-muted text-muted-foreground"}`}>
                               { entity.entity_type === 'group' 
                                 ? <Users className="w-4 h-4" strokeWidth={1} />
@@ -497,16 +507,23 @@ export default function ParticipantRoom() {
                   );
                 })}
             </div>
+              </CollapsibleContent>
+            </Collapsible>
           </div>
         )}
 
         {/* iOS-style Expenses List */}
         <div className="bg-card rounded-2xl border border-border/50 shadow-sm overflow-hidden">
-          <div className="px-4 py-3 border-b border-border/40">
-            <h2 className="text-base font-semibold text-foreground">
-              {t("participant.room.recentExpenses", { count: expenses.length })}
-            </h2>
-          </div>
+          <Collapsible open={collapsibleStates.expensesOpen} onOpenChange={setExpensesOpen}>
+            <CollapsibleTrigger asChild>
+              <div className="px-4 py-3 border-b border-border/40 flex items-center justify-between cursor-pointer hover:bg-muted/50 transition-colors">
+                <h2 className="text-base font-semibold text-foreground">
+                  {t("participant.room.recentExpenses", { count: expenses.length })}
+                </h2>
+                <ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform ${collapsibleStates.expensesOpen ? 'rotate-180' : ''}`} />
+              </div>
+            </CollapsibleTrigger>
+            <CollapsibleContent>
 
           {expenses.length === 0 ? (
             <div className="px-4 py-8 text-center">
@@ -563,6 +580,8 @@ export default function ParticipantRoom() {
               ))}
             </div>
           )}
+            </CollapsibleContent>
+          </Collapsible>
         </div>
 
         {/* Edit Dialog */}
