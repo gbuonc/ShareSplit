@@ -137,7 +137,8 @@ export function useAdminRooms(userId: string | undefined) {
           id,
           name,
           created_at,
-          participants(id)
+          participants(id),
+          expenses(amount)
         `)
         .eq('admin_id', userId)
         .order('created_at', { ascending: false })
@@ -145,13 +146,18 @@ export function useAdminRooms(userId: string | undefined) {
       if (error) throw error
 
       // Transform the data to match AdminRoom interface
-      return (data || []).map((room: RoomWithParticipants) => ({
-        id: room.id,
-        name: room.name,
-        created_at: room.created_at,
-        participant_count: room.participants?.length || 0,
-        total_expenses: 0 // We'll calculate this separately if needed
-      }))
+      return (data || []).map((room: any) => {
+        // Calculate total expenses for the room
+        const totalExpenses = room.expenses?.reduce((sum: number, expense: { amount: number }) => sum + expense.amount, 0) || 0
+        
+        return {
+          id: room.id,
+          name: room.name,
+          created_at: room.created_at,
+          participant_count: room.participants?.length || 0,
+          total_expenses: totalExpenses
+        }
+      })
     },
     enabled: !!userId,
     staleTime: 1000 * 60, // 1 minute
@@ -177,7 +183,8 @@ export function useAdminParticipantRooms(userId: string | undefined) {
             id,
             name,
             created_at,
-            participants(id)
+            participants(id),
+            expenses(amount)
           )
         `)
         .eq('admin_user_id', userId)
@@ -187,16 +194,21 @@ export function useAdminParticipantRooms(userId: string | undefined) {
 
       // Transform the data to match AdminRoom interface
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      return (data || []).map((participant: any) => ({
-        id: participant.rooms.id,
-        name: participant.rooms.name,
-        created_at: participant.rooms.created_at,
-        participant_count: participant.rooms.participants?.length || 0,
-        total_expenses: 0, // We'll calculate this separately if needed
-        participant_name: participant.name, // Add participant name for display
-        participant_id: participant.id, // Add participant ID
-        access_token: participant.access_token // Add access token
-      }))
+      return (data || []).map((participant: any) => {
+        // Calculate total expenses for the room
+        const totalExpenses = participant.rooms.expenses?.reduce((sum: number, expense: { amount: number }) => sum + expense.amount, 0) || 0
+        
+        return {
+          id: participant.rooms.id,
+          name: participant.rooms.name,
+          created_at: participant.rooms.created_at,
+          participant_count: participant.rooms.participants?.length || 0,
+          total_expenses: totalExpenses,
+          participant_name: participant.name, // Add participant name for display
+          participant_id: participant.id, // Add participant ID
+          access_token: participant.access_token // Add access token
+        }
+      })
     },
     enabled: !!userId,
     staleTime: 1000 * 60, // 1 minute
