@@ -53,12 +53,6 @@ interface AdminRoom {
   access_token?: string // Add access token for admin participant rooms
 }
 
-interface RoomWithParticipants {
-  id: number
-  name: string
-  created_at: string
-  participants: { id: number }[]
-}
 
 export function useRoomData(roomId: string | undefined, userId: string | undefined) {
   return useQuery({
