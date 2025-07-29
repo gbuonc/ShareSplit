@@ -313,10 +313,10 @@ export default function HomePage() {
       ) : validatedParticipant ? (
         // Welcome Card for validated participant
         <Card>
-          <h3 className="">
+          <h3 className="text-xl font-bold">
               {t('welcome.title', { name: validatedParticipant.name })}
             </h3>
-            <p className="text-muted-foreground mb-4">
+            <p className="font-semibold text-muted-foreground mb-4">
               {t('welcome.aboutToJoin', { roomName: validatedParticipant.roomName })}
             </p>
             <div className="text-sm text-muted-foreground mb-6 text-left">

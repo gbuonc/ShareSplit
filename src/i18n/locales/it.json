@@ -3,7 +3,7 @@
     "loading": "Caricamento...",
     "validating": "Convalida del codice di accesso...",
     "join": "Unisciti",
-    "enterRoom": "Entra nella Stanza",
+    "enterRoom": "Entra",
     "entering": "Entrando...",
     "joining": "Unendosi...",
     "email": "Email",
@@ -52,12 +52,12 @@
   },
   "welcome": {
     "title": "Ciao {{name}}!",
-    "aboutToJoin": "Stai per unirti a {{roomName}}",
+    "aboutToJoin": "Sei stato invitato ad unirti a {{roomName}}",
     "features": {
       "title": "Una volta entrato nella stanza, potrai:",
       "addExpenses": "Aggiungere le tue spese",
       "seeSpending": "Vedere la spesa totale del gruppo",
-      "trackBalances": "Tenere traccia dei debiti",
+      "trackBalances": "Tenere traccia delle quote di spesa",
       "realTime": "Ricevere aggiornamenti in tempo reale"
     }
   },
@@ -66,9 +66,9 @@
       "validateAccess": "Impossibile validare il link di accesso",
       "tokenUsed": "Questo link di accesso è già stato utilizzato",
       "activateAccess": "Impossibile attivare il link di accesso",
-      "enterRoom": "Impossibile entrare nella stanza",
+      "enterRoom": "Impossibile accedere alla stanza",
       "accessError": "Errore di Accesso",
-      "tokenUsedTitle": "Link Già Utilizzato",
+      "tokenUsedTitle": "Link già usato!",
       "tokenUsedDescription": "I link di accesso possono essere utilizzati una sola volta per motivi di sicurezza. Contatta la persona che ha condiviso questo link per ottenerne uno nuovo."
     },
     "invalidAccess": {
@@ -268,7 +268,7 @@
         "adding": "Aggiungendo...",
         "cancel": "Annulla",
         "tokenStatus": {
-          "used": "Usato",
+          "used": "Codice utilizzato",
           "available": "Codice attivo"
         },
         "linkAccount": {

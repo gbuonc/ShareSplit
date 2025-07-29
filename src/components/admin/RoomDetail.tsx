@@ -458,7 +458,7 @@ export default function RoomDetail() {
                               {/* Name and Admin Badge Row */}
                               <div className="flex items-center gap-2 mb-3">
                                 <div className="flex items-center gap-2">
-                                  <span className="font-semibold text-foreground truncate">{participant.name}</span>
+                                  <span className="text-sm font-semibold text-foreground truncate">{participant.name}</span>
                                   {participant.admin_user_id === user?.id && (
                                   <ShieldUser className="h-4 w-4 text-accent flex-shrink-0" />
                                 )}
@@ -494,7 +494,7 @@ export default function RoomDetail() {
                               {/* Token Row */}
                               <div className="mb-2">
                                 <div className="flex flex-col gap-1">
-                                  <span className="font-mono text-xs bg-muted/50 px-3 py-1.5 rounded-lg border border-border/30 break-all">{participant.access_token}</span>
+                                  <span className="font-mono text-xs bg-background px-3 py-1.5 rounded-lg border border-border break-all">{participant.access_token}</span>
                                 </div>
                               </div>
                             </div>
@@ -509,41 +509,45 @@ export default function RoomDetail() {
                                 )}>
                                   {participant.token_used ? t('admin.roomDetail.participant.tokenStatus.used') : t('admin.roomDetail.participant.tokenStatus.available')}
                                 </span>
-                              <Button
-                                size="sm"
-                                variant="ghost"
-                                className="h-9 w-9 rounded-full bg-muted hover:bg-muted/50 transition-colors"
-                                onClick={() => copyAccessLink(participant.access_token)}
-                                aria-label={t('admin.roomDetail.participants.actions.copyLink')}
-                              >
-                                {copiedToken === 'link-' + participant.access_token ? (
-                                  <Check className="h-4 w-4 text-green-500" />
-                                ) : (
-                                  <LinkIcon className="h-4 w-4" />
+                                {!participant.token_used && (
+                                  <>
+                                    <Button
+                                      size="sm"
+                                      variant="ghost"
+                                      className="h-9 w-9 rounded-full bg-muted hover:bg-muted/50 transition-colors"
+                                      onClick={() => copyAccessLink(participant.access_token)}
+                                      aria-label={t('admin.roomDetail.participants.actions.copyLink')}
+                                    >
+                                      {copiedToken === 'link-' + participant.access_token ? (
+                                        <Check className="h-4 w-4 text-green-500" />
+                                      ) : (
+                                        <LinkIcon className="h-4 w-4" />
+                                      )}
+                                    </Button>
+                                    <Button
+                                      size="sm"
+                                      variant="ghost"
+                                      className="h-9 w-9 rounded-full bg-muted hover:bg-muted/50 transition-colors"
+                                      onClick={() => shareAccessLink(participant.access_token, participant.name)}
+                                      aria-label={t('admin.roomDetail.participants.actions.share')}
+                                    >
+                                      <Share className="h-4 w-4" />
+                                    </Button>
+                                    <Button
+                                      size="sm"
+                                      variant="ghost"
+                                      className="h-9 w-9 rounded-full bg-muted hover:bg-muted/50 transition-colors"
+                                      onClick={() => copyToken(participant.access_token)}
+                                      aria-label={t('admin.roomDetail.participants.actions.copyToken')}
+                                    >
+                                      {copiedToken === 'token-' + participant.access_token ? (
+                                        <Check className="h-4 w-4 text-green-500" />
+                                      ) : (
+                                        <Copy className="h-4 w-4" />
+                                      )}
+                                    </Button>
+                                  </>
                                 )}
-                              </Button>
-                              <Button
-                                size="sm"
-                                variant="ghost"
-                                className="h-9 w-9 rounded-full bg-muted hover:bg-muted/50 transition-colors"
-                                onClick={() => shareAccessLink(participant.access_token, participant.name)}
-                                aria-label={t('admin.roomDetail.participants.actions.share')}
-                              >
-                                <Share className="h-4 w-4" />
-                              </Button>
-                              <Button
-                                size="sm"
-                                variant="ghost"
-                                className="h-9 w-9 rounded-full bg-muted hover:bg-muted/50 transition-colors"
-                                onClick={() => copyToken(participant.access_token)}
-                                aria-label={t('admin.roomDetail.participants.actions.copyToken')}
-                              >
-                                {copiedToken === 'token-' + participant.access_token ? (
-                                  <Check className="h-4 w-4 text-green-500" />
-                                ) : (
-                                  <Copy className="h-4 w-4" />
-                                )}
-                              </Button>
                               {participant.token_used && (
                                 <Button
                                   size="sm"
@@ -580,7 +584,7 @@ export default function RoomDetail() {
                           {/* Name and Admin Badge Row */}
                           <div className="flex items-center gap-2 mb-3">
                                 <div className="flex items-center gap-2">
-                                  <span className="font-semibold text-foreground truncate">{participant.name}</span>
+                                  <span className="text-sm font-semibold text-foreground truncate">{participant.name}</span>
                                   {participant.admin_user_id === user?.id && (
                                   <ShieldUser className="h-4 w-4 text-accent flex-shrink-0" />
                                 )}
