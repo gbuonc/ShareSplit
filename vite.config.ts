@@ -22,7 +22,6 @@ export default defineConfig(({ command }) => {
               '@/components/admin/AdminDashboard',
               '@/components/admin/AdminLogin',
               '@/components/admin/RoomDetail',
-              '@/components/admin/AdminLayout'
             ],
             'query': ['@tanstack/react-query']
           }

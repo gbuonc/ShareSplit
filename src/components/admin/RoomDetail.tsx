@@ -10,7 +10,7 @@ import { Label } from '@/components/ui/label'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
-import { Plus, Copy, Link as LinkIcon, Users, Banknote, Check, Trash2, RotateCcw, ArrowLeft, Share, MoreHorizontal,Pencil, GalleryVerticalEnd, ShieldUser } from 'lucide-react'
+import { Plus, Copy, Link as LinkIcon, Users, User, Banknote, Check, Trash2, RotateCcw, ArrowLeft, Share, MoreHorizontal,Pencil, ShieldUser } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Participant } from '@/hooks/useRoomData'
 import LoadingView from '../ui/loading-view'
@@ -366,7 +366,7 @@ export default function RoomDetail() {
           <Card className="">
             <CardContent className="p-4 text-center p-0">
               <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center mx-auto mb-2">
-                <GalleryVerticalEnd className="h-4 w-4 text-foreground" />
+                <Users className="h-4 w-4 text-foreground" />
               </div>
               <div className="text-xs font-medium text-muted-foreground mb-1">{t('admin.roomDetail.stats.groups')}</div>
               <div className="text-lg font-bold text-foreground">{groupCount}</div>
@@ -375,7 +375,7 @@ export default function RoomDetail() {
           <Card className="">
             <CardContent className="p-4 text-center p-0">
               <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center mx-auto mb-2">
-                <Users className="h-4 w-4 text-foreground" />
+                <User className="h-4 w-4 text-foreground" />
               </div>
               <div className="text-xs font-medium text-muted-foreground mb-1">{t('admin.roomDetail.stats.participants')}</div>
               <div className="text-lg font-bold text-foreground">{participants.length}</div>
@@ -398,7 +398,7 @@ export default function RoomDetail() {
         {participants.length === 0 && groupedParticipants.length === 0 ? (
           <div className="flex flex-col items-center justify-center min-h-[40vh] text-center">
             <div className="w-20 h-20 rounded-full bg-muted flex items-center justify-center mb-6">
-              <Users className="w-10 h-10 text-muted-foreground" strokeWidth={1}/>
+              <User className="w-10 h-10 text-muted-foreground" strokeWidth={1}/>
             </div>
             <h3 className="text-xl font-semibold text-foreground mb-2">{t('admin.roomDetail.empty.title')}</h3>
             <p className="text-muted-foreground mb-8 max-w-sm">
@@ -931,7 +931,7 @@ export default function RoomDetail() {
               <Button 
                 variant="destructive" 
                 onClick={deleteRoom}
-                className="w-full h-12 rounded-xl text-foreground"
+                className="w-full"
                 disabled={deleteRoomMutation.isPending}
               >
                 {deleteRoomMutation.isPending ? (
@@ -1044,7 +1044,7 @@ export default function RoomDetail() {
               <Button 
                 variant="destructive" 
                 onClick={deleteParticipant}
-                className="w-full h-12 rounded-xl"
+                className="w-full"
                 disabled={deleteParticipantMutation.isPending}
               >
                 {deleteParticipantMutation.isPending ? (
@@ -1091,7 +1091,7 @@ export default function RoomDetail() {
           <div className="p-4 space-y-6">
             <div className="text-center">
               <div className="w-16 h-16 rounded-full bg-destructive/10 flex items-center justify-center mx-auto mb-4">
-                <GalleryVerticalEnd className="h-8 w-8 text-destructive" />
+                <Users className="h-8 w-8 text-destructive" />
               </div>
               <h3 className="text-lg font-semibold text-foreground mb-2">
                 {t('admin.roomDetail.deleteGroup.title')}
@@ -1106,7 +1106,7 @@ export default function RoomDetail() {
               <Button 
                 variant="destructive" 
                 onClick={deleteGroup}
-                className="w-full h-12 rounded-xl"
+                className="w-full"
                 disabled={deleteGroupMutation.isPending}
               >
                 {deleteGroupMutation.isPending ? (

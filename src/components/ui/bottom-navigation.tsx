@@ -49,12 +49,12 @@ export function BottomNavigation({ className }: BottomNavigationProps) {
               className={cn(
                 "flex flex-col items-center justify-center py-2 px-4 rounded-lg transition-colors w-[30%]",
                 isActive
-                  ? "text-primary"
+                  ? "text-secondary"
                   : "text-muted-foreground hover:text-foreground hover:bg-muted"
               )}
             >
               <Icon className="h-5 w-5 mb-1" strokeWidth={1} absoluteStrokeWidth={true}/>
-              <span className="text-xs font-medium">{item.label}</span>
+              <span className="text-xs font-semibold">{item.label}</span>
             </button>
           )
         })}

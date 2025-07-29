@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Plus, Users, Banknote, Shield, LogIn } from 'lucide-react'
+import { Plus, Users, Banknote, Shield, LogIn, ArrowRight } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '@/hooks/useAuth'
 import { useAdminRooms } from '@/hooks/useRoomData'
@@ -190,21 +190,7 @@ export default function AdminPage() {
                   </div>
                   {/* Action Buttons */}
                   <div className="flex items-center gap-2">
-                    <div className="flex items-center justify-center w-8 h-8 rounded-full bg-muted transition-colors">
-                      <svg 
-                        className="w-4 h-4 text-muted-foreground" 
-                        fill="none" 
-                        stroke="currentColor" 
-                        viewBox="0 0 24 24"
-                      >
-                        <path 
-                          strokeLinecap="round" 
-                          strokeLinejoin="round" 
-                          strokeWidth={2} 
-                          d="M9 5l7 7-7 7" 
-                        />
-                      </svg>
-                    </div>
+                    <ArrowRight className="h-4 w-4 text-muted-foreground" />
                   </div>
                 </CardContent>
               </Card>

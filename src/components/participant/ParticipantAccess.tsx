@@ -53,7 +53,7 @@ export default function ParticipantAccess() {
               {t('participant.invalidAccess.contactAdmin')}
             </p>
             <Button 
-              variant="link"
+              variant="outline"
               onClick={() => handleNavigation('/', navigate)}
             >
               {t('common.backToHome')}
@@ -79,7 +79,7 @@ export default function ParticipantAccess() {
               {t('participant.invalidAccess.contactAdmin')}
             </p>
             <Button 
-              variant="link"
+              variant="outline"
               onClick={() => handleNavigation('/', navigate)}
             >
               {t('common.backToHome')}
@@ -103,7 +103,7 @@ export default function ParticipantAccess() {
               {t('participant.errors.tokenUsedDescription')}
             </p>
             <Button 
-              variant="link"
+              variant="outline"
               onClick={() => handleNavigation('/', navigate)}
             >
               {t('common.backToHome')}
