@@ -1,6 +1,6 @@
 # ShareSplit - Effortless Shared Expenses
 
-An effortless, mobile-first web application that makes shared expenses simple for groups and friends. No accounts needed - participants join with just a link. Built with React Query for optimal state management and real-time updates.
+An effortless, mobile-first Progressive Web App (PWA) that makes shared expenses simple for groups and friends. No accounts needed - participants join with just a link. Built with React Query for optimal state management and real-time updates.
 
 ## 🌟 Features
 
@@ -24,7 +24,8 @@ An effortless, mobile-first web application that makes shared expenses simple fo
 
 ### For Participants
 - **No Account Required**: Join rooms using unique access links
-- **Mobile-First Design**: Optimized for smartphone usage
+- **Mobile-First PWA Design**: Optimized for smartphone usage with native app-like experience
+- **Courtesy Welcome Flow**: Personalized welcome page before entering rooms
 - **Automatic Balance Updates**: Real-time balance recalculation after adding expenses
 - **Group-Aware Interface**: 
   - See your individual or group membership
@@ -32,17 +33,20 @@ An effortless, mobile-first web application that makes shared expenses simple fo
   - Understand balance relationships between groups and individuals
 - **Simple Interface**: Easy expense tracking with minimal friction
 - **Real-time Updates**: See new expenses and updated balances instantly via React Query
+- **PWA Installation**: Install as native app for offline access and better performance
 
 ## 🛠 Technology Stack
 
-- **Frontend**: React 18 + TypeScript + Vite
+- **Frontend**: React 19 + TypeScript + Vite
 - **State Management**: TanStack React Query (for server state synchronization)
 - **UI Framework**: shadcn/ui + Tailwind CSS v4
 - **Backend & Database**: Supabase (PostgreSQL)
 - **Authentication**: Supabase Auth (Admin only)
 - **Real-time**: Automatic cache invalidation and refetching
-- **Routing**: React Router DOM
+- **Routing**: React Router DOM v7
 - **Form Management**: React Hook Form + Zod validation
+- **PWA**: Service Worker + Web App Manifest
+- **Internationalization**: i18next for multi-language support
 
 ## 📋 Prerequisites
 
@@ -54,16 +58,16 @@ An effortless, mobile-first web application that makes shared expenses simple fo
 
 ### 1. Clone the Repository
 
-\`\`\`bash
+```bash
 git clone https://github.com/gbuonc/shareSplit.git
 cd shareSplit
-\`\`\`
+```
 
 ### 2. Install Dependencies
 
-\`\`\`bash
+```bash
 npm install
-\`\`\`
+```
 
 ### 3. Set Up Supabase
 
@@ -71,22 +75,22 @@ npm install
 2. Copy the project URL and anon key from your project settings
 3. Create environment variables:
 
-\`\`\`bash
+```bash
 # Copy the example file
 cp .env.example .env
 
 # Edit .env with your Supabase credentials
 VITE_SUPABASE_URL=your_supabase_project_url
 VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
-\`\`\`
+```
 
 ### 4. Set Up Database Schema
 
 Run the following SQL in your Supabase SQL editor:
 
-\`\`\`sql
+```sql
 -- Profiles table, automatically linked with Supabase Auth
--- \`id\` is the user's UUID from auth.users
+-- `id` is the user's UUID from auth.users
 CREATE TABLE profiles (
   id UUID PRIMARY KEY REFERENCES auth.users(id),
   email TEXT UNIQUE,
@@ -299,15 +303,15 @@ BEGIN
     p.group_id;
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
-\`\`\`
+```
 
 ### 5. Start Development Server
 
-\`\`\`bash
+```bash
 npm run dev
-\`\`\`
+```
 
-The app will be available at \`http://localhost:5173\`
+The app will be available at `http://localhost:5173` (or the next available port)
 
 ## 📱 Usage
 
@@ -331,43 +335,55 @@ The app will be available at \`http://localhost:5173\`
 ### For Participants
 
 1. Click the unique access link shared by your admin
-2. Your session will be automatically activated (token marked as used)
-3. **View balance information**:
+2. **NEW**: See a personalized welcome page with room and participant details
+3. Click "Enter Room" to activate your session (token marked as used)
+4. **View balance information**:
    - See your individual or group membership
    - Understand fair share calculations
    - View who has spent what
-4. **Add expenses**: 
+5. **Add expenses**: 
    - Simple form to log what you paid for
    - **Automatic balance updates** - no page refresh needed!
-5. Leave the room anytime with the "Leave Room" button
+6. **PWA Installation**: Install the app for offline access and better performance
+7. Leave the room anytime with the "Leave Room" button
 
 ## 🏗 Project Structure
 
-\`\`\`
+```
 src/
 ├── components/
 │   ├── admin/           # Admin dashboard components
 │   │   ├── AdminDashboard.tsx    # Room overview & management
-│   │   ├── AdminLayout.tsx       # Admin wrapper layout
 │   │   ├── AdminLogin.tsx        # Authentication flow
 │   │   └── RoomDetail.tsx        # Detailed room management
 │   ├── participant/     # Participant interface components
 │   │   ├── ParticipantAccess.tsx # Token validation & access
-│   │   └── ParticipantRoom.tsx   # Main participant interface
+│   │   ├── ParticipantRoom.tsx   # Main participant interface
+│   │   └── ParticipantWelcome.tsx # NEW: Courtesy welcome page
 │   ├── ui/             # shadcn/ui components
-│   └── HomePage.tsx    # Landing page
+│   │   └── install-drawer.tsx    # NEW: PWA install prompt
+│   ├── AppLayout.tsx   # Main layout wrapper
+│   ├── AdminPage.tsx   # Admin page component
+│   ├── HomePage.tsx    # Landing page
+│   └── SettingsPage.tsx # Settings page
 ├── contexts/           # React contexts for state management
 │   ├── AuthContext.tsx           # Admin authentication
-│   └── ParticipantContext.tsx    # Participant session
+│   ├── ParticipantContext.tsx    # Participant session
+│   └── PreferencesContext.tsx    # User preferences
 ├── hooks/              # React Query custom hooks
 │   ├── useRoomData.ts            # Admin room data queries
 │   ├── useParticipantData.ts     # Participant data queries
-│   └── useMutations.ts           # Create/update mutations
+│   ├── useMutations.ts           # Create/update mutations
+│   └── usePreferences.ts         # User preferences
+├── i18n/              # Internationalization
+│   ├── config.ts      # i18n configuration
+│   └── locales/       # Language files
 ├── lib/               # Utilities and configurations
 │   ├── supabase.ts    # Supabase client and types
 │   └── utils.ts       # General utilities
+├── types/             # TypeScript type definitions
 └── App.tsx           # Main app component with routing
-\`\`\`
+```
 
 ## ✨ Key Features Implemented
 
@@ -395,6 +411,18 @@ src/
 - **Consistent state** across admin and participant views
 - **Background sync** for seamless experience
 
+### 📱 Progressive Web App (PWA)
+- **Native app installation** on mobile and desktop
+- **Offline capability** for viewing existing data
+- **Courtesy welcome flow** with personalized participant experience
+- **Smart install prompts** that don't annoy users
+- **Cross-platform support** for iOS and Android
+
+### 🌍 Internationalization
+- **Multi-language support** with i18next
+- **Automatic language detection**
+- **Easy language switching**
+
 ## 🔒 Security Features
 
 - **Row Level Security**: Database-level access control
@@ -411,12 +439,27 @@ src/
 - ✅ Room creation, management, and deletion
 - ✅ Group creation and participant assignment
 - ✅ Token generation, usage tracking, and regeneration
-- ✅ Participant access flow and session management
+- ✅ Enhanced participant access flow with welcome page
 - ✅ Group-based expense tracking and balance calculations
 - ✅ Real-time updates with React Query
 - ✅ Copy link visual feedback
-- ✅ Mobile-responsive design
+- ✅ Mobile-responsive PWA design
 - ✅ Database security and RLS policies
+- ✅ Internationalization support
+- ✅ PWA installation and offline features
+
+## 🧪 Testing
+
+```bash
+# Run all tests
+npm test
+
+# Run tests with UI
+npm run test:ui
+
+# Run tests with coverage
+npm run test:coverage
+```
 
 ## 🤝 Contributing
 
@@ -445,4 +488,4 @@ If you encounter any issues or have questions:
 
 **ShareSplit** - Making group expense sharing simple, fair, and effortless! 🎉
 
-*Built with React Query for optimal performance and effortless user experience.*
+*Built with React Query for optimal performance and effortless user experience, now with PWA capabilities for native app-like experience.*
