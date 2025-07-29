@@ -1,6 +1,35 @@
 import { useQuery } from '@tanstack/react-query'
 import { supabase } from '@/lib/supabase'
 
+// Debug function to check available functions
+async function debugAvailableFunctions() {
+  try {
+    console.log('🔍 [DEBUG] Checking available functions...')
+    
+    // Test each function to see if it exists
+    const functions = [
+      'get_participant_data',
+      'get_entity_expenses', 
+      'get_group_balance',
+      'validate_participant'
+    ]
+    
+    for (const funcName of functions) {
+      try {
+        const { error } = await supabase.rpc(funcName, { token_input: '00000000-0000-0000-0000-000000000000' })
+        console.log(`✅ [DEBUG] Function ${funcName} exists (error expected for invalid token):`, error?.message || 'No error')
+      } catch (err) {
+        console.log(`❌ [DEBUG] Function ${funcName} error:`, err)
+      }
+    }
+  } catch (err) {
+    console.error('💥 [DEBUG] Error checking functions:', err)
+  }
+}
+
+// Call debug function on module load
+debugAvailableFunctions()
+
 interface Room {
   id: number
   name: string
@@ -32,13 +61,6 @@ export interface GroupBalanceData {
   fair_share_by_participants: number
 }
 
-interface EntityExpense {
-  entity_id: string
-  entity_name: string
-  entity_type: 'group' | 'individual'
-  total_spent: number
-  member_names: string[]
-}
 
 export interface EntityExpenseWithSplitTypes {
   entity_id: string
@@ -187,45 +209,36 @@ export function useParticipantExpenses(roomId: number | undefined) {
 
 export function useGroupBalanceData(accessToken: string | undefined) {
   return useQuery({
-    queryKey: ['group-balance', accessToken],
-    queryFn: async (): Promise<GroupBalanceData | null> => {
+    queryKey: ['group-balance-data', accessToken],
+    queryFn: async (): Promise<GroupBalanceData[]> => {
       if (!accessToken) {
         throw new Error('Access token is required')
       }
 
-      const { data, error } = await supabase.rpc('get_group_balance_data_with_token', {
-        token_input: accessToken
-      })
+      console.log('🔍 [DEBUG] Calling get_group_balance with token:', accessToken.substring(0, 8) + '...')
+      
+      try {
+        const { data, error } = await supabase.rpc('get_group_balance', {
+          token_input: accessToken
+        })
 
-      if (error) throw error
-      return data && data.length > 0 ? data[0] : null
-    },
-    enabled: !!accessToken,
-    staleTime: 1000 * 15, // 15 seconds - shorter for mobile
-    gcTime: 1000 * 60 * 5, // 5 minutes
-    refetchOnWindowFocus: true, // Critical for mobile - refetch when app comes to foreground
-    refetchOnMount: true, // Refetch on component mount
-    refetchOnReconnect: true, // Refetch on network reconnect
-    refetchIntervalInBackground: false, // Don't refetch in background to save battery
-    // Removed polling - using WebSocket real-time sync instead
-    notifyOnChangeProps: ['data', 'error'], // Only re-render when data or error changes
-  })
-}
+        console.log('🔍 [DEBUG] get_group_balance response:', { 
+          hasData: !!data, 
+          dataLength: data?.length, 
+          error: error?.message || null 
+        })
 
-export function useEntityExpenses(accessToken: string | undefined) {
-  return useQuery({
-    queryKey: ['entity-expenses', accessToken],
-    queryFn: async (): Promise<EntityExpense[]> => {
-      if (!accessToken) {
-        throw new Error('Access token is required')
+        if (error) {
+          console.error('❌ [DEBUG] get_group_balance error:', error)
+          throw error
+        }
+        
+        console.log('✅ [DEBUG] get_group_balance success, returning:', data)
+        return data || []
+      } catch (err) {
+        console.error('💥 [DEBUG] get_group_balance exception:', err)
+        throw err
       }
-
-      const { data, error } = await supabase.rpc('get_entity_expenses_with_token', {
-        token_input: accessToken
-      })
-
-      if (error) throw error
-      return data || []
     },
     enabled: !!accessToken,
     staleTime: 1000 * 30, // 30 seconds
@@ -238,33 +251,50 @@ export function useEntityExpensesWithSplitTypes(accessToken: string | undefined)
     queryFn: async () => {
       if (!accessToken) throw new Error('No access token')
 
-      const { data, error } = await supabase.rpc('get_entity_expenses_with_split_types', {
-        token_input: accessToken,
-      })
+      console.log('🔍 [DEBUG] Calling get_entity_expenses with token:', accessToken.substring(0, 8) + '...')
+      
+      try {
+        const { data, error } = await supabase.rpc('get_entity_expenses', {
+          token_input: accessToken,
+        })
 
-      if (error) throw error
+        console.log('🔍 [DEBUG] get_entity_expenses response:', { 
+          hasData: !!data, 
+          dataLength: data?.length, 
+          error: error?.message || null 
+        })
 
-      const result = data?.map((item: {
-        entity_id: string;
-        entity_name: string;
-        entity_type: 'group' | 'individual';
-        total_spent_by_groups: number;
-        total_spent_by_participants: number;
-        member_names: string[];
-        member_count: number;
-      }) => ({
-        entity_id: item.entity_id,
-        entity_name: item.entity_name,
-        entity_type: item.entity_type,
-        spent_by_groups: item.total_spent_by_groups || 0,
-        spent_by_participants: item.total_spent_by_participants || 0,
-        total_spent_by_groups: item.total_spent_by_groups || 0,
-        total_spent_by_participants: item.total_spent_by_participants || 0,
-        member_names: item.member_names || [],
-        member_count: item.member_count || 0,
-      })) as EntityExpenseWithSplitTypes[] || []
+        if (error) {
+          console.error('❌ [DEBUG] get_entity_expenses error:', error)
+          throw error
+        }
 
-      return result
+        const result = data?.map((item: {
+          entity_id: string;
+          entity_name: string;
+          entity_type: 'group' | 'individual';
+          total_spent_by_groups: number;
+          total_spent_by_participants: number;
+          member_names: string[];
+          member_count: number;
+        }) => ({
+          entity_id: item.entity_id,
+          entity_name: item.entity_name,
+          entity_type: item.entity_type,
+          spent_by_groups: item.total_spent_by_groups || 0,
+          spent_by_participants: item.total_spent_by_participants || 0,
+          total_spent_by_groups: item.total_spent_by_groups || 0,
+          total_spent_by_participants: item.total_spent_by_participants || 0,
+          member_names: item.member_names || [],
+          member_count: item.member_count || 0,
+        })) as EntityExpenseWithSplitTypes[] || []
+
+        console.log('✅ [DEBUG] get_entity_expenses success, returning:', result)
+        return result
+      } catch (err) {
+        console.error('💥 [DEBUG] get_entity_expenses exception:', err)
+        throw err
+      }
     },
     enabled: !!accessToken,
     staleTime: 1000 * 30, // 30 seconds (longer since we have real-time updates)
@@ -312,12 +342,30 @@ export function useUnifiedParticipantData(accessToken: string | undefined) {
         throw new Error('Access token is required')
       }
 
-      const { data, error } = await supabase.rpc('get_unified_participant_data', {
-        token_input: accessToken
-      })
+      console.log('🔍 [DEBUG] Calling get_participant_data with token:', accessToken.substring(0, 8) + '...')
+      
+      try {
+        const { data, error } = await supabase.rpc('get_participant_data', {
+          token_input: accessToken
+        })
 
-      if (error) throw error
-      return data && data.length > 0 ? data[0] : null
+        console.log('🔍 [DEBUG] get_participant_data response:', { 
+          hasData: !!data, 
+          dataLength: data?.length, 
+          error: error?.message || null 
+        })
+
+        if (error) {
+          console.error('❌ [DEBUG] get_participant_data error:', error)
+          throw error
+        }
+        
+        console.log('✅ [DEBUG] get_participant_data success, returning:', data && data.length > 0 ? data[0] : null)
+        return data && data.length > 0 ? data[0] : null
+      } catch (err) {
+        console.error('💥 [DEBUG] get_participant_data exception:', err)
+        throw err
+      }
     },
     enabled: !!accessToken,
     staleTime: 1000 * 15, // 15 seconds
