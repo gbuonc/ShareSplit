@@ -51,7 +51,7 @@
     "about": "Informazioni"
   },
   "welcome": {
-    "title": "Benvenuto, {{name}}!",
+    "title": "Ciao {{name}}!",
     "aboutToJoin": "Stai per unirti a {{roomName}}",
     "features": {
       "title": "Una volta entrato nella stanza, potrai:",
@@ -80,20 +80,20 @@
     "room": {
       "notFound": "Stanza non trovata",
       "totalExpenses": "Spese Totali",
-      "balance": "Il tuo {{type}}Saldo",
-      "group": "Gruppo ",
-      "balanceSummary": "Riepilogo Saldi",
+      "balance": "Saldo {{type}}",
+      "group": "del gruppo",
+      "balanceSummary": "Riepilogo",
       "yourGroup": "Il tuo Gruppo",
       "entityType": {
         "group": "Gruppo",
         "individual": "Individuale"
       },
       "spent": "Speso",
-      "fairShare": "Quota equa",
+      "fairShare": "Quota",
       "members": "Membri",
       "owed": "da ricevere",
       "owes": "da pagare",
-      "recentExpenses": "Spese Recenti ({{count}})",
+      "recentExpenses": "Transazioni ({{count}})",
       "noExpenses": "Nessuna spesa ancora",
       "splitTypes": {
         "by_participants": "Per Persona",
@@ -115,7 +115,7 @@
       "addExpenseDescription": "Inserisci i dettagli della tua spesa.",
       "adding": "Aggiunta in corso...",
       "add": "Aggiungi Spesa",
-      "welcome": "Benvenuto, {{name}}!",
+      "welcome": "Ciao {{name}}!",
       "welcomeSubtitle": "Traccia le tue spese e i tuoi saldi in questa stanza"
     }
   },

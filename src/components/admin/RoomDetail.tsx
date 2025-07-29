@@ -714,7 +714,7 @@ export default function RoomDetail() {
                 "flex items-center justify-center p-0"
               )}
             >
-              <Plus className="w-6 h-6" />
+              <Plus className="w-7 h-7" strokeWidth={3}/>
             </Button>
             <DialogContent className="p-0 max-w-md mx-auto">
               {/* iOS-Style Modal Header */}

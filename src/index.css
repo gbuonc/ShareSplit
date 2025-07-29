@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 @import "tailwindcss";
+
 :root {
   --background: oklch(0.9851 0 0);
   --foreground: oklch(0.4490 0.0092 17.5009);
@@ -20,8 +21,8 @@
   --border: oklch(0.8878 0.0077 17.3016);
   --input: oklch(0.6140 0.0146 17.5577);
   --ring: oklch(0.6140 0.0146 17.5577);
-  --chart-1: oklch(0.6489 0.2370 26.9728);
-  --chart-2: oklch(0.9680 0.2110 109.7692);
+  --chart-1: oklch(0.7116 0.1581 114.3102);
+  --chart-2: oklch(0.5035 0.1497 24.2478);
   --chart-3: oklch(0.5635 0.2408 260.8178);
   --chart-4: oklch(0.7323 0.2492 142.4953);
   --chart-5: oklch(0.5931 0.2726 328.3634);
@@ -69,8 +70,8 @@
   --border: oklch(0.4090 0.0150 17.7796);
   --input: oklch(1.0000 0 0);
   --ring: oklch(0.5020 0.0128 17.5876);
-  --chart-1: oklch(0.7044 0.1872 23.1858);
-  --chart-2: oklch(0.9691 0.2005 109.6228);
+  --chart-1: oklch(0.7116 0.1581 114.3102);
+  --chart-2: oklch(0.5035 0.1497 24.2478);
   --chart-3: oklch(0.6755 0.1765 252.2592);
   --chart-4: oklch(0.7395 0.2268 142.8504);
   --chart-5: oklch(0.6131 0.2458 328.0714);

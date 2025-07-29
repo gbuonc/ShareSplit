@@ -38,8 +38,8 @@ export function SyncIndicator({ className = "" }: SyncIndicatorProps) {
         </>
       ) : showSynced ? (
         <>
-          <div className="h-2 w-2 bg-green-500 rounded-full" />
-          <span className="text-green-600">Synced</span>
+          <div className="h-2 w-2 bg-chart-1 rounded-full" />
+          <span className="text-chart-1">Synced</span>
         </>
       ) : null}
     </div>

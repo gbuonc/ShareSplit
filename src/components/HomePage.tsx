@@ -447,19 +447,16 @@ export default function HomePage() {
                           <div className="text-sm text-muted-foreground flex items-center gap-4">
                             {room.participantCount && (
                               <span className="flex items-center gap-1">
-                                <Users className="h-3 w-3" />
+                                <Users className="h4 w-4" />
                                 {room.participantCount}
                               </span>
                             )}
                             {room.totalExpenses !== undefined && (
                               <span className="flex items-center gap-1">
-                                <Banknote className="h-3 w-3" />
-                                ${room.totalExpenses.toFixed(2)}
+                                <Banknote className="h-4 w-4" />
+                                {room.totalExpenses.toFixed(2)}
                               </span>
                             )}
-                            <span className="text-xs text-primary">
-                              {t('home.joinedAs', { name: room.participantName })}
-                            </span>
                           </div>
                         </div>
                         <ArrowRight className="h-4 w-4 text-muted-foreground" />

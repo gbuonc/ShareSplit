@@ -39,7 +39,8 @@ export function BottomNavigation({ className }: BottomNavigationProps) {
         {navigationItems.map((item) => {
           const Icon = item.icon
           const isActive = location.pathname === item.path || 
-                          (item.path !== '/' && location.pathname.startsWith(item.path))
+                          (item.path !== '/' && location.pathname.startsWith(item.path)) ||
+                          (item.path === '/' && location.pathname === '/room')
           
           return (
             <button

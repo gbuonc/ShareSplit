@@ -222,14 +222,14 @@ export default function AdminPage() {
             onClick={handleCreateRoom}
             size="lg"
             className={cn(
-              "w-14 h-14 rounded-full shadow-lg",
+              "w-16 h-16 rounded-full shadow-lg",
               "bg-primary hover:bg-primary/90",
               "transition-all duration-200",
               "hover:scale-110 active:scale-95",
               "flex items-center justify-center p-0"
             )}
           >
-            <Plus className="w-6 h-6" />
+            <Plus className="w-7 h-7" strokeWidth={3}/>
           </Button>
         </div>
       }
