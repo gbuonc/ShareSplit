@@ -108,7 +108,6 @@ export default function RoomDetail() {
     if (!newParticipantName.trim()) return
 
     try {
-      const groupId = selectedGroupId !== 'none' ? parseInt(selectedGroupId) : null
       
       // Create the participant
       // const createdParticipant = await createParticipantMutation.mutateAsync({

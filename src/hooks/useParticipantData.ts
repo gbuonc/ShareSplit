@@ -1,29 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { supabase } from '@/lib/supabase'
 
-// Debug function to check available functions
-async function debugAvailableFunctions() {
-  try {    
-    // Test each function to see if it exists
-    const functions = [
-      'get_participant_data',
-      'validate_participant'
-    ]
-    
-    for (const funcName of functions) {
-      try {
-        const { error } = await supabase.rpc(funcName, { token_input: '00000000-0000-0000-0000-000000000000' })
-      } catch (err) {
-        console.log(`❌ [DEBUG] Function ${funcName} error:`, err)
-      }
-    }
-  } catch (err) {
-    console.error('💥 [DEBUG] Error checking functions:', err)
-  }
-}
-
-// Call debug function on module load
-debugAvailableFunctions()
 
 interface Room {
   id: number
