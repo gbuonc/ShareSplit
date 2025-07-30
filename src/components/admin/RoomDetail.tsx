@@ -197,14 +197,25 @@ export default function RoomDetail() {
 
   const shareAccessLink = async (token: string, participantName: string) => {
     const shareUrl = `${window.location.origin}/#${token}`;
+    
+    // Get admin name - either the linked participant name or admin email
+    const adminParticipant = participants.find(p => p.admin_user_id === user?.id);
+    const adminName = adminParticipant ? adminParticipant.name : user?.email || 'Admin';
+    
+    // Get app URL from environment or use current origin
+    const appUrl = import.meta.env.VITE_APP_URL || window.location.origin;
 
     if (navigator.share) {
       try {
         await navigator.share({
           title: t("admin.roomDetail.share.title"),
-          text: t("admin.roomDetail.share.text", {
-            room: room.name,
-            name: participantName,
+          text: t("admin.roomDetail.share.message", {
+            participant_name: participantName,
+            room_name: room.name,
+            admin_name: adminName,
+            invite_code: token,
+            app_url: appUrl,
+            room_url: shareUrl,
           }),
           url: shareUrl,
         });

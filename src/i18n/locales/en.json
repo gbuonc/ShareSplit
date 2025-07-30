@@ -316,8 +316,9 @@
         }
       },
       "share": {
-        "title": "Join Room",
-        "text": "Join {{room}} as {{name}}"
+        "title": "Join ShareSplit",
+        "text": "Enter {{room}} ",
+        "message": "Hello, {{participant_name}}! {{admin_name}} invited you to join ShareSplit in the room {{room_name}} to share your expenses and those of other guests. Copy your personal invite code {{invite_code}} and enter it on {{app_url}} or click this link to access directly: {{room_url}} . See you inside!"
       },
       "menu": {
         "title": "Room Options",
