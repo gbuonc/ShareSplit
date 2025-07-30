@@ -111,18 +111,12 @@ export default function RoomDetail() {
       const groupId = selectedGroupId !== 'none' ? parseInt(selectedGroupId) : null
       
       // Create the participant
-      const createdParticipant = await createParticipantMutation.mutateAsync({
-        name: newParticipantName.trim(),
-        roomId: room.id,
-        groupId,
-        admin_user_id: linkAsAdminParticipant ? user?.id : null
-      })
-
-      // Handle admin participant logic
-      if (linkAsAdminParticipant) {
-        console.log('Admin participant created:', createdParticipant)
-        // TODO: Redirect to participant view
-      }
+      // const createdParticipant = await createParticipantMutation.mutateAsync({
+      //   name: newParticipantName.trim(),
+      //   roomId: room.id,
+      //   groupId,
+      //   admin_user_id: linkAsAdminParticipant ? user?.id : null
+      // })
 
       setNewParticipantName('')
       setSelectedGroupId('none')

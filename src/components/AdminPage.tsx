@@ -37,7 +37,6 @@ export default function AdminPage() {
   }
 
   const handleRoomPress = (roomId: number) => {
-    console.log('Room pressed:', roomId)
     navigate(`/admin/room/${roomId}`)
   }
 
@@ -61,20 +60,9 @@ export default function AdminPage() {
       console.error("Error creating room:", error)
     }
   }
-
-  // Debug logging
-  console.log('AdminPage render:', {
-    authLoading,
-    adminRoomsLoading,
-    user: !!user,
-    adminRooms: adminRooms?.length || 0,
-    showEmptyState: !adminRooms || adminRooms.length === 0
-  })
-
   // Early return with loading spinner if adminRooms is undefined AND user is logged in
   // If no user, we'll show the "not logged in" empty state instead
   if (adminRooms === undefined && user) {
-    console.log('AdminPage: Early return - adminRooms undefined but user logged in')
     return (
       <LoadingView />
     )
@@ -82,7 +70,6 @@ export default function AdminPage() {
 
   // Show loading state while fetching data or auth is loading
   if (authLoading || adminRoomsLoading) {
-    console.log('AdminPage: Showing loading spinner')
     return (
       <LoadingView />
     )

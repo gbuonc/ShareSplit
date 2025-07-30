@@ -23,7 +23,6 @@ export function PreferencesProvider({ children }: PreferencesProviderProps) {
   // Initialize language from preferences
   useEffect(() => {
     if (!loading && preferences?.language) {
-      console.log('Setting language from preferences:', preferences.language)
       i18n.changeLanguage(preferences.language)
     }
   }, [preferences?.language, loading, i18n])

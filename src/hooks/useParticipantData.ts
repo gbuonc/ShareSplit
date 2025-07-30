@@ -3,9 +3,7 @@ import { supabase } from '@/lib/supabase'
 
 // Debug function to check available functions
 async function debugAvailableFunctions() {
-  try {
-    console.log('🔍 [DEBUG] Checking available functions...')
-    
+  try {    
     // Test each function to see if it exists
     const functions = [
       'get_participant_data',
@@ -17,7 +15,6 @@ async function debugAvailableFunctions() {
     for (const funcName of functions) {
       try {
         const { error } = await supabase.rpc(funcName, { token_input: '00000000-0000-0000-0000-000000000000' })
-        console.log(`✅ [DEBUG] Function ${funcName} exists (error expected for invalid token):`, error?.message || 'No error')
       } catch (err) {
         console.log(`❌ [DEBUG] Function ${funcName} error:`, err)
       }
@@ -214,26 +211,16 @@ export function useGroupBalanceData(accessToken: string | undefined) {
       if (!accessToken) {
         throw new Error('Access token is required')
       }
-
-      console.log('🔍 [DEBUG] Calling get_group_balance with token:', accessToken.substring(0, 8) + '...')
       
       try {
         const { data, error } = await supabase.rpc('get_group_balance', {
           token_input: accessToken
         })
-
-        console.log('🔍 [DEBUG] get_group_balance response:', { 
-          hasData: !!data, 
-          dataLength: data?.length, 
-          error: error?.message || null 
-        })
-
         if (error) {
           console.error('❌ [DEBUG] get_group_balance error:', error)
           throw error
         }
-        
-        console.log('✅ [DEBUG] get_group_balance success, returning:', data)
+
         return data || []
       } catch (err) {
         console.error('💥 [DEBUG] get_group_balance exception:', err)
@@ -250,18 +237,10 @@ export function useEntityExpensesWithSplitTypes(accessToken: string | undefined)
     queryKey: ['entityExpensesWithSplitTypes', accessToken],
     queryFn: async () => {
       if (!accessToken) throw new Error('No access token')
-
-      console.log('🔍 [DEBUG] Calling get_entity_expenses with token:', accessToken.substring(0, 8) + '...')
       
       try {
         const { data, error } = await supabase.rpc('get_entity_expenses', {
           token_input: accessToken,
-        })
-
-        console.log('🔍 [DEBUG] get_entity_expenses response:', { 
-          hasData: !!data, 
-          dataLength: data?.length, 
-          error: error?.message || null 
         })
 
         if (error) {
@@ -289,7 +268,6 @@ export function useEntityExpensesWithSplitTypes(accessToken: string | undefined)
           member_count: item.member_count || 0,
         })) as EntityExpenseWithSplitTypes[] || []
 
-        console.log('✅ [DEBUG] get_entity_expenses success, returning:', result)
         return result
       } catch (err) {
         console.error('💥 [DEBUG] get_entity_expenses exception:', err)
@@ -341,26 +319,17 @@ export function useUnifiedParticipantData(accessToken: string | undefined) {
       if (!accessToken) {
         throw new Error('Access token is required')
       }
-
-      console.log('🔍 [DEBUG] Calling get_participant_data with token:', accessToken.substring(0, 8) + '...')
       
       try {
         const { data, error } = await supabase.rpc('get_participant_data', {
           token_input: accessToken
         })
 
-        console.log('🔍 [DEBUG] get_participant_data response:', { 
-          hasData: !!data, 
-          dataLength: data?.length, 
-          error: error?.message || null 
-        })
-
         if (error) {
           console.error('❌ [DEBUG] get_participant_data error:', error)
           throw error
         }
-        
-        console.log('✅ [DEBUG] get_participant_data success, returning:', data && data.length > 0 ? data[0] : null)
+
         return data && data.length > 0 ? data[0] : null
       } catch (err) {
         console.error('💥 [DEBUG] get_participant_data exception:', err)

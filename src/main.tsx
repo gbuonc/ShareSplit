@@ -21,7 +21,6 @@ const initializeStorage = async () => {
   try {
     // Clean up expired cache entries on app startup
     await clearExpiredCache()
-    console.log('IndexedDB cache cleanup completed')
   } catch (error) {
     console.error('IndexedDB initialization error:', error)
   }
@@ -52,8 +51,6 @@ if (
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').then(
       () => {
-        console.log('Minimal PWA service worker registered')
-
         // Listen for messages from service worker
         navigator.serviceWorker.addEventListener('message', (event) => {
           if (event.data && event.data.type === 'resume') {

@@ -950,13 +950,7 @@ describe('Mock Data Analysis - Split Type Calculations', () => {
       
       // Verify total balance equals zero (allowing for small rounding errors)
       expect(totalBalance).toBeCloseTo(0, 2)
-      
-      // Log the breakdown for verification
-      console.log('Balance breakdown:')
-      actualBalances.forEach(result => {
-        console.log(`${result.name}: ${result.balance.toFixed(3)}€`)
-      })
-      console.log(`Total balance: ${totalBalance.toFixed(3)}€`)
+
     })
   })
 }) 
