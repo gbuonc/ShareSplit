@@ -11,7 +11,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   // Check if this is an iOS PWA
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream
-  const isPWA = window.navigator.standalone
+  const isPWA = self.navigator.standalone
 
   if (isIOS && isPWA) {
     // Dispatch resume event when the app comes back from background

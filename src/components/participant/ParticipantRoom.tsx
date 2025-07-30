@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useParticipant } from "@/contexts/ParticipantContext";
 import {
   useParticipantExpenses,
-  useUnifiedParticipantData,
+  useParticipantData,
 } from "@/hooks/useParticipantData";
 import { useAddExpense, useUpdateExpense } from "@/hooks/useMutations";
 import { useRealtimeSync } from "@/hooks/useRealtimeSync";
@@ -41,7 +41,7 @@ export default function ParticipantRoom() {
   const { t } = useTranslation();
 
   // Unified data hook
-  const unifiedQuery = useUnifiedParticipantData(accessToken ?? undefined);
+  const unifiedQuery = useParticipantData(accessToken ?? undefined);
 
   // Expenses hook (still needed for the expenses list)
   const expensesQuery = useParticipantExpenses(roomId ?? undefined);

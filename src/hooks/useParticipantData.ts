@@ -7,8 +7,6 @@ async function debugAvailableFunctions() {
     // Test each function to see if it exists
     const functions = [
       'get_participant_data',
-      'get_entity_expenses', 
-      'get_group_balance',
       'validate_participant'
     ]
     
@@ -40,35 +38,6 @@ interface Expense {
   paid_by_participant_id: number
   split_type?: string
   participants: { name: string }
-}
-
-export interface GroupBalanceData {
-  room_id: number
-  room_name: string
-  participant_id: number
-  participant_name: string
-  participant_group_id: number | null
-  group_name: string | null
-  total_expenses: number
-  total_entities: number
-  total_participants: number
-  expenses_by_groups: number
-  expenses_by_participants: number
-  fair_share_by_groups: number
-  fair_share_by_participants: number
-}
-
-
-export interface EntityExpenseWithSplitTypes {
-  entity_id: string
-  entity_name: string
-  entity_type: 'group' | 'individual'
-  spent_by_groups: number
-  spent_by_participants: number
-  total_spent_by_groups: number
-  total_spent_by_participants: number
-  member_names: string[]
-  member_count: number
 }
 
 interface TokenValidationData {
@@ -204,86 +173,6 @@ export function useParticipantExpenses(roomId: number | undefined) {
   })
 }
 
-export function useGroupBalanceData(accessToken: string | undefined) {
-  return useQuery({
-    queryKey: ['group-balance-data', accessToken],
-    queryFn: async (): Promise<GroupBalanceData[]> => {
-      if (!accessToken) {
-        throw new Error('Access token is required')
-      }
-      
-      try {
-        const { data, error } = await supabase.rpc('get_group_balance', {
-          token_input: accessToken
-        })
-        if (error) {
-          console.error('❌ [DEBUG] get_group_balance error:', error)
-          throw error
-        }
-
-        return data || []
-      } catch (err) {
-        console.error('💥 [DEBUG] get_group_balance exception:', err)
-        throw err
-      }
-    },
-    enabled: !!accessToken,
-    staleTime: 1000 * 30, // 30 seconds
-  })
-}
-
-export function useEntityExpensesWithSplitTypes(accessToken: string | undefined) {
-  return useQuery({
-    queryKey: ['entityExpensesWithSplitTypes', accessToken],
-    queryFn: async () => {
-      if (!accessToken) throw new Error('No access token')
-      
-      try {
-        const { data, error } = await supabase.rpc('get_entity_expenses', {
-          token_input: accessToken,
-        })
-
-        if (error) {
-          console.error('❌ [DEBUG] get_entity_expenses error:', error)
-          throw error
-        }
-
-        const result = data?.map((item: {
-          entity_id: string;
-          entity_name: string;
-          entity_type: 'group' | 'individual';
-          total_spent_by_groups: number;
-          total_spent_by_participants: number;
-          member_names: string[];
-          member_count: number;
-        }) => ({
-          entity_id: item.entity_id,
-          entity_name: item.entity_name,
-          entity_type: item.entity_type,
-          spent_by_groups: item.total_spent_by_groups || 0,
-          spent_by_participants: item.total_spent_by_participants || 0,
-          total_spent_by_groups: item.total_spent_by_groups || 0,
-          total_spent_by_participants: item.total_spent_by_participants || 0,
-          member_names: item.member_names || [],
-          member_count: item.member_count || 0,
-        })) as EntityExpenseWithSplitTypes[] || []
-
-        return result
-      } catch (err) {
-        console.error('💥 [DEBUG] get_entity_expenses exception:', err)
-        throw err
-      }
-    },
-    enabled: !!accessToken,
-    staleTime: 1000 * 30, // 30 seconds (longer since we have real-time updates)
-    refetchOnWindowFocus: true, // Refetch when user switches back to tab
-    refetchOnMount: true, // Refetch on component mount
-    refetchOnReconnect: true, // Refetch on reconnect
-    // Removed polling - using WebSocket real-time sync instead
-    notifyOnChangeProps: ['data', 'error'], // Only re-render when data or error changes
-  })
-}
-
 // NEW UNIFIED HOOK - Add this at the end of the file
 export interface UnifiedParticipantData {
   participant_id: number
@@ -312,7 +201,7 @@ export interface UnifiedParticipantData {
   }>
 }
 
-export function useUnifiedParticipantData(accessToken: string | undefined) {
+export function useParticipantData(accessToken: string | undefined) {
   return useQuery({
     queryKey: ['unified-participant-data', accessToken],
     queryFn: async (): Promise<UnifiedParticipantData | null> => {

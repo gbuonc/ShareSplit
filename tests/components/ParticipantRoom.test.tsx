@@ -66,7 +66,7 @@ const mockEntityExpenses = [
 ]
 
 // Mock hooks
-const mockUseUnifiedParticipantData = vi.fn()
+const mockuseParticipantData = vi.fn()
 const mockUseParticipantExpenses = vi.fn()
 const mockUseRealtimeSync = vi.fn()
 const mockUseAddExpense = vi.fn()
@@ -74,7 +74,7 @@ const mockUseUpdateExpense = vi.fn()
 const mockUseCollapsibleState = vi.fn()
 
 vi.mock('@/hooks/useParticipantData', () => ({
-  useUnifiedParticipantData: () => mockUseUnifiedParticipantData(),
+  useParticipantData: () => mockuseParticipantData(),
   useParticipantExpenses: () => mockUseParticipantExpenses()
 }))
 
@@ -146,7 +146,7 @@ describe('ParticipantRoom Component', () => {
     vi.clearAllMocks()
     
     // Default mock implementations
-    mockUseUnifiedParticipantData.mockReturnValue({
+    mockuseParticipantData.mockReturnValue({
       data: {
         participant_id: mockParticipantId,
         participant_name: 'Test Participant',
@@ -197,14 +197,14 @@ describe('ParticipantRoom Component', () => {
 
   describe('Calculation Logic Tests', () => {
     it('should calculate fair share by groups correctly', () => {
-      const { data } = mockUseUnifiedParticipantData()
+      const { data } = mockuseParticipantData()
       const fairShareByGroups = Number(data.fair_share_by_groups)
       
       expect(fairShareByGroups).toBe(33.33)
     })
 
     it('should calculate fair share by participants for groups correctly', () => {
-      const { data } = mockUseUnifiedParticipantData()
+      const { data } = mockuseParticipantData()
       const groupEntity = data.entities.find(e => e.entity_type === 'group')
       
       if (groupEntity) {
@@ -214,7 +214,7 @@ describe('ParticipantRoom Component', () => {
     })
 
     it('should calculate total fair share for groups correctly', () => {
-      const { data } = mockUseUnifiedParticipantData()
+      const { data } = mockuseParticipantData()
       const groupEntity = data.entities.find(e => e.entity_type === 'group')
       
       if (groupEntity) {
@@ -227,7 +227,7 @@ describe('ParticipantRoom Component', () => {
     })
 
     it('should calculate total spent correctly', () => {
-      const { data } = mockUseUnifiedParticipantData()
+      const { data } = mockuseParticipantData()
       const groupEntity = data.entities.find(e => e.entity_type === 'group')
       
       if (groupEntity) {
@@ -237,7 +237,7 @@ describe('ParticipantRoom Component', () => {
     })
 
     it('should calculate balance correctly for positive balance', () => {
-      const { data } = mockUseUnifiedParticipantData()
+      const { data } = mockuseParticipantData()
       const groupEntity = data.entities.find(e => e.entity_type === 'group')
       
       if (groupEntity) {
@@ -253,7 +253,7 @@ describe('ParticipantRoom Component', () => {
     })
 
     it('should calculate balance correctly for negative balance', () => {
-      const { data } = mockUseUnifiedParticipantData()
+      const { data } = mockuseParticipantData()
       const individualEntity = data.entities.find(e => e.entity_type === 'individual')
       
       if (individualEntity) {
@@ -271,31 +271,31 @@ describe('ParticipantRoom Component', () => {
 
   describe('Rendering Tests', () => {
     it('should handle loading state correctly', () => {
-      mockUseUnifiedParticipantData.mockReturnValue({
+      mockuseParticipantData.mockReturnValue({
         data: null,
         isLoading: true,
         error: null
       })
 
       // Test that the hook returns loading state
-      const { isLoading } = mockUseUnifiedParticipantData()
+      const { isLoading } = mockuseParticipantData()
       expect(isLoading).toBe(true)
     })
 
     it('should handle error state correctly', () => {
-      mockUseUnifiedParticipantData.mockReturnValue({
+      mockuseParticipantData.mockReturnValue({
         data: null,
         isLoading: false,
         error: 'Failed to load data'
       })
 
       // Test that the hook returns error state
-      const { error } = mockUseUnifiedParticipantData()
+      const { error } = mockuseParticipantData()
       expect(error).toBe('Failed to load data')
     })
 
     it('should provide entity data when loaded', () => {
-      const { data } = mockUseUnifiedParticipantData()
+      const { data } = mockuseParticipantData()
       
       expect(data.entities).toHaveLength(2)
       expect(data.entities[0].entity_name).toBe('Stanzione')
@@ -303,7 +303,7 @@ describe('ParticipantRoom Component', () => {
     })
 
     it('should provide correct balance calculations', () => {
-      const { data } = mockUseUnifiedParticipantData()
+      const { data } = mockuseParticipantData()
       const groupEntity = data.entities.find(e => e.entity_type === 'group')
       
       if (groupEntity) {
@@ -318,7 +318,7 @@ describe('ParticipantRoom Component', () => {
     })
 
     it('should provide member information for groups', () => {
-      const { data } = mockUseUnifiedParticipantData()
+      const { data } = mockuseParticipantData()
       const groupEntity = data.entities.find(e => e.entity_type === 'group')
       
       if (groupEntity) {
@@ -329,7 +329,7 @@ describe('ParticipantRoom Component', () => {
     })
 
     it('should provide correct member count for individuals', () => {
-      const { data } = mockUseUnifiedParticipantData()
+      const { data } = mockuseParticipantData()
       const individualEntity = data.entities.find(e => e.entity_type === 'individual')
       
       if (individualEntity) {
@@ -340,9 +340,9 @@ describe('ParticipantRoom Component', () => {
 
   describe('Edge Cases', () => {
     it('should handle null/undefined values gracefully', () => {
-      mockUseUnifiedParticipantData.mockReturnValue({
+      mockuseParticipantData.mockReturnValue({
         data: {
-          ...mockUseUnifiedParticipantData().data,
+          ...mockuseParticipantData().data,
           fair_share_by_groups: null,
           fair_share_by_participants: undefined,
           entities: [
@@ -357,7 +357,7 @@ describe('ParticipantRoom Component', () => {
         error: null
       })
 
-      const { data } = mockUseUnifiedParticipantData()
+      const { data } = mockuseParticipantData()
       
       // Should handle null values gracefully
       expect(data.entities).toHaveLength(1)
@@ -365,23 +365,23 @@ describe('ParticipantRoom Component', () => {
     })
 
     it('should handle empty entity list', () => {
-      mockUseUnifiedParticipantData.mockReturnValue({
+      mockuseParticipantData.mockReturnValue({
         data: {
-          ...mockUseUnifiedParticipantData().data,
+          ...mockuseParticipantData().data,
           entities: []
         },
         isLoading: false,
         error: null
       })
 
-      const { data } = mockUseUnifiedParticipantData()
+      const { data } = mockuseParticipantData()
       expect(data.entities).toHaveLength(0)
     })
 
     it('should handle zero amounts correctly', () => {
-      mockUseUnifiedParticipantData.mockReturnValue({
+      mockuseParticipantData.mockReturnValue({
         data: {
-          ...mockUseUnifiedParticipantData().data,
+          ...mockuseParticipantData().data,
           fair_share_by_groups: 0,
           fair_share_by_participants: 0,
           entities: [
@@ -396,7 +396,7 @@ describe('ParticipantRoom Component', () => {
         error: null
       })
 
-      const { data } = mockUseUnifiedParticipantData()
+      const { data } = mockuseParticipantData()
       
       // Should handle zero values correctly
       expect(data.fair_share_by_groups).toBe(0)
@@ -408,7 +408,7 @@ describe('ParticipantRoom Component', () => {
 
   describe('Data Validation', () => {
     it('should validate entity data structure', () => {
-      const { data } = mockUseUnifiedParticipantData()
+      const { data } = mockuseParticipantData()
       
       data.entities.forEach(entity => {
         expect(entity).toHaveProperty('entity_id')
@@ -421,7 +421,7 @@ describe('ParticipantRoom Component', () => {
     })
 
     it('should validate unified data structure', () => {
-      const { data } = mockUseUnifiedParticipantData()
+      const { data } = mockuseParticipantData()
       
       expect(data).toHaveProperty('fair_share_by_groups')
       expect(data).toHaveProperty('fair_share_by_participants')
@@ -430,7 +430,7 @@ describe('ParticipantRoom Component', () => {
     })
 
     it('should ensure member counts are positive', () => {
-      const { data } = mockUseUnifiedParticipantData()
+      const { data } = mockuseParticipantData()
       
       data.entities.forEach(entity => {
         expect(entity.member_count).toBeGreaterThan(0)
@@ -438,7 +438,7 @@ describe('ParticipantRoom Component', () => {
     })
 
     it('should ensure individual entities have member_count of 1', () => {
-      const { data } = mockUseUnifiedParticipantData()
+      const { data } = mockuseParticipantData()
       
       const individualEntities = data.entities.filter(e => e.entity_type === 'individual')
       individualEntities.forEach(entity => {
