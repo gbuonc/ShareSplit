@@ -123,7 +123,18 @@ export default function AppLayout() {
       <Drawer open={drawerOpen} onOpenChange={handleDrawerClose}>
         <DrawerContent className="">
           <DrawerHeader className="relative">
-            <DrawerTitle className="text-foreground">{t('pwa.install.title')}</DrawerTitle>
+            <DrawerTitle className="text-foreground">
+            <div className="text-center">
+              <div className="flex justify-center mb-6">
+                <img 
+                  src="/sharesplit.png" 
+                  alt="ShareSplit" 
+                  className="h-10 w-auto object-contain"
+                />
+              </div>
+            </div>
+              {t('pwa.install.title')}
+              </DrawerTitle>
             <DrawerDescription>
               {t(`pwa.install.description.${isIOS ? 'ios' : 'other'}`)}
             </DrawerDescription>

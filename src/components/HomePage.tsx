@@ -312,56 +312,76 @@ export default function HomePage() {
         <LoadingView />
       ) : validatedParticipant ? (
         // Welcome Card for validated participant
-        <Card>
-          <h3 className="text-xl font-bold">
-              {t('welcome.title', { name: validatedParticipant.name })}
-            </h3>
-            <p className="font-semibold text-muted-foreground mb-4">
-              {t('welcome.aboutToJoin', { roomName: validatedParticipant.roomName })}
-            </p>
-            <div className="text-sm text-muted-foreground mb-6 text-left">
-              <p className="mb-2">{t('welcome.features.title')}</p>
-              <ul className="list-disc list-inside space-y-1">
-                <li>{t('welcome.features.addExpenses')}</li>
-                <li>{t('welcome.features.seeSpending')}</li>
-                <li>{t('welcome.features.trackBalances')}</li>
-                <li>{t('welcome.features.realTime')}</li>
-              </ul>
+        <>
+          {/* Logo for validated participant view */}
+          <div className="text-center pt-4">
+            <div className="flex justify-center mb-6">
+              <img 
+                src="/sharesplit.png" 
+                alt="ShareSplit" 
+                className="h-12 w-auto object-contain"
+              />
             </div>
-            <Button
-              className="w-full"
-              onClick={handleEnterRoom}
-              disabled={isEntering}
-            >
-              {isEntering ? (
-                <>
-                  <SwirlingEffectSpinner className="h-8 w-8 mr-2" />
-                  {t('common.entering')}
-                </>
-              ) : (
-                <>
-                  {t('common.enterRoom')}
-                  
-                </>
-              )}
-            </Button>
-            {validationError && (
-              <p className="text-sm text-destructive text-center mt-3">
-                {validationError}
+          </div>
+          <Card>
+            <h3 className="text-xl font-bold">
+                {t('welcome.title', { name: validatedParticipant.name })}
+              </h3>
+              <p className="font-semibold text-muted-foreground mb-4">
+                {t('welcome.aboutToJoin', { roomName: validatedParticipant.roomName })}
               </p>
-            )}
-        </Card>
+              <div className="text-sm text-muted-foreground mb-6 text-left">
+                <p className="mb-2">{t('welcome.features.title')}</p>
+                <ul className="list-disc list-inside space-y-1">
+                  <li>{t('welcome.features.addExpenses')}</li>
+                  <li>{t('welcome.features.seeSpending')}</li>
+                  <li>{t('welcome.features.trackBalances')}</li>
+                  <li>{t('welcome.features.realTime')}</li>
+                </ul>
+              </div>
+              <Button
+                className="w-full"
+                onClick={handleEnterRoom}
+                disabled={isEntering}
+              >
+                {isEntering ? (
+                  <>
+                    <SwirlingEffectSpinner className="h-8 w-8 mr-2" />
+                    {t('common.entering')}
+                  </>
+                ) : (
+                  <>
+                    {t('common.enterRoom')}
+                    
+                  </>
+                )}
+              </Button>
+              {validationError && (
+                <p className="text-sm text-destructive text-center mt-3">
+                  {validationError}
+                </p>
+              )}
+          </Card>
+        </>
       ) : isValidating ? (
         // Loading state while validating
         <LoadingView />
       ) : (
         <>
-          {/* 1. Prominent Logo and Empty State (only if no rooms at all) */}
+          {/* Logo for all other views */}
+          <div className="text-center pt-4">
+            <div className="flex justify-center mb-6">
+              <img 
+                src="/sharesplit.png" 
+                alt="ShareSplit" 
+                className="h-12 w-auto object-contain"
+              />
+            </div>
+          </div>
+
+          {/* 1. Prominent Empty State (only if no rooms at all) */}
           {accessedRooms.length === 0 && (!user || !adminParticipantRooms || adminParticipantRooms.length === 0) && !authLoading && !participantLoading && (
-            <div className="text-center pt-4">
-              <div className="w-16 h-16 bg-accent rounded-full flex items-center justify-center mx-auto mb-4">
-                ShareSplit
-              </div>
+            <div className="text-center">
               <h3 className="text-lg font-semibold text-foreground mb-2">
                 {t('newPages.home.title')}
               </h3>

@@ -52,12 +52,13 @@ export default function AdminLogin({ onSuccess }: AdminLoginProps) {
 
   return (
     <Card className="relative">
-        <CardHeader className="text-center pt-8">
-          {/* Circular Logo Placeholder */}
-          <div className="w-20 h-20 rounded-full bg-primary flex items-center justify-center absolute left-1/2 -translate-x-1/2 -top-10 margin-y-12">
-            <span className="text-primary-foreground font-bold text-2xl">S</span>
-          </div>
-          <CardTitle className="text-2xl">
+        <CardHeader className="text-center pt-4">          
+          <CardTitle className="text-2xl items-center align-center">
+              <img 
+                  src="/sharesplit.png" 
+                  alt="ShareSplit" 
+                  className="h-10 w-auto object-contain mx-auto mb-4"
+                />
             {t(isSignUp ? 'auth.signUp' : 'auth.signIn')}
           </CardTitle>
           <CardDescription>
