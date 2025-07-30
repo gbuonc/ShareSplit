@@ -537,13 +537,13 @@ export default function ParticipantRoom() {
           ) : (
             <div className="divide-y divide-border/40">
               {expenses.map((expense) => (
-                <div key={expense.id} className="px-4 py-3">
+                <div key={expense.id} className="px-4 py-2">
                   <div className="flex items-center justify-between">
                     <div className="flex-1">
                       <div className="flex items-center space-x-2">
-                        <div>
+                        <div className="flex flex-col">
                           <div className="text-xs text-muted-foreground">
-                            {new Date(expense.created_at).toLocaleDateString()}
+                          <span className="font-semibold">{new Date(expense.created_at).toLocaleDateString()}</span> - {expense.participants?.name}
                           </div>
                           <h3 className="text-sm font-medium text-foreground flex gap-x-2">
                             {expense.description}
@@ -554,9 +554,6 @@ export default function ParticipantRoom() {
                             }
                           </h3>
                         </div>
-                      </div>
-                      <div className="flex align-center text-xs text-muted-foreground  gap-x-2">
-                        <div className="py-1">{expense.participants?.name}</div>
                       </div>
                     </div>
                     <div className="flex items-center space-x-2">
