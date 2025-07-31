@@ -722,6 +722,7 @@ export default function ParticipantRoom() {
                   id="amount"
                   type="number"
                   step="0.01"
+                  inputMode="decimal"
                   min="0"
                   value={newAmount}
                   onChange={(e) => setNewAmount(e.target.value)}
