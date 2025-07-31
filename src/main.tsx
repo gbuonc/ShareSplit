@@ -2,7 +2,6 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import './index.css'
-import './splash-screen.css'
 import App from './App.tsx'
 import { clearExpiredCache } from '@/lib/storage'
 import '@/i18n/config' // Import i18n configuration
@@ -27,37 +26,13 @@ const initializeStorage = async () => {
   }
 }
 
-// Create and show splash screen
-// const createSplashScreen = () => {
-//   const splash = document.createElement('div')
-//   splash.className = 'splash-screen'
-//   splash.innerHTML = `
-//     <img src="/icons/web/icon-192.png" alt="ShareSplit" class="splash-icon" />
-//   `
-//   document.body.appendChild(splash)
-//   return splash
-// }
-
-// Hide splash screen
-// const hideSplashScreen = (splash: HTMLElement) => {
-//   splash.classList.add('fade-out')
-//   setTimeout(() => {
-//     splash.classList.add('hidden')
-//     splash.remove()
-//   }, 300)
-// }
-
 // Initialize storage and render app
 const initializeApp = async () => {
-  // Show splash screen
-  // const splash = createSplashScreen()
   
   try {
     // Initialize storage
     await initializeStorage()
     
-    // Small delay to show splash screen
-    await new Promise(resolve => setTimeout(resolve, 1000))
     
     // Render app
     createRoot(document.getElementById('root')!).render(
@@ -67,12 +42,9 @@ const initializeApp = async () => {
         </QueryClientProvider>
       </StrictMode>,
     )
-    
-    // Hide splash screen after app is rendered
-    // setTimeout(() => hideSplashScreen(splash), 500)
+
   } catch (error) {
     console.error('App initialization error:', error)
-    // hideSplashScreen(splash)
   }
 }
 
