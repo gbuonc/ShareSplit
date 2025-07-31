@@ -11,14 +11,11 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 
-import { 
-  ArrowRight, 
-  Users, 
-  Banknote, 
-} from 'lucide-react'
+
 import { Card, CardTitle } from './ui/card'
 import LoadingView from './ui/loading-view'
 import SwirlingEffectSpinner from './ui/spinner'
+import MyRooms from './MyRooms'
 
 
 interface ParticipantWithRoom {
@@ -58,60 +55,10 @@ export default function HomePage() {
     return Boolean(participantLoading || authLoading || (user && adminParticipantRoomsLoading))
   }, [participantLoading, authLoading, user, adminParticipantRoomsLoading])
 
-  // Create unified room list
-  const unifiedRooms = useMemo(() => {
-    const rooms: Array<{
-      id: number
-      name: string
-      participantId: number
-      participantName: string
-      accessToken: string
-      participantCount?: number
-      totalExpenses?: number
-      isAdminParticipant: boolean
-    }> = []
-
-    // Add admin participant rooms (with rich data)
-    if (user && adminParticipantRooms) {
-      adminParticipantRooms.forEach(room => {
-        if (room.participant_id && room.access_token && room.participant_name) {
-          rooms.push({
-            id: room.id,
-            name: room.name,
-            participantId: room.participant_id,
-            participantName: room.participant_name,
-            accessToken: room.access_token,
-            participantCount: room.participant_count,
-            totalExpenses: room.total_expenses,
-            isAdminParticipant: true
-          })
-        }
-      })
-    }
-
-    // Add accessed rooms (filter out duplicates)
-    if (accessedRooms) {
-      accessedRooms.forEach(room => {
-        // Check if this room is already in the list (from admin participant rooms)
-        const isDuplicate = rooms.some(existingRoom => existingRoom.id === room.roomId)
-        if (!isDuplicate) {
-          rooms.push({
-            id: room.roomId,
-            name: room.roomName,
-            participantId: room.participantId,
-            participantName: room.participantName,
-            accessToken: room.accessToken,
-            isAdminParticipant: false
-          })
-        }
-      })
-    }
-
-    return rooms
-  }, [user, adminParticipantRooms, accessedRooms])
-
-  // Debug logging
-  const hasRooms = unifiedRooms.length > 0
+  // Check if user has any rooms (for empty state logic)
+  const hasRooms = useMemo(() => {
+    return accessedRooms.length > 0 || (user && adminParticipantRooms && adminParticipantRooms.length > 0)
+  }, [accessedRooms.length, user, adminParticipantRooms])
   
 
   
@@ -380,7 +327,7 @@ export default function HomePage() {
           </div>
 
           {/* 1. Prominent Empty State (only if no rooms at all) */}
-          {accessedRooms.length === 0 && (!user || !adminParticipantRooms || adminParticipantRooms.length === 0) && !authLoading && !participantLoading && (
+          {!hasRooms && !authLoading && !participantLoading && (
             <div className="text-center">
               <h3 className="text-lg font-semibold text-foreground mb-2">
                 {t('newPages.home.title')}
@@ -433,63 +380,11 @@ export default function HomePage() {
               </form>
           </Card>
 
-          {/* 3. Unified Room List */}
-          {unifiedRooms.length > 0 && (
-            <div className="space-y-4">
-              <div className="flex items-center gap-2">
-                <Users className="h-5 w-5 text-muted-foreground" />
-                <h2 className="text-lg font-semibold text-foreground">
-                  {t('home.myRooms')}
-                </h2>
-              </div>
-              <div className="space-y-3">
-                {unifiedRooms.map((room) => (
-                  <div 
-                    key={`room-${room.id}`} 
-                    className="bg-card rounded-2xl border border-border/50 shadow-sm hover:bg-card/70 transition-colors cursor-pointer overflow-hidden"
-                    onClick={async () => {
-                      await setParticipant(
-                        room.participantId,
-                        room.id,
-                        room.participantName,
-                        room.accessToken,
-                        room.name
-                      )
-                      navigate('/room')
-                    }}
-                  >
-                    <div className="p-4">
-                      <div className="flex items-center justify-between">
-                        <div className="flex-1">
-                          <div className="font-semibold text-foreground mb-1">
-                            {room.name}
-                          </div>
-                          <div className="text-sm text-muted-foreground flex items-center gap-4">
-                            {room.participantCount && (
-                              <span className="flex items-center gap-1">
-                                <Users className="h4 w-4" />
-                                {room.participantCount}
-                              </span>
-                            )}
-                            {room.totalExpenses !== undefined && (
-                              <span className="flex items-center gap-1">
-                                <Banknote className="h-4 w-4" />
-                                {room.totalExpenses.toFixed(2)}
-                              </span>
-                            )}
-                          </div>
-                        </div>
-                        <ArrowRight className="h-4 w-4 text-muted-foreground" />
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
+          {/* 3. My Rooms Component */}
+          <MyRooms />
 
           {/* 4. Get Started Button (only if no rooms at all) */}
-          {accessedRooms.length === 0 && (!user || !adminParticipantRooms || adminParticipantRooms.length === 0) && (
+          {!hasRooms && (
             <>
             <div className="relative my-10">
               <div className="absolute inset-0 flex items-center">

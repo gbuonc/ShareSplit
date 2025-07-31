@@ -39,7 +39,7 @@ const SwirlingEffectSpinner = ({ className = "h-20 w-20" }: { className?: string
         xmlns="http://www.w3.org/2000/svg"
       >
         <circle
-          className="spin2 stroke-primary"
+          className="spin2 stroke-secondary"
           cx="400"
           cy="400"
           fill="none"
