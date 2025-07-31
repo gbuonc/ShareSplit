@@ -144,13 +144,16 @@ export default function RoomDetail() {
     if (!newParticipantName.trim()) return;
 
     try {
+      // Determine group ID
+      const groupId = selectedGroupId === 'none' ? null : parseInt(selectedGroupId);
+
       // Create the participant
-      // const createdParticipant = await createParticipantMutation.mutateAsync({
-      //   name: newParticipantName.trim(),
-      //   roomId: room.id,
-      //   groupId,
-      //   admin_user_id: linkAsAdminParticipant ? user?.id : null
-      // })
+      await createParticipantMutation.mutateAsync({
+        name: newParticipantName.trim(),
+        roomId: room.id,
+        groupId,
+        admin_user_id: linkAsAdminParticipant ? user?.id : null
+      });
 
       setNewParticipantName("");
       setSelectedGroupId("none");
@@ -1034,9 +1037,14 @@ export default function RoomDetail() {
                       disabled={createParticipantMutation.isPending}
                       className="flex-1 h-12"
                     >
-                      {createParticipantMutation.isPending
-                        ? t("admin.roomDetail.participant.adding")
-                        : t("admin.roomDetail.actions.addParticipant")}
+                      {createParticipantMutation.isPending ? (
+                        <>
+                          <SwirlingEffectSpinner className="h-5 w-5 mr-2" />
+                          {t("admin.roomDetail.participant.adding")}
+                        </>
+                      ) : (
+                        t("admin.roomDetail.actions.addParticipant")
+                      )}
                     </Button>
                   </div>
                 </form>
