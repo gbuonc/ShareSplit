@@ -293,7 +293,7 @@
       "share": {
         "title": "Unisciti a ShareSplit",
         "text": "Accedi a {{room}}",
-        "message": "Ciao, {{participant_name}}! {{admin_nam }} ti ha invitato ad unirti a ShareSplit nella stanza '{{room_name}}' per condividere le tue spese e quelle degli altri ospiti. Copia il tuo codice di invito personale {{invite_code}} e inseriscilo su {{app_url}} oppure clicca su questo link per accedere direttamente: {{room_url}} . Ci vediamo dentro!"
+        "message": "Ciao, {{participant_name}}! {{admin_nam }} ti ha invitato su ShareSplit nella stanza '{{room_name}}' per condividere le tue spese. Vai su {{app_url}} e inserisci il codice {{invite_code}} oppure accedi direttamente da qui. Ci vediamo dentro!"
       },
       "menu": {
         "title": "Opzioni della Stanza",

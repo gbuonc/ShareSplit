@@ -28,31 +28,29 @@ const initializeStorage = async () => {
 }
 
 // Create and show splash screen
-const createSplashScreen = () => {
-  const splash = document.createElement('div')
-  splash.className = 'splash-screen'
-  splash.innerHTML = `
-    <img src="/icons/web/icon-192.png" alt="ShareSplit" class="splash-icon" />
-    <div class="splash-title">ShareSplit</div>
-    <div class="splash-subtitle">Effortless shared expenses</div>
-  `
-  document.body.appendChild(splash)
-  return splash
-}
+// const createSplashScreen = () => {
+//   const splash = document.createElement('div')
+//   splash.className = 'splash-screen'
+//   splash.innerHTML = `
+//     <img src="/icons/web/icon-192.png" alt="ShareSplit" class="splash-icon" />
+//   `
+//   document.body.appendChild(splash)
+//   return splash
+// }
 
 // Hide splash screen
-const hideSplashScreen = (splash: HTMLElement) => {
-  splash.classList.add('fade-out')
-  setTimeout(() => {
-    splash.classList.add('hidden')
-    splash.remove()
-  }, 300)
-}
+// const hideSplashScreen = (splash: HTMLElement) => {
+//   splash.classList.add('fade-out')
+//   setTimeout(() => {
+//     splash.classList.add('hidden')
+//     splash.remove()
+//   }, 300)
+// }
 
 // Initialize storage and render app
 const initializeApp = async () => {
   // Show splash screen
-  const splash = createSplashScreen()
+  // const splash = createSplashScreen()
   
   try {
     // Initialize storage
@@ -71,10 +69,10 @@ const initializeApp = async () => {
     )
     
     // Hide splash screen after app is rendered
-    setTimeout(() => hideSplashScreen(splash), 500)
+    // setTimeout(() => hideSplashScreen(splash), 500)
   } catch (error) {
     console.error('App initialization error:', error)
-    hideSplashScreen(splash)
+    // hideSplashScreen(splash)
   }
 }
 
