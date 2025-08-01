@@ -63,7 +63,7 @@ export default function RoomDetail() {
   // Reset form state when modal closes
   const resetForm = () => {
     setNewParticipantName("");
-    setSelectedGroupId("none");
+    setSelectedGroupId("individual");
     setNewGroupName("");
     setLinkAsAdminParticipant(false);
   };
@@ -72,7 +72,7 @@ export default function RoomDetail() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [newParticipantName, setNewParticipantName] = useState("");
   const [newGroupName, setNewGroupName] = useState("");
-  const [selectedGroupId, setSelectedGroupId] = useState("none");
+  const [selectedGroupId, setSelectedGroupId] = useState("individual");
   const [linkAsAdminParticipant, setLinkAsAdminParticipant] = useState(false);
   const [copiedToken, setCopiedToken] = useState<string | null>(null);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
@@ -130,22 +130,16 @@ export default function RoomDetail() {
     (participant) => participant.admin_user_id === user?.id
   );
 
-  // Helper function to get selected group name
-  const getSelectedGroupName = () => {
-    if (selectedGroupId === "none") return "Individual";
-    const selectedGroup = groups.find(
-      (g) => g.id.toString() === selectedGroupId
-    );
-    return selectedGroup?.name || "Unknown Group";
-  };
+ 
+
 
   const createParticipant = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newParticipantName.trim()) return;
 
     try {
-      // Determine group ID
-      const groupId = selectedGroupId === 'none' ? null : parseInt(selectedGroupId);
+      // Determine group ID - "individual" means null (no group)
+      const groupId = selectedGroupId === 'individual' ? null : parseInt(selectedGroupId);
 
       // Create the participant
       await createParticipantMutation.mutateAsync({
@@ -156,7 +150,7 @@ export default function RoomDetail() {
       });
 
       setNewParticipantName("");
-      setSelectedGroupId("none");
+      setSelectedGroupId("individual");
       setLinkAsAdminParticipant(false);
       setDialogOpen(false);
     } catch (error) {
@@ -913,57 +907,62 @@ export default function RoomDetail() {
                       {t("admin.roomDetail.participant.groupSelect")}
                     </Label>
 
-                    {/* Currently Selected Group Indicator */}
-                    <div className="flex items-center gap-2 p-3 rounded-lg bg-muted/30 border border-border/50">
-                      <span className="text-sm font-medium text-foreground">
-                        {getSelectedGroupName()}
-                      </span>
-                    </div>
+                   
 
                     {/* Groups List with Inline Creation */}
-                    {groups.length > 0 && (
-                      <div className="space-y-2">
-                        {/* Scrollable Groups Area */}
-                        <div className="relative" ref={scrollContainerRef}>
-                          <div className="max-h-[200px] overflow-y-auto rounded-xl border border-border/30 bg-muted/10 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent hover:scrollbar-thumb-gray-400">
-                            <div className="p-2 space-y-1">
-                              {/* Existing Groups */}
-                              {groups.map((group) => (
-                                <div
-                                  key={group.id}
-                                  className={cn(
-                                    "flex items-center p-3 rounded-lg border-2 cursor-pointer transition-colors",
-                                    selectedGroupId === group.id.toString()
-                                      ? "border-primary bg-primary/5"
-                                      : "border-border hover:border-border/80"
-                                  )}
-                                  onClick={() => {
-                                    // If already selected, deselect it (go back to individual)
-                                    if (
-                                      selectedGroupId === group.id.toString()
-                                    ) {
-                                      setSelectedGroupId("none");
-                                    } else {
-                                      setSelectedGroupId(group.id.toString());
-                                    }
-                                  }}
-                                >
-                                  <span className="text-sm font-medium text-foreground">
-                                    {group.name}
-                                  </span>
-                                </div>
-                              ))}
+                    <div className="space-y-2">
+                      {/* Scrollable Groups Area */}
+                      <div className="relative" ref={scrollContainerRef}>
+                        <div className="max-h-[200px] overflow-y-auto rounded-xl border border-border/30 bg-muted/10 scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent hover:scrollbar-thumb-gray-400">
+                          <div className="p-2 space-y-1">
+                            {/* Individual Group (always available) */}
+                            <div
+                              className={cn(
+                                "flex items-center justify-between p-3 rounded-lg border-2 cursor-pointer transition-colors",
+                                selectedGroupId === "individual"
+                                  ? "border-primary bg-primary/5"
+                                  : "border-border hover:border-border/80"
+                              )}
+                              onClick={() => setSelectedGroupId("individual")}
+                            >
+                              <span className="text-sm font-medium text-foreground">
+                                Individual
+                              </span>
+                              {selectedGroupId === "individual" && (
+                                <Check className="h-4 w-4 text-secondary" />
+                              )}
                             </div>
+                            
+                            {/* Existing Groups */}
+                            {groups.map((group) => (
+                              <div
+                                key={group.id}
+                                className={cn(
+                                  "flex items-center justify-between p-3 rounded-lg border-2 cursor-pointer transition-colors",
+                                  selectedGroupId === group.id.toString()
+                                    ? "border-primary bg-primary/5"
+                                    : "border-border hover:border-border/80"
+                                )}
+                                onClick={() => setSelectedGroupId(group.id.toString())}
+                              >
+                                <span className="text-sm font-medium text-foreground">
+                                  {group.name}
+                                </span>
+                                {selectedGroupId === group.id.toString() && (
+                                  <Check className="h-4 w-4 text-secondary" />
+                                )}
+                              </div>
+                            ))}
                           </div>
-                          {/* Scroll indicator */}
-                          {groups.length > 3 && (
-                            <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-8 h-1 bg-gradient-to-r from-transparent via-gray-300 to-transparent rounded-full opacity-60"></div>
-                          )}
                         </div>
-
-                        {/* Inline Add New Group */}
+                        {/* Scroll indicator */}
+                        {(groups.length + 1) > 3 && (
+                          <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-8 h-1 bg-gradient-to-r from-transparent via-gray-300 to-transparent rounded-full opacity-60"></div>
+                        )}
                       </div>
-                    )}
+
+                      {/* Inline Add New Group */}
+                    </div>
                     <div className="flex items-center gap-2 px-4">
                       <Input
                         value={newGroupName}
