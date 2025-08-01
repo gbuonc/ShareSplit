@@ -5,7 +5,6 @@ import { useParticipant } from '@/contexts/ParticipantContext'
 import { useAuth } from '@/hooks/useAuth'
 import { useAdminParticipantRooms } from '@/hooks/useRoomData'
 import { supabase } from '@/lib/supabase'
-import { saveAccessedRooms } from '@/lib/storage'
 import { ArrowRight, Users, Banknote } from 'lucide-react'
 import LoadingView from './ui/loading-view'
 
@@ -25,13 +24,14 @@ export default function MyRooms() {
   const { t } = useTranslation()
   const navigate = useNavigate()
   const { user } = useAuth()
-  const { accessedRooms, addAccessedRoom } = useParticipant()
+  const { accessedRooms, setParticipant } = useParticipant()
   const { data: adminParticipantRooms, isLoading: adminParticipantRoomsLoading } = useAdminParticipantRooms(user?.id)
 
-  // State for room validation
+  // State for room validation - only validate once on mount
   const [validatedRooms, setValidatedRooms] = useState<ValidatedRoom[]>([])
   const [isValidating, setIsValidating] = useState(false)
   const [validationError, setValidationError] = useState<string | null>(null)
+  const [hasValidated, setHasValidated] = useState(false)
 
   // Validate a single room against the database
   const validateRoom = async (room: {
@@ -77,7 +77,15 @@ export default function MyRooms() {
   }
 
   // Validate admin participant rooms
-  const validateAdminRooms = async (rooms: any[]): Promise<ValidatedRoom[]> => {
+  const validateAdminRooms = async (rooms: Array<{
+    id: number
+    name: string
+    participant_id?: number
+    participant_name?: string
+    access_token?: string
+    participant_count?: number
+    total_expenses?: number
+  }>): Promise<ValidatedRoom[]> => {
     const validatedRooms: ValidatedRoom[] = []
 
     for (const room of rooms) {
@@ -107,10 +115,10 @@ export default function MyRooms() {
     return validatedRooms
   }
 
-  // Validate rooms on component mount and when rooms change
+  // Validate rooms only once on mount
   useEffect(() => {
     const validateRooms = async () => {
-      if (accessedRooms.length === 0 && (!user || !adminParticipantRooms || adminParticipantRooms.length === 0)) {
+      if (hasValidated || (accessedRooms.length === 0 && (!user || !adminParticipantRooms || adminParticipantRooms.length === 0))) {
         setValidatedRooms([])
         return
       }
@@ -134,24 +142,10 @@ export default function MyRooms() {
         const validRooms = uniqueRooms.filter(room => room.isValid)
         setValidatedRooms(validRooms)
 
-        // Log removed rooms for debugging and clean up storage
+        // Log removed rooms for debugging
         const removedRooms = uniqueRooms.filter(room => !room.isValid)
         if (removedRooms.length > 0) {
           console.log('Removed invalid rooms:', removedRooms.map(r => ({ id: r.id, name: r.name })))
-          
-          // Clean up invalid rooms from storage
-          const validAccessedRooms = accessedRooms.filter(room => 
-            !removedRooms.some(invalidRoom => invalidRoom.id === room.roomId)
-          )
-          
-          if (validAccessedRooms.length !== accessedRooms.length) {
-            try {
-              await saveAccessedRooms(validAccessedRooms)
-              console.log('Cleaned up invalid rooms from storage')
-            } catch (error) {
-              console.error('Failed to clean up invalid rooms from storage:', error)
-            }
-          }
         }
 
       } catch (error) {
@@ -170,24 +164,26 @@ export default function MyRooms() {
         setValidatedRooms(fallbackRooms)
       } finally {
         setIsValidating(false)
+        setHasValidated(true)
       }
     }
 
-    // Only validate if not loading admin rooms
-    if (!adminParticipantRoomsLoading) {
+    // Only validate once when not loading admin rooms and not already validated
+    if (!adminParticipantRoomsLoading && !hasValidated) {
       validateRooms()
     }
-  }, [accessedRooms, adminParticipantRooms, user, adminParticipantRoomsLoading])
+  }, [accessedRooms, adminParticipantRooms, user, adminParticipantRoomsLoading, hasValidated])
 
-  // Handle room access
+  // Handle room access - use setParticipant instead of addAccessedRoom
   const handleRoomAccess = async (room: ValidatedRoom) => {
     try {
-      await addAccessedRoom(
-        room.id,
-        room.name,
+      // Set the participant session and navigate to room
+      await setParticipant(
         room.participantId,
+        room.id,
         room.participantName,
-        room.accessToken
+        room.accessToken,
+        room.name
       )
       navigate('/room')
     } catch (error) {
@@ -207,6 +203,11 @@ export default function MyRooms() {
         <h2 className="text-lg font-semibold text-foreground">
           {t('home.myRooms')}
         </h2>
+        {isValidating && (
+          <span className="text-sm text-muted-foreground">
+            Validating...
+          </span>
+        )}
       </div>
 
       {validationError && (
