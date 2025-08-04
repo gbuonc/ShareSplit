@@ -584,13 +584,11 @@ export default function RoomDetail() {
 
                               {/* Token Row */}
                               <div className="mb-2 flex ">
-                                <div className="flex-basis-[50%] flex flex-col">
+                                <div className="flex">
                                   {/* Show invitation code instead of access token */}
-                                  <span className="text-xs text-muted-foreground mb-1">
-                                    {t('admin.roomDetail.participants.invitationCode')}
-                                  </span>
+                                 
                                   <div className="truncate align-start rounded-lg px-2 py-1 bg-muted/30 border border-border/50">
-                                    <span className="font-mono text-xs truncate w-full">{participant.invitation_code}</span>
+                                    <span className="font-mono text-md w-full text-primary"> <span className="text-xs text-accent font-sans">{t('admin.roomDetail.participants.invitationCode')}:</span> {participant.invitation_code}</span>
                                   </div>
                                   {/* Original access token (commented): {participant.access_token} */}
                                 </div>
@@ -740,11 +738,9 @@ export default function RoomDetail() {
                             <div className="mb-2 flex ">
                                 <div className="flex-basis-[50%] flex flex-col">
                                   {/* Show invitation code instead of access token */}
-                                  <span className="text-xs text-muted-foreground mb-1">
-                                    {t('admin.roomDetail.participants.invitationCode')}
-                                  </span>
+                                  
                                   <div className="truncate align-start rounded-lg px-2 py-1 bg-muted/30 border border-border/50">
-                                    <span className="font-mono text-xs truncate w-full">{participant.invitation_code}</span>
+                                    <span className="font-mono text-md w-full text-primary"><span className="text-xs text-accent font-sans">{t('admin.roomDetail.participants.invitationCode')}:</span>  {participant.invitation_code}</span>
                                   </div>
                                   {/* Original access token (commented): {participant.access_token} */}
                                 </div>
