@@ -51,32 +51,7 @@ export default function ParticipantWelcome() {
         return
       }
 
-      // Mark token as used with optimistic locking
-      const { error: updateError } = await supabase
-        .from('participants')
-        .update({ token_used: true })
-        .eq('id', participantId)
-        .eq('access_token', token)
-        .eq('token_used', false) // Only update if not already used
-
-      if (updateError) {
-        // Double-check if token was used by another session
-        const { data: refreshCheck, error: refreshError } = await supabase
-          .from('participants')
-          .select('token_used')
-          .eq('id', participantId)
-          .single()
-
-        if (refreshError || (refreshCheck && refreshCheck.token_used)) {
-          setError(t('participant.errors.tokenUsed'))
-          setIsEntering(false)
-          return
-        }
-
-        setError(t('participant.errors.activateAccess'))
-        setIsEntering(false)
-        return
-      }
+      // No longer mark token as used - allow multiple uses
 
       // Invalidate all relevant caches
       queryClient.invalidateQueries({ queryKey: ['validate-token'] })

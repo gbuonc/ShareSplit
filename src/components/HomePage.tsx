@@ -170,32 +170,7 @@ export default function HomePage() {
     setValidationError('')
 
     try {
-      // Mark token as used with optimistic locking
-      const { error: updateError } = await supabase
-        .from('participants')
-        .update({ token_used: true })
-        .eq('id', validatedParticipant.id)
-        .eq('access_token', validatedParticipant.token)
-        .eq('token_used', false)
-
-      if (updateError) {
-        // Double-check if token was used by another session
-        const { data: refreshCheck, error: refreshError } = await supabase
-          .from('participants')
-          .select('token_used')
-          .eq('id', validatedParticipant.id)
-          .single()
-
-        if (refreshError || (refreshCheck && refreshCheck.token_used)) {
-          setValidationError('This access code has already been used')
-          setIsEntering(false)
-          return
-        }
-
-        setValidationError('Failed to activate access code')
-        setIsEntering(false)
-        return
-      }
+      // No longer mark token as used - allow multiple uses
 
       // Invalidate all relevant caches
       queryClient.invalidateQueries({ queryKey: ['validate-token'] })

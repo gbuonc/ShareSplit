@@ -48,17 +48,7 @@ export function useValidateToken(token: string | undefined) {
         throw participantError
       }
 
-      // If token is already used, return early
-      if (participantDetails.token_used) {
-        return {
-          participant_id: participantDetails.id,
-          participant_name: participantDetails.name,
-          room_id: participantDetails.room_id,
-          room_name: '', // Will be filled in if needed
-          group_name: null,
-          token_used: true
-        }
-      }
+      // No longer check if token is used - allow multiple uses
 
       // Get room name and group name in parallel
       const [roomResult, groupResult] = await Promise.all([
@@ -84,7 +74,7 @@ export function useValidateToken(token: string | undefined) {
         room_id: participantDetails.room_id,
         room_name: roomResult.data.name,
         group_name: groupResult?.data?.name || null,
-        token_used: false
+        token_used: false // Always return false since we allow multiple uses
       }
     },
     staleTime: 0, // Always fetch fresh data

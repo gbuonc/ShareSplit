@@ -25,10 +25,8 @@ export default function ParticipantAccess() {
     }
 
     if (tokenData) {
-      // Only show welcome if token is valid and not used
-      if (!tokenData.token_used) {
-        setShowWelcome(true)
-      }
+      // Show welcome if token is valid (no longer check if used)
+      setShowWelcome(true)
     }
   }, [token, tokenData])
 
@@ -90,32 +88,10 @@ export default function ParticipantAccess() {
     )
   }
 
-  if (tokenData?.token_used) {
-    return (
-      <div className="min-h-full flex items-center justify-center bg-background px-4">
-        <Card className="w-full max-w-md">
-          <CardHeader className="text-center">
-            <CardTitle className="text-destructive">{t('participant.errors.tokenUsedTitle')}</CardTitle>
-            <CardDescription>{t('participant.errors.tokenUsed')}</CardDescription>
-          </CardHeader>
-          <CardContent className="text-center">
-            <p className="text-sm text-muted-foreground mb-4">
-              {t('participant.errors.tokenUsedDescription')}
-            </p>
-            <Button 
-              variant="outline"
-              onClick={() => handleNavigation('/', navigate)}
-            >
-              {t('common.backToHome')}
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
-    )
-  }
 
-  // Show welcome page if token is valid and not used
-  if (showWelcome && tokenData && !tokenData.token_used) {
+
+  // Show welcome page if token is valid
+  if (showWelcome && tokenData) {
     // Construct URL with query parameters
     const welcomeParams = new URLSearchParams({
       token: token,
