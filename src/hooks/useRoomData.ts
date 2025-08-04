@@ -18,6 +18,7 @@ export interface Participant {
   id: number
   name: string
   access_token: string
+  invitation_code: string | null
   token_used: boolean
   created_at: string
   group_id: number | null

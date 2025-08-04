@@ -203,7 +203,7 @@ The current implementation satisfies the core MVP requirements:
 **Root Cause**: The system was incorrectly adding fair shares from BOTH split methods (by_groups + by_participants) regardless of the actual split type of each expense.
 
 **Solution**:
-1. **Updated database function** `get_group_balance_data_with_token()` to separately calculate:
+1. **Updated database function** `get_participant_data()` to separately calculate:
    - `expenses_by_groups`: Total expenses split by groups
    - `expenses_by_participants`: Total expenses split by participants  
    - `fair_share_by_groups`: Fair share of group-split expenses

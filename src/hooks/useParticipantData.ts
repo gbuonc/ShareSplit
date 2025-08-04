@@ -85,6 +85,84 @@ export function useValidateToken(token: string | undefined) {
   })
 }
 
+// ENHANCED VALIDATION HOOK - Supports both access tokens and invitation codes
+export function useValidateTokenEnhanced(token: string | undefined) {
+  return useQuery({
+    queryKey: ['validate-token-enhanced', token],
+    queryFn: async (): Promise<TokenValidationData> => {
+      if (!token) {
+        throw new Error('Token is required')
+      }
+
+      // Check if token looks like a UUID (access token) or 6-char code (invitation code)
+      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(token)
+      
+      let participantDetails: any
+      let participantError: any
+
+      if (isUuid) {
+        // Try access_token first (UUID format)
+        const result = await supabase
+          .from('participants')
+          .select('id, name, room_id, token_used, group_id')
+          .eq('access_token', token)
+          .single()
+        participantDetails = result.data
+        participantError = result.error
+      } else {
+        // Try invitation_code (non-UUID format)
+        const result = await supabase
+          .from('participants')
+          .select('id, name, room_id, token_used, group_id')
+          .eq('invitation_code', token.toUpperCase())
+          .single()
+        participantDetails = result.data
+        participantError = result.error
+      }
+
+      if (participantError) {
+        if (participantError.code === 'PGRST116') {
+          throw new Error('Invalid or expired access link')
+        }
+        throw participantError
+      }
+
+      // No longer check if token is used - allow multiple uses
+
+      // Get room name and group name in parallel
+      const [roomResult, groupResult] = await Promise.all([
+        supabase
+          .from('rooms')
+          .select('name')
+          .eq('id', participantDetails.room_id)
+          .single(),
+        participantDetails.group_id
+          ? supabase
+              .from('groups')
+              .select('name')
+              .eq('id', participantDetails.group_id)
+              .single()
+          : Promise.resolve({ data: null, error: null })
+      ])
+
+      if (roomResult.error) throw roomResult.error
+
+      return {
+        participant_id: participantDetails.id,
+        participant_name: participantDetails.name,
+        room_id: participantDetails.room_id,
+        room_name: roomResult.data.name,
+        group_name: groupResult?.data?.name || null,
+        token_used: false // Always return false since we allow multiple uses
+      }
+    },
+    staleTime: 0, // Always fetch fresh data
+    gcTime: 0, // Don't cache at all
+    retry: false, // Don't retry on error
+    refetchOnMount: true, // Always refetch when component mounts
+    refetchOnWindowFocus: true, // Always refetch when window gains focus
+  })
+}
 
 export function useParticipantRoom(roomId: number | undefined) {
   return useQuery({

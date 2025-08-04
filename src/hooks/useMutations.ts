@@ -253,16 +253,23 @@ export function useRegenerateToken() {
       // Generate a new UUID token
       const newToken = crypto.randomUUID()
       
+      // Generate a new invitation code using the database function
+      const { data: invitationCodeResult, error: invitationError } = await supabase
+        .rpc('generate_invitation_code')
+      
+      if (invitationError) throw invitationError
+      
       const { error } = await supabase
         .from('participants')
         .update({ 
           access_token: newToken,
+          invitation_code: invitationCodeResult,
           token_used: false
         })
         .eq('id', data.participantId)
 
       if (error) throw error
-      return { newToken }
+      return { newToken, newInvitationCode: invitationCodeResult }
     },
     onSuccess: (_, variables) => {
       // Invalidate all queries that might contain token information

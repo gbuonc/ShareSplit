@@ -307,6 +307,7 @@
       },
       "participants": {
         "individual": "Individual",
+        "invitationCode": "Invitation Code",
         "actions": {
           "copyLink": "Copy access link",
           "copyToken": "Copy access token",

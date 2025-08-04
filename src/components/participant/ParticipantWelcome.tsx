@@ -31,13 +31,33 @@ export default function ParticipantWelcome() {
     setError('')
 
     try {
-      // Try to mark token as used with optimistic locking
-      const { data: participantCheck, error: checkError } = await supabase
-        .from('participants')
-        .select('token_used')
-        .eq('id', participantId)
-        .eq('access_token', token)
-        .single()
+      // Check if token looks like a UUID (access token) or 6-char code (invitation code)
+      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(token)
+      
+      let participantCheck: any
+      let checkError: any
+
+      if (isUuid) {
+        // Try access_token first (UUID format)
+        const result = await supabase
+          .from('participants')
+          .select('token_used')
+          .eq('id', participantId)
+          .eq('access_token', token)
+          .single()
+        participantCheck = result.data
+        checkError = result.error
+      } else {
+        // Try invitation_code (non-UUID format)
+        const result = await supabase
+          .from('participants')
+          .select('token_used')
+          .eq('id', participantId)
+          .eq('invitation_code', token.toUpperCase())
+          .single()
+        participantCheck = result.data
+        checkError = result.error
+      }
 
       if (checkError) {
         setError(t('participant.errors.validateAccess'))

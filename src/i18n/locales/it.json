@@ -282,6 +282,7 @@
       },
       "participants": {
         "individual": "Individuali",
+        "invitationCode": "Codice Invito",
         "actions": {
           "copyLink": "Copia link di accesso",
           "copyToken": "Copia token di accesso",

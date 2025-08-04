@@ -80,16 +80,7 @@ const balance = totalSpent - totalFairShare
 
 ### Database Function Logic
 
-#### get_entity_expenses_with_split_types
-- **Purpose**: Returns entity-level expense data
-- **JOIN Condition**: `LEFT JOIN expenses e ON e.paid_by_participant_id = rp.id AND e.room_id = target_room_id`
-- **Critical Fix**: Prevents cartesian product that was multiplying expenses by participant count
-
-#### get_group_balance_data_with_token
-- **Purpose**: Returns room-level balance data
-- **Calculations**: Fair shares based on total entities and participants
-
-#### get_unified_participant_data
+#### get_participant_data
 - **Purpose**: Returns unified participant and entity data
 - **Structure**: Includes all participant info, room data, and entity details
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { useValidateToken } from '@/hooks/useParticipantData'
+import { useValidateTokenEnhanced } from '@/hooks/useParticipantData'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { handleNavigation } from '@/lib/utils'
@@ -17,7 +17,7 @@ export default function ParticipantAccess() {
     data: tokenData, 
     isLoading, 
     error: queryError 
-  } = useValidateToken(token)
+  } = useValidateTokenEnhanced(token)
 
   useEffect(() => {
     if (!token) {

@@ -110,21 +110,51 @@ export default function HomePage() {
       setValidationError('')
 
       try {
-        // Try to validate the token
-        const { data: participant, error: checkError } = await supabase
-          .from('participants')
-          .select(`
-            id,
-            name,
-            access_token,
-            token_used,
-            room:rooms (
+        // Check if token looks like a UUID (access token) or 6-char code (invitation code)
+        const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(token)
+        
+        let participant: ParticipantWithRoom | null = null
+        let checkError: any = null
+
+        if (isUuid) {
+          // Try access_token first (UUID format)
+          const result = await supabase
+            .from('participants')
+            .select(`
               id,
-              name
-            )
-          `)
-          .eq('access_token', token)
-          .single<ParticipantWithRoom>()
+              name,
+              access_token,
+              token_used,
+              room:rooms (
+                id,
+                name
+              )
+            `)
+            .eq('access_token', token)
+            .single<ParticipantWithRoom>()
+          
+          participant = result.data
+          checkError = result.error
+        } else {
+          // Try invitation_code (non-UUID format)
+          const result = await supabase
+            .from('participants')
+            .select(`
+              id,
+              name,
+              invitation_code,
+              token_used,
+              room:rooms (
+                id,
+                name
+              )
+            `)
+            .eq('invitation_code', token.toUpperCase())
+            .single<ParticipantWithRoom>()
+          
+          participant = result.data
+          checkError = result.error
+        }
 
         if (checkError || !participant) {
           setValidationError('Invalid access code')
