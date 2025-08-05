@@ -1,3 +1,5 @@
+import defaultTheme from 'tailwindcss/defaultTheme'
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -7,7 +9,18 @@ export default {
   darkMode: 'class',
   theme: {
     extend: {
-      sans: ['Poppins', ...defaultTheme.fontFamily.sans]
+      fontFamily: {
+        sans: ['Poppins', ...defaultTheme.fontFamily.sans],
+      },
+      keyframes: {
+        "caret-blink": {
+          "0%,70%,100%": { opacity: "1" },
+          "20%,50%": { opacity: "0" }
+        }
+      },
+      animation: {
+        "caret-blink": "caret-blink 1.25s ease-out infinite"
+      }
     },
   },
   plugins: [],

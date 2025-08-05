@@ -130,23 +130,21 @@ export default function RoomDetail() {
     (participant) => participant.admin_user_id === user?.id
   );
 
- 
-
-
   const createParticipant = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newParticipantName.trim()) return;
 
     try {
       // Determine group ID - "individual" means null (no group)
-      const groupId = selectedGroupId === 'individual' ? null : parseInt(selectedGroupId);
+      const groupId =
+        selectedGroupId === "individual" ? null : parseInt(selectedGroupId);
 
       // Create the participant
       await createParticipantMutation.mutateAsync({
         name: newParticipantName.trim(),
         roomId: room.id,
         groupId,
-        admin_user_id: linkAsAdminParticipant ? user?.id : null
+        admin_user_id: linkAsAdminParticipant ? user?.id : null,
       });
 
       setNewParticipantName("");
@@ -194,11 +192,15 @@ export default function RoomDetail() {
 
   const shareAccessLink = async (token: string, participantName: string) => {
     const shareUrl = `${window.location.origin}/#${token}`;
-    
+
     // Get admin name - either the linked participant name or admin email
-    const adminParticipant = participants.find(p => p.admin_user_id === user?.id);
-    const adminName = adminParticipant ? adminParticipant.name : user?.email || 'Admin';
-    
+    const adminParticipant = participants.find(
+      (p) => p.admin_user_id === user?.id
+    );
+    const adminName = adminParticipant
+      ? adminParticipant.name
+      : user?.email || "Admin";
+
     // Get app URL from environment or use current origin
     const appUrl = import.meta.env.VITE_APP_URL || window.location.origin;
 
@@ -583,60 +585,42 @@ export default function RoomDetail() {
                               </div>
 
                               {/* Token Row */}
-                              <div className="mb-2 flex ">
-                                <div className="flex">
-                                  {/* Show invitation code instead of access token */}
-                                 
-                                  <div className="truncate align-start rounded-lg px-2 py-1 bg-muted/30 border border-border/50">
-                                    <span className="font-mono text-md w-full text-primary"> <span className="text-xs text-accent font-sans">{t('admin.roomDetail.participants.invitationCode')}:</span> {participant.invitation_code}</span>
+                              <div className="mb-2 flex justify-between">
+                                <div className="flex-basis-[50%] flex align-end">
+                                  <div className="truncate rounded-lg px-2 py-1 bg-muted/30 border border-border/50 dark:border-border dark:bg-background flex items-center">
+                                    <span className="flex items-center font-mono text-md w-full text-secondary dark:text-primary gap-1">
+                                      {" "}
+                                      <span className="text-xs text-muted-foreground dark: text-accent font-sans">
+                                        {t(
+                                          "admin.roomDetail.participants.invitationCode"
+                                        )}
+                                        :
+                                      </span>{" "}
+                                      {participant.invitation_code}
+                                    </span>
+                                    <Button
+                                      size="sm"
+                                      variant="ghost"
+                                      className="rounded-full hover:bg-muted/50 transition-colors size-2 ml-2 text-foreground/70"
+                                      onClick={() =>
+                                        regenerateToken(participant.id)
+                                      }
+                                      aria-label={t(
+                                        "admin.roomDetail.participants.actions.regenerateToken"
+                                      )}
+                                    >
+                                      <RotateCcw className="h-4 w-4" />
+                                    </Button>
                                   </div>
-                                  {/* Original access token (commented): {participant.access_token} */}
-                                </div>
 
-                                {/* Action Buttons Row */}
-                                <div className="nowrap flex-basis-[50%] flex">
-                                <Button
-                                    size="sm"
-                                    variant="ghost"
-                                    className="h-9 w-9 rounded-full hover:bg-muted/50 transition-colors"
-                                    onClick={() =>
-                                      copyAccessLink(
-                                        participant.invitation_code || ''
-                                      )
-                                    }
-                                    aria-label={t(
-                                      "admin.roomDetail.participants.actions.copyLink"
-                                    )}
-                                  >
-                                    {copiedToken ===
-                                    "link-" + participant.invitation_code ? (
-                                      <Check className="h-4 w-4 text-green-500" />
-                                    ) : (
-                                      <LinkIcon className="h-4 w-4" />
-                                    )}
-                                  </Button>
                                   <Button
                                     size="sm"
                                     variant="ghost"
-                                    className="h-9 w-9 rounded-full hover:bg-muted/50 transition-colors"
+                                    className="hover:bg-muted/50 transition-colors text-foreground/70"
                                     onClick={() =>
-                                      shareAccessLink(
-                                        participant.invitation_code || '',
-                                        participant.name
+                                      copyToken(
+                                        participant.invitation_code || ""
                                       )
-                                    }
-                                    aria-label={t(
-                                      "admin.roomDetail.participants.actions.share"
-                                    )}
-                                  >
-                                    <Share className="h-4 w-4" />
-                                  </Button>
-                                  <Button
-                                    size="sm"
-                                    variant="ghost"
-                                    className="h-9 w-9 rounded-full hover:bg-muted/50 transition-colors"
-                                    onClick={() =>
-                                      copyToken(participant.invitation_code || '')
                                     }
                                     aria-label={t(
                                       "admin.roomDetail.participants.actions.copyToken"
@@ -652,15 +636,42 @@ export default function RoomDetail() {
                                   <Button
                                     size="sm"
                                     variant="ghost"
-                                    className="h-9 w-9 rounded-full hover:bg-muted/50 transition-colors"
+                                    className="hover:bg-muted/50 transition-colors text-foreground/70"
                                     onClick={() =>
-                                      regenerateToken(participant.id)
+                                      copyAccessLink(
+                                        participant.invitation_code || ""
+                                      )
                                     }
                                     aria-label={t(
-                                      "admin.roomDetail.participants.actions.regenerateToken"
+                                      "admin.roomDetail.participants.actions.copyLink"
                                     )}
                                   >
-                                    <RotateCcw className="h-4 w-4" />
+                                    {copiedToken ===
+                                    "link-" + participant.invitation_code ? (
+                                      <Check className="h-4 w-4 text-green-500" />
+                                    ) : (
+                                      <LinkIcon className="h-4 w-4" />
+                                    )}
+                                  </Button>
+                                  {/* Original access token (commented): {participant.access_token} */}
+                                </div>
+
+                                {/* Action Buttons Row */}
+                                <div className="nowrap flex-basis-[50%] flex align-end justify-end">
+                                  <Button
+                                    variant="ghost"
+                                    className="h-9 w-9 rounded-full hover:bg-muted/50 transition-colors bg-accent dark:bg-accent text-accent-foreground dark:text-accent-foreground"
+                                    onClick={() =>
+                                      shareAccessLink(
+                                        participant.invitation_code || "",
+                                        participant.name
+                                      )
+                                    }
+                                    aria-label={t(
+                                      "admin.roomDetail.participants.actions.share"
+                                    )}
+                                  >
+                                    <Share className="h-4 w-4" />
                                   </Button>
                                 </div>
                               </div>
@@ -735,76 +746,25 @@ export default function RoomDetail() {
                             </div>
 
                             {/* Token Row */}
-                            <div className="mb-2 flex ">
-                                <div className="flex-basis-[50%] flex flex-col">
-                                  {/* Show invitation code instead of access token */}
-                                  
-                                  <div className="truncate align-start rounded-lg px-2 py-1 bg-muted/30 border border-border/50">
-                                    <span className="font-mono text-md w-full text-primary"><span className="text-xs text-accent font-sans">{t('admin.roomDetail.participants.invitationCode')}:</span>  {participant.invitation_code}</span>
-                                  </div>
-                                  {/* Original access token (commented): {participant.access_token} */}
-                                </div>
+                            <div className="mb-2 flex justify-between">
+                              <div className="flex-basis-[50%] flex align-end">
+                                {/* Show invitation code instead of access token */}
 
-                                {/* Action Buttons Row */}
-                                <div className="nowrap flex-basis-[50%] flex">
+                                <div className="truncate rounded-lg px-2 py-1 bg-muted/30 border border-border/50 dark:border-border dark:bg-background flex items-center">
+                                  <span className="flex items-center font-mono text-md w-full text-secondary dark:text-primary gap-1">
+                                    {" "}
+                                    <span className="text-xs text-muted-foreground dark: text-accent font-sans">
+                                      {t(
+                                        "admin.roomDetail.participants.invitationCode"
+                                      )}
+                                      :
+                                    </span>{" "}
+                                    {participant.invitation_code}
+                                  </span>
                                   <Button
                                     size="sm"
                                     variant="ghost"
-                                    className="h-9 w-9 rounded-full hover:bg-muted/50 transition-colors"
-                                    onClick={() =>
-                                      copyAccessLink(
-                                        participant.invitation_code || ''
-                                      )
-                                    }
-                                    aria-label={t(
-                                      "admin.roomDetail.participants.actions.copyLink"
-                                    )}
-                                  >
-                                    {copiedToken ===
-                                    "link-" + participant.invitation_code ? (
-                                      <Check className="h-4 w-4 text-green-500" />
-                                    ) : (
-                                      <LinkIcon className="h-4 w-4" />
-                                    )}
-                                  </Button>
-                                  <Button
-                                    size="sm"
-                                    variant="ghost"
-                                    className="h-9 w-9 rounded-full hover:bg-muted/50 transition-colors"
-                                    onClick={() =>
-                                      shareAccessLink(
-                                        participant.invitation_code || '',
-                                        participant.name
-                                      )
-                                    }
-                                    aria-label={t(
-                                      "admin.roomDetail.participants.actions.share"
-                                    )}
-                                  >
-                                    <Share className="h-4 w-4" />
-                                  </Button>
-                                  <Button
-                                    size="sm"
-                                    variant="ghost"
-                                    className="h-9 w-9 rounded-full hover:bg-muted/50 transition-colors"
-                                    onClick={() =>
-                                      copyToken(participant.invitation_code || '')
-                                    }
-                                    aria-label={t(
-                                      "admin.roomDetail.participants.actions.copyToken"
-                                    )}
-                                  >
-                                    {copiedToken ===
-                                    "token-" + participant.invitation_code ? (
-                                      <Check className="h-4 w-4 text-green-500" />
-                                    ) : (
-                                      <Copy className="h-4 w-4" />
-                                    )}
-                                  </Button>
-                                  <Button
-                                    size="sm"
-                                    variant="ghost"
-                                    className="h-9 w-9 rounded-full hover:bg-muted/50 transition-colors"
+                                    className="rounded-full hover:bg-muted/50 transition-colors size-2 ml-2 text-foreground/70"
                                     onClick={() =>
                                       regenerateToken(participant.id)
                                     }
@@ -815,10 +775,68 @@ export default function RoomDetail() {
                                     <RotateCcw className="h-4 w-4" />
                                   </Button>
                                 </div>
-                              </div>
-                          </div>
 
-                         
+                                <Button
+                                  size="sm"
+                                  variant="ghost"
+                                  className="hover:bg-muted/50 transition-colors text-foreground/70"
+                                  onClick={() =>
+                                    copyToken(participant.invitation_code || "")
+                                  }
+                                  aria-label={t(
+                                    "admin.roomDetail.participants.actions.copyToken"
+                                  )}
+                                >
+                                  {copiedToken ===
+                                  "token-" + participant.invitation_code ? (
+                                    <Check className="h-4 w-4 text-green-500" />
+                                  ) : (
+                                    <Copy className="h-4 w-4" />
+                                  )}
+                                </Button>
+                                <Button
+                                  size="sm"
+                                  variant="ghost"
+                                  className="hover:bg-muted/50 transition-colors text-foreground/70"
+                                  onClick={() =>
+                                    copyAccessLink(
+                                      participant.invitation_code || ""
+                                    )
+                                  }
+                                  aria-label={t(
+                                    "admin.roomDetail.participants.actions.copyLink"
+                                  )}
+                                >
+                                  {copiedToken ===
+                                  "link-" + participant.invitation_code ? (
+                                    <Check className="h-4 w-4 text-green-500" />
+                                  ) : (
+                                    <LinkIcon className="h-4 w-4" />
+                                  )}
+                                </Button>
+                                {/* Original access token (commented): {participant.access_token} */}
+                              </div>
+
+                              {/* Action Buttons Row */}
+                              <div className="nowrap flex-basis-[50%] flex align-end justify-end">
+                                <Button
+                                  variant="ghost"
+                                  className="h-9 w-9 rounded-full hover:bg-muted/50 transition-colors bg-accent dark:bg-accent text-accent-foreground dark:text-accent-foreground"
+                                  onClick={() =>
+                                    shareAccessLink(
+                                      participant.invitation_code || "",
+                                      participant.name
+                                    )
+                                  }
+                                  aria-label={t(
+                                    "admin.roomDetail.participants.actions.share"
+                                  )}
+                                >
+                                  <Share className="h-4 w-4" />
+                                </Button>
+                              </div>
+                            </div>
+                          </div>
                         </div>
                       ))}
                     </div>
@@ -891,8 +909,6 @@ export default function RoomDetail() {
                       {t("admin.roomDetail.participant.groupSelect")}
                     </Label>
 
-                   
-
                     {/* Groups List with Inline Creation */}
                     <div className="space-y-2">
                       {/* Scrollable Groups Area */}
@@ -916,7 +932,7 @@ export default function RoomDetail() {
                                 <Check className="h-4 w-4 text-secondary" />
                               )}
                             </div>
-                            
+
                             {/* Existing Groups */}
                             {groups.map((group) => (
                               <div
@@ -927,7 +943,9 @@ export default function RoomDetail() {
                                     ? "border-primary bg-primary/5"
                                     : "border-border hover:border-border/80"
                                 )}
-                                onClick={() => setSelectedGroupId(group.id.toString())}
+                                onClick={() =>
+                                  setSelectedGroupId(group.id.toString())
+                                }
                               >
                                 <span className="text-sm font-medium text-foreground">
                                   {group.name}
@@ -940,7 +958,7 @@ export default function RoomDetail() {
                           </div>
                         </div>
                         {/* Scroll indicator */}
-                        {(groups.length + 1) > 3 && (
+                        {groups.length + 1 > 3 && (
                           <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-8 h-1 bg-gradient-to-r from-transparent via-gray-300 to-transparent rounded-full opacity-60"></div>
                         )}
                       </div>

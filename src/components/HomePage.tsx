@@ -8,9 +8,13 @@ import { useAdminParticipantRooms } from '@/hooks/useRoomData'
 import { supabase } from '@/lib/supabase'
 import { useQueryClient } from '@tanstack/react-query'
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-
+import {
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSlot,
+} from '@/components/ui/input-otp'
+import { REGEXP_ONLY_DIGITS_AND_CHARS } from 'input-otp'
 
 import { Card, CardTitle } from './ui/card'
 import LoadingView from './ui/loading-view'
@@ -70,6 +74,11 @@ export default function HomePage() {
   const [code, setCode] = useState('')
   const [codeError, setCodeError] = useState('')
   const [isJoining, setIsJoining] = useState(false)
+
+  // OTP state handler
+  const handleOTPChange = (value: string) => {
+    setCode(value)
+  }
 
   // Access validation state
   const [isValidating, setIsValidating] = useState(false)
@@ -351,14 +360,22 @@ export default function HomePage() {
                   <Label htmlFor="code" className="text-sm font-medium text-foreground">
                     {t('joinRoom.accessCode')}
                   </Label>
-                  <Input
-                    id="code"
+                  <InputOTP
+                    maxLength={6}
+                    pattern={REGEXP_ONLY_DIGITS_AND_CHARS}
                     value={code}
-                    onChange={(e) => setCode(e.target.value)}
-                    placeholder={t('joinRoom.accessCodePlaceholder')}
-                    className=""
+                    onChange={handleOTPChange}
                     disabled={isJoining}
-                  />
+                  >
+                    <InputOTPGroup className="mx-auto w-full uppercase">
+                      <InputOTPSlot index={0} className="h-15 w-[16.66%] text-2xl"/>
+                      <InputOTPSlot index={1} className="h-15 w-[16.66%] text-2xl"/>
+                      <InputOTPSlot index={2} className="h-15 w-[16.66%] text-2xl"/>
+                      <InputOTPSlot index={3} className="h-15 w-[16.66%] text-2xl"/>
+                      <InputOTPSlot index={4} className="h-15 w-[16.66%] text-2xl"/>
+                      <InputOTPSlot index={5} className="h-15 w-[16.66%] text-2xl"/>
+                    </InputOTPGroup>
+                  </InputOTP>
                 </div>
                 {codeError && (
                   <p className="text-sm text-destructive">
