@@ -863,7 +863,7 @@ export default function RoomDetail() {
             >
               <Plus className="w-7 h-7" strokeWidth={3} />
             </Button>
-            <DialogContent className="p-0 max-w-md mx-auto">
+            <DialogContent>
               {/* iOS-Style Modal Header */}
               <div className="sticky top-0 z-40 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
                 <div className="flex items-center justify-between p-4">
@@ -1057,7 +1057,7 @@ export default function RoomDetail() {
 
       {/* iOS-Style Delete Confirmation Dialog */}
       <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
-        <DialogContent className="p-0 max-w-sm mx-auto">
+        <DialogContent className="p-0 max-w-sm">
           {/* iOS-Style Modal Header */}
           <div className="sticky top-0 z-40 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
             <div className="flex items-center justify-between p-4">
@@ -1119,7 +1119,7 @@ export default function RoomDetail() {
 
       {/* iOS-Style Menu */}
       <Dialog open={menuOpen} onOpenChange={setMenuOpen}>
-        <DialogContent className="p-0 max-w-sm mx-auto">
+        <DialogContent className="p-0 max-w-sm">
           {/* iOS-Style Modal Header */}
           <div className="sticky top-0 z-40 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
             <div className="flex items-center justify-between p-4">
@@ -1177,7 +1177,7 @@ export default function RoomDetail() {
         open={deleteParticipantDialogOpen}
         onOpenChange={setDeleteParticipantDialogOpen}
       >
-        <DialogContent className="p-0 max-w-sm mx-auto">
+        <DialogContent className="p-0 max-w-sm">
           {/* iOS-Style Modal Header */}
           <div className="sticky top-0 z-40 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
             <div className="flex items-center justify-between p-4">
@@ -1245,7 +1245,7 @@ export default function RoomDetail() {
         open={deleteGroupDialogOpen}
         onOpenChange={setDeleteGroupDialogOpen}
       >
-        <DialogContent className="p-0 max-w-sm mx-auto">
+        <DialogContent className="p-0 max-w-sm">
           {/* iOS-Style Modal Header */}
           <div className="sticky top-0 z-40 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
             <div className="flex items-center justify-between p-4">
@@ -1313,7 +1313,7 @@ export default function RoomDetail() {
 
       {/* iOS-Style Rename Dialog */}
       <Dialog open={renameDialogOpen} onOpenChange={setRenameDialogOpen}>
-        <DialogContent className="p-0 max-w-sm mx-auto">
+        <DialogContent className="p-0 max-w-sm">
           {/* iOS-Style Modal Header */}
           <div className="sticky top-0 z-40 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
             <div className="flex items-center justify-between p-4">

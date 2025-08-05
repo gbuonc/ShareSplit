@@ -209,7 +209,7 @@ export default function AdminPage() {
 
       {/* Login Modal */}
       <Dialog open={showLoginModal} onOpenChange={setShowLoginModal}>
-        <DialogContent className="p-0 mt-10 border-none">
+        <DialogContent className="">
           <AdminLogin onSuccess={() => setShowLoginModal(false)} />
         </DialogContent>
       </Dialog>
