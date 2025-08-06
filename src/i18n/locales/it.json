@@ -1,11 +1,11 @@
 {
   "common": {
     "loading": "Caricamento...",
-    "validating": "Convalida del codice di accesso...",
-    "join": "Unisciti",
+    "validating": "Convalido il codice di invito...",
+    "join": "Accedi",
     "enterRoom": "Entra",
-    "entering": "Entrando...",
-    "joining": "Unendosi...",
+    "entering": "Accesso in corso...",
+    "joining": "Accesso in corso...",
     "email": "Email",
     "password": "Password",
     "signOut": "Esci",
@@ -16,7 +16,7 @@
     "language": "Lingua",
     "loggedInAs": "Accesso effettuato come {{email}}",
     "backToHome": "Torna alla Home",
-    "manageRooms": "Gestisci Stanze",
+    "manageRooms": "Gestisci le tue stanze",
     "today": "Oggi",
     "yesterday": "Ieri",
     "daysAgo": "{{days}} giorni fa"
@@ -93,7 +93,7 @@
       "members": "Membri",
       "owed": "da ricevere",
       "owes": "da pagare",
-      "recentExpenses": "Transazioni ({{count}})",
+      "recentExpenses": "Spese ({{count}})",
       "noExpenses": "Nessuna spesa ancora",
       "splitTypes": {
         "by_participants": "Per Persona",
@@ -116,18 +116,18 @@
       "adding": "Aggiunta in corso...",
       "add": "Aggiungi Spesa",
       "welcome": "Ciao {{name}}!",
-      "welcomeSubtitle": "Traccia le tue spese e i tuoi saldi in questa stanza"
+      "welcomeSubtitle": "Traccia le tue spese e le tue quote in questa stanza"
     }
   },
   "joinRoom": {
-    "title": "Unisciti a una Stanza",
-    "accessCode": "Codice di Accesso",
-    "accessCodePlaceholder": "Inserisci il tuo codice di accesso",
-    "joinButton": "Unisciti alla Stanza"
+    "title": "Accedi a una nuova Stanza",
+    "accessCode": "Hai ricevuto un codice di invito? Inseriscilo qui per accedere alla stanza",
+    "accessCodePlaceholder": "Inserisci il codice che ti è stato inviato",
+    "joinButton": "Entra"
   },
   "recentRooms": {
     "title": "Stanze Recenti",
-    "joinedAs": "Unito come {{name}}"
+    "joinedAs": "{{name}}"
   },
   "createRoom": {
     "cta": "Registrati o accedi per creare le tue stanze"
@@ -136,16 +136,16 @@
     "createRoom": "Crea una Stanza",
     "roomName": "Nome della Stanza",
     "roomNamePlaceholder": "Inserisci il nome della stanza",
-    "adminParticipantRooms": "Le Mie Stanze da Partecipante",
-    "myRooms": "Le Mie Stanze",
-    "joinedAs": "Unito come {{name}}",
+    "adminParticipantRooms": "Stanze attive",
+    "myRooms": "Stanze attive",
+    "joinedAs": "{{name}}",
     "or": "Oppure"
   },
   "newPages": {
     "home": {
       "title": "Benvenuto in ShareSplit",
-      "description": "Unisciti a stanze esistenti o creane una tua per iniziare a dividere le spese con amici e famiglia.",
-      "action": "Inizia"
+      "description": "Accedi a stanze su invito o creane una tua per iniziare a condividere le spese con amici e famiglia.",
+      "action": "Crea la tua prima stanza"
     }
   },
   "auth": {
@@ -264,8 +264,8 @@
         "groupSelect": "Assegna a un Gruppo (opzionale)",
         "noGroup": "Individuale (nessun gruppo)",
         "createNewGroup": "Crea Nuovo Gruppo",
-        "joinAsParticipant": "Unisciti come Partecipante",
-        "adding": "Aggiungendo...",
+        "joinAsParticipant": "Accedi come Partecipante",
+        "adding": "Creazione in corso...",
         "cancel": "Annulla",
         "tokenStatus": {
           "used": "Codice utilizzato",
@@ -281,20 +281,20 @@
         "description": "Aggiungi il tuo primo partecipante per iniziare."
       },
       "participants": {
-        "individual": "Individuali",
+        "individual": "Singoli",
         "invitationCode": "Codice Invito",
         "actions": {
-          "copyLink": "Copia link di accesso",
-          "copyToken": "Copia token di accesso",
+          "copyLink": "Copia link di invito",
+          "copyToken": "Copia token di invito",
           "regenerateToken": "Rigenera token",
           "remove": "Rimuovi partecipante",
-          "share": "Condividi link di accesso"
+          "share": "Condividi link di invito"
         }
       },
       "share": {
-        "title": "Unisciti a ShareSplit",
+        "title": "ShareSplit",
         "text": "Accedi a {{room}}",
-        "message": "Ciao, {{participant_name}}! {{admin_name}} ti ha invitato su ShareSplit nella stanza '{{room_name}}' per condividere le tue spese. Vai su {{app_url}} e inserisci il codice {{invite_code}} oppure accedi direttamente da qui. Ci vediamo dentro!"
+        "message": "Ciao, {{participant_name}}! {{admin_name}} ti ha invitato nella stanza '{{room_name}}' per condividere le tue spese. Vai su {{app_url}} e inserisci il codice {{invite_code}} oppure accedi direttamente qui:"
       },
       "menu": {
         "title": "Opzioni della Stanza",
@@ -309,7 +309,7 @@
       },
       "deleteGroup": {
         "title": "Elimina Gruppo",
-        "description": "Sei sicuro di voler eliminare il gruppo \"{{name}}\"? Tutti i partecipanti di questo gruppo diventeranno partecipanti individuali. Questa azione non può essere annullata.",
+        "description": "Sei sicuro di voler eliminare il gruppo \"{{name}}\"? Tutti i partecipanti di questo gruppo diventeranno partecipanti singoli. Questa azione non può essere annullata.",
         "cancel": "Annulla",
         "confirm": "Elimina Gruppo"
       },
@@ -329,7 +329,7 @@
       "expenses": {
         "title": "Spese",
         "count": "({{count}})",
-        "empty": "Nessuna spesa ancora",
+        "empty": "Nessuna spesa al momento",
         "splitTypes": {
           "by_participants": "Per Persona",
           "by_groups": "Per Gruppo"

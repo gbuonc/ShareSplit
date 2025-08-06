@@ -75,7 +75,7 @@
       "title": "Invalid Link",
       "description": "This access link is not valid",
       "contactAdmin": "Please contact the person who shared this link for assistance.",
-      "missingCode": "Please enter your access code"
+      "missingCode": "Please enter your invitation code"
     },
     "room": {
       "notFound": "Room not found",
@@ -93,7 +93,7 @@
       "members": "Members",
       "owed": "owed",
       "owes": "owes",
-      "recentExpenses": "Recent Expenses ({{count}})",
+      "recentExpenses": "Expenses ({{count}})",
       "noExpenses": "No expenses yet",
       "splitTypes": {
         "by_participants": "Per Person",
@@ -120,9 +120,9 @@
     }
   },
   "joinRoom": {
-    "title": "Join a Room",
-    "accessCode": "Access Code",
-    "accessCodePlaceholder": "Enter your access code",
+    "title": "Join a new Room",
+    "accessCode": "Did you receive an invitation code? Enter it here to join the room",
+    "accessCodePlaceholder": "Enter your invitation code",
     "joinButton": "Join Room"
   },
   "recentRooms": {
@@ -319,7 +319,7 @@
       "share": {
         "title": "Join ShareSplit",
         "text": "Enter {{room}} ",
-        "message": "Hello, {{participant_name}}! {{admin_name}} invited you to join ShareSplit in the room '{{room_name}}' to share your expenses. Go to {{app_url}} and insert your invite code {{invite_code}} or access directly from here. See you inside!"
+        "message": "Hello, {{participant_name}}! {{admin_name}} invited you to join the room '{{room_name}}' to share your expenses. Go to {{app_url}} and insert your invite code {{invite_code}} or access directly here:"
       },
       "menu": {
         "title": "Room Options",

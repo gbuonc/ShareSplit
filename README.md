@@ -1,4 +1,4 @@
-# ShareSplit - Effortless Shared Expenses
+# ShareSplit - Shared Expenses made easy
 
 An effortless, mobile-first Progressive Web App (PWA) that makes shared expenses simple for groups and friends. No accounts needed - participants join with just a link. Built with React Query for optimal state management and real-time updates.
 

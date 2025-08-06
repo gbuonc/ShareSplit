@@ -5,7 +5,7 @@ import { useParticipant } from '@/contexts/ParticipantContext'
 import { useAuth } from '@/hooks/useAuth'
 import { useAdminParticipantRooms } from '@/hooks/useRoomData'
 import { supabase } from '@/lib/supabase'
-import { ArrowRight, Users, Banknote } from 'lucide-react'
+import { ArrowRight,Users, Banknote, ReceiptText } from 'lucide-react'
 import LoadingView from './ui/loading-view'
 
 interface ValidatedRoom {
@@ -199,7 +199,7 @@ export default function MyRooms() {
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-2">
-        <Users className="h-5 w-5 text-muted-foreground" />
+        <ReceiptText className="h-5 w-5 text-muted-foreground" />
         <h2 className="text-lg font-semibold text-foreground">
           {t('home.myRooms')}
         </h2>

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap&family=Amethysta&family=Reddit+Sans&family=Space+Mono&display=swap');
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -35,8 +35,8 @@
   --sidebar-accent-foreground: oklch(1.0000 0 0);
   --sidebar-border: oklch(0 0 0);
   --sidebar-ring: oklch(0.6489 0.2370 26.9728);
-  --font-sans: Roboto, sans-serif;
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: Reddit Sans, ui-sans-serif, sans-serif, system-ui;
+  --font-serif: Amethysta, ui-serif, serif;
   --font-mono: Space Mono, monospace;
   --radius: 0.55rem;
   --shadow-2xs: 0px 9px 7px -8px hsl(0 0% 0% / 0.11);
@@ -84,8 +84,8 @@
   --sidebar-accent-foreground: oklch(0 0 0);
   --sidebar-border: oklch(1.0000 0 0);
   --sidebar-ring: oklch(0.7044 0.1872 23.1858);
-  --font-sans: Roboto, sans-serif;
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-sans: Reddit Sans, ui-sans-serif, sans-serif, system-ui;
+  --font-serif: Amethysta, ui-serif, serif;
   --font-mono: Space Mono, monospace;
   --radius: 0.55rem;
   --shadow-2xs: 0px 9px 7px -8px hsl(0 0% 0% / 0.11);

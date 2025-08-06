@@ -1,6 +1,6 @@
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { SlidersVertical, Blocks, Library } from 'lucide-react'
+import { SlidersVertical, Blocks, ReceiptText } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 interface BottomNavigationProps {
@@ -16,7 +16,7 @@ export function BottomNavigation({ className }: BottomNavigationProps) {
     {
       path: '/',
       label: t('navbar.home.title'),
-      icon: Library,
+      icon: ReceiptText,
     },
     {
       path: '/admin',

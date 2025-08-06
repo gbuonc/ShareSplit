@@ -357,7 +357,7 @@ export default function HomePage() {
             <CardTitle>{t('joinRoom.title')}</CardTitle>
               <form onSubmit={handleJoinRoom} className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="code" className="text-sm font-medium text-foreground">
+                  <Label htmlFor="code" className="text-sm font-light text-muted-foreground">
                     {t('joinRoom.accessCode')}
                   </Label>
                   <InputOTP
