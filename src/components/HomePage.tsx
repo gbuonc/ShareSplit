@@ -362,6 +362,7 @@ export default function HomePage() {
                   </Label>
                   <InputOTP
                     maxLength={6}
+                    inputMode="text"
                     pattern={REGEXP_ONLY_DIGITS_AND_CHARS}
                     value={code}
                     onChange={handleOTPChange}
