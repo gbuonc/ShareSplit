@@ -4,7 +4,12 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import './index.css'
 import App from './App.tsx'
 import { clearExpiredCache } from '@/lib/storage'
+import { registerSW } from 'virtual:pwa-register'
 import '@/i18n/config' // Import i18n configuration
+
+
+
+registerSW({ immediate: true })
 
 // Create a client
 const queryClient = new QueryClient({

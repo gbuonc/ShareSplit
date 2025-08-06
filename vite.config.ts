@@ -1,13 +1,26 @@
 import { defineConfig } from 'vite'
 import type { ServerOptions } from 'vite'
 import react from '@vitejs/plugin-react'
+import { VitePWA } from 'vite-plugin-pwa';
 import path from 'path'
 import fs from 'fs'
 
 // https://vite.dev/config/
 export default defineConfig(({ command }) => {
   const config = {
-    plugins: [react()],
+    plugins: [react(),
+      VitePWA({
+        registerType: 'autoUpdate',
+        injectRegister: 'auto',
+        workbox: {
+          globPatterns: ['**/*.{js,ts,jsx,tsx,css,html,ico,png,svg,webp,json}'],
+          cleanupOutdatedCaches: true,
+        },
+        devOptions: {
+          enabled: true,
+        },
+      }),
+    ],
     resolve: {
       alias: {
         "@": path.resolve(__dirname, "./src"),
@@ -50,3 +63,4 @@ export default defineConfig(({ command }) => {
 
   return config
 })
+
