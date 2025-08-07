@@ -43,7 +43,7 @@ const initializeApp = async () => {
     createRoot(document.getElementById('root')!).render(
       <StrictMode>
         <QueryClientProvider client={queryClient}>
-          <App />
+          <App/>
         </QueryClientProvider>
       </StrictMode>,
     )
