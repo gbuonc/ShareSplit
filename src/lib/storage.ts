@@ -255,7 +255,7 @@ export const loadUserPreferences = async (): Promise<UserPreferences> => {
             // Return default preferences
             resolve({
               id: 'default',
-              theme: 'light',
+              theme: 'dark',
               notifications: true,
               autoSave: true,
               language: 'en',
@@ -271,7 +271,7 @@ export const loadUserPreferences = async (): Promise<UserPreferences> => {
     // Return default preferences on error
     return {
       id: 'default',
-      theme: 'light',
+      theme: 'dark',
       notifications: true,
       autoSave: true,
       language: 'en',

@@ -1124,7 +1124,7 @@ export default function RoomDetail() {
           <div className="sticky top-0 z-40 bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
             <div className="flex items-center justify-between p-4">
               <h2 className="text-lg font-semibold text-foreground">
-                Room Options
+                {t("admin.roomDetail.menu.title")}
               </h2>
               <Button
                 variant="ghost"

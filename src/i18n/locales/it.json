@@ -297,7 +297,7 @@
         "message": "Ciao, {{participant_name}}! {{admin_name}} ti ha invitato nella stanza '{{room_name}}' per condividere le tue spese. Vai su {{app_url}} e inserisci il codice {{invite_code}} oppure accedi direttamente qui:"
       },
       "menu": {
-        "title": "Opzioni della Stanza",
+        "title": "Opzioni",
         "edit": "Modifica Stanza",
         "delete": "Elimina Stanza"
       },

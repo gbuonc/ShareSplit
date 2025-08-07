@@ -8,7 +8,7 @@ interface ThemeProviderProps {
 
 export function ThemeProvider({ children }: ThemeProviderProps) {
   const { preferences, updatePreferences, loading } = useUserPreferences()
-  const [theme, setThemeState] = useState<Theme>('light')
+  const [theme, setThemeState] = useState<Theme>('dark')
 
   // Initialize theme from preferences
   useEffect(() => {

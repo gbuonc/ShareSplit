@@ -118,7 +118,7 @@ export default function AdminDashboard() {
               {t('admin.dashboard.createRoom')}
             </Button>
           </DialogTrigger>
-          <DialogContent>
+          <DialogContent className='text-foreground'>
             <DialogHeader>
               <DialogTitle className="text-foreground">{t('admin.dashboard.createRoomTitle')}</DialogTitle>
               <DialogDescription className="text-foreground">
