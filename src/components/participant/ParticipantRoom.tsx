@@ -22,6 +22,7 @@ import {
 
 import { Plus, Banknote, Edit2, ArrowLeft, Check, User, Users, ChevronDown } from "lucide-react";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { Group } from "@/components/ui/icons/group";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { useTranslation } from "react-i18next";
 import LoadingView from "../ui/loading-view";
@@ -356,10 +357,10 @@ export default function ParticipantRoom() {
           <Card className="">
             <div className="flex items-center space-x-2 mb-2">
               <div className="w-6 h-6 rounded-full flex items-center justify-center">
-                <Users
-                  className="h-6 w-6 text-foreground-muted"
-                  strokeWidth={1}
-                />
+                {
+                  myBalance.entityType === "group" ? <Group className="w-7 h-4" /> : <User className="w-4 h-4" strokeWidth={1} />
+                }
+                
               </div>
               <span className="text-xs font-medium text-muted-foreground">
                 {t("participant.room.balance", {
@@ -436,11 +437,11 @@ export default function ParticipantRoom() {
                       <div className="flex items-center justify-between">
                         <div className="flex-1">
                           <div className="flex items-center space-x-1 mb-1">
-                            <div className={`w-6 h-6 rounded-full flex items-center justify-center ${ isCurrentUser
-                              ? "bg-secondary text-muted-foreground dark:text-background"
-                              : "bg-muted text-muted-foreground dark:bg-background dark:text-foreground"}`}>
+                            <div className={`w-7 h-7 rounded-full flex items-center justify-center text-foreground ${ isCurrentUser
+                              ? "text-secondary"
+                              : ""}`}>
                               { entity.entity_type === 'group' 
-                                ? <Users className="w-4 h-4" strokeWidth={1} />
+                                ? <Group className="w-7 h-4 ml-[-12px]"  />
                                 : <User className="w-4 h-4" strokeWidth={1} />
                               }
                             </div>
@@ -546,12 +547,13 @@ export default function ParticipantRoom() {
                           <span className="font-semibold">{new Date(expense.created_at).toLocaleDateString()}</span> - {expense.participants?.name}
                           </div>
                           <h3 className="text-sm font-medium text-foreground flex gap-x-2">
-                            {expense.description}
-                            {
+                          {
                               expense.split_type === "by_participants"
                                 ? <User className="w-4 h-4" strokeWidth={1} />
-                                : <Users className="w-4 h-4" strokeWidth={1} />
+                                : <Group className="w-7 h-4 mt-1 ml-[-12px]" />
                             }
+                            {expense.description}
+                            
                           </h3>
                         </div>
                       </div>
@@ -644,6 +646,7 @@ export default function ParticipantRoom() {
                     className="w-full"
                   >
                     <div className="flex items-center justify-between w-full">
+                      <User className="w-4 h-4" strokeWidth={1} />
                       <span>
                         {t("participant.room.splitTypes.by_participants")}
                       </span>
@@ -658,7 +661,7 @@ export default function ParticipantRoom() {
                     className="w-full"
                   >
                     <div className="flex items-center justify-between w-full">
-                      <span>{t("participant.room.splitTypes.by_groups")}</span>
+                      <Group className="w-7 h-4" />                      <span>{t("participant.room.splitTypes.by_groups")}</span>
                       {editSplitType === "by_groups" && (
                         <Check className="h-4 w-4" />
                       )}
@@ -744,6 +747,7 @@ export default function ParticipantRoom() {
                     className="w-full"
                   >
                     <div className="flex items-center justify-between w-full">
+                      <User className="w-4 h-4" strokeWidth={1} />
                       <span>
                         {t("participant.room.splitTypes.by_participants")}
                       </span>
@@ -758,6 +762,7 @@ export default function ParticipantRoom() {
                     className="w-full"
                   >
                     <div className="flex items-center justify-between w-full">
+                      <Group className="w-7 h-4" />
                       <span>{t("participant.room.splitTypes.by_groups")}</span>
                       {newSplitType === "by_groups" && (
                         <Check className="h-4 w-4" />

@@ -65,7 +65,7 @@ export default function ParticipantAccess() {
   if (queryError) {
     return (
       <div className="min-h-full flex items-center justify-center bg-background px-4">
-        <Card className="text-center">
+        <Card className="text-center mt-4">
           <CardHeader className="text-center">
             <CardTitle className="text-destructive">{t('participant.errors.accessError')}</CardTitle>
             <CardDescription className="font-bold">

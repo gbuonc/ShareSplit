@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Plus, Users, Banknote, Shield, LogIn, ArrowRight } from 'lucide-react'
+import { Group } from '@/components/ui/icons/group'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '@/hooks/useAuth'
 import { useAdminRooms } from '@/hooks/useRoomData'
@@ -164,7 +165,7 @@ export default function AdminPage() {
                     </h3>
                     <div className="flex items-center gap-4 mt-2 text-sm text-muted-foreground">
                       <div className="flex items-center gap-1">
-                        <Users className="w-4 h-4" />
+                        <Users className="w-4 h-4" strokeWidth={1} />
                         <span>
                           {room.participant_count}
                         </span>

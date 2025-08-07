@@ -36,6 +36,7 @@ import {
   Pencil,
   ShieldUser,
 } from "lucide-react";
+import { Group } from "../ui/icons/group";
 import { cn } from "@/lib/utils";
 import type { Participant } from "@/hooks/useRoomData";
 import LoadingView from "../ui/loading-view";
@@ -429,7 +430,7 @@ export default function RoomDetail() {
           <Card className="">
             <CardContent className="p-4 text-center p-0">
               <div className="w-8 h-8 rounded-full bg-muted flex items-center justify-center mx-auto mb-2">
-                <Users className="h-4 w-4 text-foreground" />
+                <Group className="h-4 w-7 text-foreground" />
               </div>
               <div className="text-xs font-medium text-muted-foreground mb-1">
                 {t("admin.roomDetail.stats.groups")}
