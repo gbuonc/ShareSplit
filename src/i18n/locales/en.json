@@ -96,8 +96,8 @@
       "recentExpenses": "Expenses ({{count}})",
       "noExpenses": "No expenses yet",
       "splitTypes": {
-        "by_participants": "Per Person",
-        "by_groups": "Per Group"
+        "by_participants": "By Person",
+        "by_groups": "By Group"
       },
       "editExpense": "Edit Expense",
       "editExpenseDescription": "Update the details of your expense.",

@@ -650,9 +650,9 @@ export default function ParticipantRoom() {
                       <span>
                         {t("participant.room.splitTypes.by_participants")}
                       </span>
-                      {editSplitType === "by_participants" && (
-                        <Check className="h-4 w-4" />
-                      )}
+                      <Check
+                        className={`h-4 w-4 ${editSplitType === "by_participants" ? "visible" : "invisible"}`}
+                      />
                     </div>
                   </ToggleGroupItem>
                   <ToggleGroupItem
@@ -662,9 +662,9 @@ export default function ParticipantRoom() {
                   >
                     <div className="flex items-center justify-between w-full">
                       <Group className="w-7 h-4" />                      <span>{t("participant.room.splitTypes.by_groups")}</span>
-                      {editSplitType === "by_groups" && (
-                        <Check className="h-4 w-4" />
-                      )}
+                      <Check
+                        className={`h-4 w-4 ${editSplitType === "by_groups" ? "visible" : "invisible"}`}
+                      />
                     </div>
                   </ToggleGroupItem>
                 </ToggleGroup>
@@ -751,9 +751,9 @@ export default function ParticipantRoom() {
                       <span>
                         {t("participant.room.splitTypes.by_participants")}
                       </span>
-                      {newSplitType === "by_participants" && (
-                        <Check className="h-4 w-4" />
-                      )}
+                      <Check
+                        className={`h-4 w-4 ${newSplitType === "by_participants" ? "visible" : "invisible"}`}
+                      />
                     </div>
                   </ToggleGroupItem>
                   <ToggleGroupItem
@@ -764,9 +764,9 @@ export default function ParticipantRoom() {
                     <div className="flex items-center justify-between w-full">
                       <Group className="w-7 h-4" />
                       <span>{t("participant.room.splitTypes.by_groups")}</span>
-                      {newSplitType === "by_groups" && (
-                        <Check className="h-4 w-4" />
-                      )}
+                      <Check
+                        className={`h-4 w-4 ${newSplitType === "by_groups" ? "visible" : "invisible"}`}
+                      />
                     </div>
                   </ToggleGroupItem>
                 </ToggleGroup>

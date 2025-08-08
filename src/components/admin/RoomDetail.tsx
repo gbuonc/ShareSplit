@@ -487,7 +487,7 @@ export default function RoomDetail() {
         ) : (
           <>
             {/* iOS-Style Groups & Participants */}
-            <div className="space-y-4">
+            <div className="space-y-4 pb-12">
               {/* Grouped participants */}
               {groupedParticipants.map(({ group, participants }) => (
                 <Card key={group.id} className="">
