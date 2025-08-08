@@ -113,7 +113,7 @@ export default function AppLayout() {
   };
 
   return (
-    <div className="min-h-full flex flex-col overflow-hidden bg-background">
+    <div className="min-h-screen flex flex-col overflow-hidden bg-background">
       <div className={`flex-1 overflow-y-auto pb-10  bg-background`}>
         <Outlet />
       </div>
@@ -154,20 +154,17 @@ export default function AppLayout() {
                     <Card className="flex items-center justify-center w-full bg-background">
                       <Share className="h-5 w-5"  strokeWidth={1}/>
                     </Card>
-                    {t('pwa.install.iosInstructions.step1')}
                   </div>
                   <div className="flex-1 flex flex-col items-center gap-2">
                     
                     <Card className="flex items-center justify-center w-full bg-background">
                       <SquarePlus className="h-5 w-5" strokeWidth={1} absoluteStrokeWidth={true}/>
                     </Card>
-                    {t('pwa.install.iosInstructions.step2')}
                   </div>
                   <div className="flex-1 flex flex-col items-center gap-2">
                   <Card className="flex items-center justify-center w-full bg-background">
                       <Pointer className="h-5 w-5"  strokeWidth={1}/>
                     </Card>
-                    {t('pwa.install.iosInstructions.step3')}
                   </div>
                 </div>
                 <p className="text-sm text-muted-foreground/80 text-center">
