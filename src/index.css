@@ -158,6 +158,7 @@
   --tracking-widest: calc(var(--tracking-normal) + 0.1em);
 }
 
+html, body, #root { min-height: 100%; background-color: var(--color-background); color: var(--color-foreground); }
 body {
   letter-spacing: var(--tracking-normal);
   font-weight: 300;
