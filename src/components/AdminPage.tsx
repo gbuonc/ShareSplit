@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Plus, Users, Banknote, Shield, LogIn, ArrowRight } from 'lucide-react'
-import { Group } from '@/components/ui/icons/group'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '@/hooks/useAuth'
 import { useAdminRooms } from '@/hooks/useRoomData'

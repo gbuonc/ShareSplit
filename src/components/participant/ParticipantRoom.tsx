@@ -20,7 +20,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-import { Plus, Banknote, Edit2, ArrowLeft, Check, User, Users, ChevronDown } from "lucide-react";
+import { Plus, Banknote, Edit2, ArrowLeft, Check, User, ChevronDown } from "lucide-react";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { Group } from "@/components/ui/icons/group";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
