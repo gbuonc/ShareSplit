@@ -16,11 +16,13 @@ An effortless, mobile-first Progressive Web App (PWA) that makes shared expenses
 - **[Application Architecture](docs/app-architecture.md)**: A high-level overview of the application's architecture.
 - **[Developer Guide](docs/developer-guide.md)**: Instructions for setting up the development environment and an overview of the coding conventions.
 - **[API Reference](docs/api-reference.md)**: Detailed documentation of the APIs, hooks, and functions used in the application.
+- **[Environment Variables](docs/environment-variables.md)**: Local variables, Netlify function configuration, and the GitHub Actions secrets used by the keep-alive.
 
 ## 🛠 Technology Stack
 
 - **Frontend**: React, Vite, TypeScript, Tailwind CSS, shadcn/ui
-- **Backend**: Supabase (PostgreSQL, Auth, Realtime)
+- **Backend**: Supabase (PostgreSQL, Auth, Realtime), kept active on the free plan by a read-only `ping` on a schedule
+- **Hosting**: Netlify
 - **State Management**: React Context API
 - **PWA**: Vite PWA Plugin
 

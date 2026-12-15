@@ -28,10 +28,13 @@ The frontend is a single-page application (SPA) built with **React** and **Vite*
 
 The backend is powered by **Supabase**, a Backend-as-a-Service (BaaS) platform.
 
-- **Database**: [PostgreSQL](https://www.postgresql.org/)
+- **Database**: [PostgreSQL](https://www.postgresql.org/) on the Supabase free plan.
 - **API**: Auto-generated REST and GraphQL APIs from the database schema.
 - **Authentication**: Supabase Auth for user management and authentication.
 - **Real-time**: Supabase Realtime for real-time data synchronization between clients.
+- **Hosting**: The frontend and the scheduled keep-alive function are deployed on Netlify at [sharesplit.netlify.app](https://sharesplit.netlify.app).
+
+The free database pauses when it receives too few requests over seven days. Production stays above that level with `public.ping()`, a read-only SQL function. A Netlify scheduled function calls it at 08:00, 14:00, and 20:00 UTC. A GitHub Actions workflow calls it again at 11:00 UTC. Neither job writes application data. Details are in the [Developer Guide](developer-guide.md#production-keep-alive).
 
 ### Database Schema
 

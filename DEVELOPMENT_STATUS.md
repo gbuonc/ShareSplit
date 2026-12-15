@@ -190,7 +190,11 @@ The current implementation satisfies the core MVP requirements:
 
 ## Recent Updates
 
-### Fair Share Calculation Fix (Latest)
+### Free-plan keep-alive (Latest)
+
+The Supabase project stays on the free plan. A Netlify function calls `public.ping()` at 08:00, 14:00, and 20:00 UTC, and GitHub Actions calls it at 11:00 UTC. The function only reads `now()`. Setup, secret names, and the manual check are documented in `docs/developer-guide.md` and `docs/environment-variables.md`.
+
+### Fair Share Calculation Fix
 
 **Issue**: Fair share calculations were incorrect when mixing split types within the same room.
 

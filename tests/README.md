@@ -24,6 +24,7 @@ tests/
 ├── setup.ts                          # Test environment setup
 ├── unit/
 │   ├── calculations.test.ts          # Pure calculation logic tests
+│   ├── keep-supabase-alive.test.ts   # Scheduled keep-alive request shape
 │   └── supabase-functions.test.ts    # Supabase function tests
 ├── components/
 │   └── ParticipantRoom.test.tsx      # React component tests
@@ -100,6 +101,13 @@ const balance = totalSpent - totalFairShare
 - Balance calculation for positive/negative/zero balances
 - Edge cases: division by zero, null values, invalid strings
 - Business logic validation
+
+#### keep-supabase-alive.test.ts
+- **Purpose**: Test the production keep-alive function without calling Supabase
+- **Coverage**: Schedule, request URL, failure when `ping` is not OK, failure when credentials are missing
+- **Mocking**: Stubs `fetch` and `Netlify.env`
+
+The function under test is `netlify/functions/keep-supabase-alive.js`. A successful call must `POST` to `/rest/v1/rpc/ping` and must not fall back to the PostgREST root.
 
 #### supabase-functions.test.ts
 - **Purpose**: Test Supabase function behavior with mocked data

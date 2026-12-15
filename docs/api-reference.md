@@ -11,6 +11,7 @@ The backend is provided by Supabase, which auto-generates a RESTful API from the
 - **`get_group_balance_data_with_token(p_access_token TEXT)`**: Retrieves group balance data.
 - **`get_entity_expenses_with_token(p_access_token TEXT, entity_type TEXT, entity_id BIGINT)`**: Retrieves expenses for a specific entity (room or group).
 - **`get_participant_data(p_participant_id_to_fetch BIGINT)`**: Retrieves data for a specific participant.
+- **`ping()`**: Returns `{ "status": "alive", "timestamp": "<timestamptz>" }`. It only reads `now()`. `anon` and `authenticated` can execute it. The production keep-alive jobs call it at `POST /rest/v1/rpc/ping`. See the [Developer Guide](developer-guide.md#production-keep-alive).
 
 For more information on the auto-generated API, please refer to the [Supabase documentation](https://supabase.com/docs/guides/api).
 

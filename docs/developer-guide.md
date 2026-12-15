@@ -67,3 +67,20 @@ The UI is built with a combination of custom components and components from the 
 - **`src/components/participant`**: Components for the participant view.
 
 When creating new components, please follow the existing structure and conventions.
+
+## Production keep-alive
+
+The Supabase project is on the free plan. Supabase pauses a free project that does not receive enough database requests over a 7-day window. A few requests each day is the level their guide describes as typically enough. The paid plan is the only option they document as excluded from that pause.
+
+Two schedulers call `POST /rest/v1/rpc/ping` with the anon key. `public.ping()` runs `SELECT now()` and returns `{ "status": "alive", "timestamp": "<server time>" }`. It does not insert or update rooms, expenses, or participants. A non-2xx response fails the job.
+
+| Scheduler | When (UTC) | Where |
+|---|---|---|
+| Netlify scheduled function | 08:00, 14:00, 20:00 | `netlify/functions/keep-supabase-alive.js` |
+| GitHub Actions | 11:00, and on manual dispatch | `.github/workflows/keep-supabase-alive.yml` |
+
+The Netlify schedule runs only on the published production deploy ([sharesplit.netlify.app](https://sharesplit.netlify.app)). The function reads `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from the Netlify environment. The GitHub workflow reads the repository secrets `SUPABASE_URL` and `SUPABASE_ANON_KEY`. See [Environment Variables](environment-variables.md).
+
+To check the GitHub job without waiting for 11:00 UTC, open Actions and run **Keep Supabase alive** with **Run workflow**. The log should contain `"status": "alive"`.
+
+`netlify link` writes `.netlify/state.json`. That directory is listed in `.gitignore` and must stay uncommitted.

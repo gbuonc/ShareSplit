@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Netlify CLI link state
+.netlify
+
 # Environment variables
 .env
 .env.local
